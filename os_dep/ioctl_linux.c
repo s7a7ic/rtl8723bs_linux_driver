@@ -3396,111 +3396,6 @@ static int rtw_wx_set_channel_plan(struct net_device *dev,
 	return 0;
 }
 
-/*
-typedef int (*iw_handler)(struct net_device *dev, struct iw_request_info *info,
-			  union iwreq_data *wrqu, char *extra);
-*/
-/*
- *	For all data larger than 16 octets, we need to use a
- *	pointer to memory allocated in user space.
- */
-static  int rtw_drvext_hdl(struct net_device *dev, struct iw_request_info *info,
-			   union iwreq_data *wrqu, char *extra)
-{
-
-#if 0
-	struct	iw_point {
-		void __user	*pointer;	/* Pointer to the data  (in user space) */
-		__u16		length;		/* number of fields or size in bytes */
-		__u16		flags;		/* Optional params */
-	};
-#endif
-
-#ifdef CONFIG_DRVEXT_MODULE
-	u8 res;
-	struct drvext_handler *phandler;
-	struct drvext_oidparam *poidparam;
-	int ret;
-	u16 len;
-	u8 *pparmbuf, bset;
-	_adapter *padapter = (_adapter *)rtw_netdev_priv(dev);
-	struct iw_point *p = &wrqu->data;
-
-	if ((!p->length) || (!p->pointer)) {
-		ret = -EINVAL;
-		goto _rtw_drvext_hdl_exit;
-	}
-
-
-	bset = (u8)(p->flags & 0xFFFF);
-	len = p->length;
-	pparmbuf = (u8 *)rtw_malloc(len);
-	if (pparmbuf == NULL) {
-		ret = -ENOMEM;
-		goto _rtw_drvext_hdl_exit;
-	}
-
-	if (bset) { /* set info */
-		if (copy_from_user(pparmbuf, p->pointer, len)) {
-			rtw_mfree(pparmbuf, len);
-			ret = -EFAULT;
-			goto _rtw_drvext_hdl_exit;
-		}
-	} else { /* query info */
-
-	}
-
-
-	/*  */
-	poidparam = (struct drvext_oidparam *)pparmbuf;
-
-
-
-	/* check subcode	 */
-	if (poidparam->subcode >= MAX_DRVEXT_HANDLERS) {
-		ret = -EINVAL;
-		goto _rtw_drvext_hdl_exit;
-	}
-
-
-	if (poidparam->subcode >= MAX_DRVEXT_OID_SUBCODES) {
-		ret = -EINVAL;
-		goto _rtw_drvext_hdl_exit;
-	}
-
-
-	phandler = drvextoidhandlers + poidparam->subcode;
-
-	if (poidparam->len != phandler->parmsize) {
-		ret = -EINVAL;
-		goto _rtw_drvext_hdl_exit;
-	}
-
-
-	res = phandler->handler(&padapter->drvextpriv, bset, poidparam->data);
-
-	if (res == 0) {
-		ret = 0;
-
-		if (bset == 0x00) {/* query info */
-			/* _rtw_memcpy(p->pointer, pparmbuf, len); */
-			if (copy_to_user(p->pointer, pparmbuf, len))
-				ret = -EFAULT;
-		}
-	} else
-		ret = -EFAULT;
-
-
-_rtw_drvext_hdl_exit:
-
-	return ret;
-
-#endif
-
-	return 0;
-
-}
-
 static void rtw_dbg_mode_hdl(_adapter *padapter, u32 id, u8 *pdata, u32 len)
 {
 	pRW_Reg	RegRWStruct;
@@ -11485,7 +11380,7 @@ static const struct iw_priv_args rtw_mp_private_args[] = {
 static iw_handler rtw_private_handler[] = {
 	rtw_wx_write32,					/* 0x00 */
 	rtw_wx_read32,					/* 0x01 */
-	rtw_drvext_hdl,					/* 0x02 */
+	0,					/* 0x02 */
 #ifdef MP_IOCTL_HDL
 	rtw_mp_ioctl_hdl,				/* 0x03 */
 #else

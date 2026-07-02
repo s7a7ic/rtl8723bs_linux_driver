@@ -113,10 +113,6 @@ typedef struct _ADAPTER _adapter, ADAPTER, *PADAPTER;
 	#include <rtw_wapi.h>
 #endif /* CONFIG_WAPI_SUPPORT */
 
-#ifdef CONFIG_DRVEXT_MODULE
-	#include <drvext_api.h>
-#endif /* CONFIG_DRVEXT_MODULE */
-
 #ifdef CONFIG_MP_INCLUDED
 	#include <rtw_mp.h>
 #endif /* CONFIG_MP_INCLUDED */
@@ -1111,10 +1107,6 @@ struct _ADAPTER {
 
 #ifdef CONFIG_MP_INCLUDED
 	struct	mp_priv	mppriv;
-#endif
-
-#ifdef CONFIG_DRVEXT_MODULE
-	struct	drvext_priv	drvextpriv;
 #endif
 
 #ifdef CONFIG_AP_MODE

@@ -2364,10 +2364,6 @@ u8 rtw_free_drv_sw(_adapter *padapter)
 
 	/* rtw_mfree((void *)padapter, sizeof (padapter)); */
 
-#ifdef CONFIG_DRVEXT_MODULE
-	free_drvext(&padapter->drvextpriv);
-#endif
-
 	rtw_hal_free_data(padapter);
 
 
@@ -3091,10 +3087,6 @@ int _netdev_open(struct net_device *pnetdev)
 			napi_enable(&padapter->napi);
 			padapter->napi_state = NAPI_ENABLE;
 		}
-#endif
-
-#ifdef CONFIG_DRVEXT_MODULE
-		init_drvext(padapter);
 #endif
 
 		rtw_intf_start(padapter);

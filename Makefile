@@ -149,8 +149,6 @@ CONFIG_PLATFORM_NV_TK1 = n
 CONFIG_PLATFORM_RTL8197D = n
 ###############################################################
 
-CONFIG_DRVEXT_MODULE = n
-
 export TopDIR ?= $(CURDIR)
 
 ########### COMMON  #################################
