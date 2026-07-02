@@ -31,9 +31,7 @@
 #define PHYDM_FW_API_ENABLE_8821C			1
 #define PHYDM_FW_API_FUNC_ENABLE_8821C		1
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	#include	"phydm_features_win.h"
-#elif (DM_ODM_SUPPORT_TYPE == ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE == ODM_CE)
 	#include	"phydm_features_ce.h"
 #elif (DM_ODM_SUPPORT_TYPE == ODM_AP)
 	#include	"phydm_features_ap.h"

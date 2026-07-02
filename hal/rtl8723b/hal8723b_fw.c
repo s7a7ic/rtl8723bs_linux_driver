@@ -2887,7 +2887,7 @@ u32 array_length_mp_8723b_fw_ap = 22886;
 
 #endif /*defined(CONFIG_AP_WOWLAN) || (DM_ODM_SUPPORT_TYPE & (ODM_AP))*/
 
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN)) || (DM_ODM_SUPPORT_TYPE & (ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 
 u8 array_mp_8723b_fw_nic[] = {
 0x01, 0x53, 0x10, 0x00, 0x29, 0x00, 0x00, 0x00,

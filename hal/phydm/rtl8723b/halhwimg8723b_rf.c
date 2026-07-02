@@ -835,14 +835,6 @@ odm_read_and_config_mp_8723b_txpwr_lmt(
 	u32	array_len = sizeof(array_mp_8723b_txpwr_lmt)/sizeof(u8 *);
 	u8	**array = (u8 **)array_mp_8723b_txpwr_lmt;
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	struct _ADAPTER	*adapter = p_dm->adapter;
-	HAL_DATA_TYPE	*p_hal_data = GET_HAL_DATA(adapter);
-
-	PlatformZeroMemory(p_hal_data->BufOfLinesPwrLmt, MAX_LINES_HWCONFIG_TXT*MAX_BYTES_LINE_HWCONFIG_TXT);
-	p_hal_data->nLinesReadPwrLmt = array_len/7;
-#endif
-
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("===> odm_read_and_config_mp_8723b_txpwr_lmt\n"));
 
 	for (i = 0; i < array_len; i += 7) {
@@ -865,10 +857,6 @@ odm_read_and_config_mp_8723b_txpwr_lmt(
 #endif
 
 		odm_config_bb_txpwr_lmt_8723b(p_dm, regulation, band, bandwidth, rate, rf_path, chnl, val);
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-		rsprintf((char *)p_hal_data->BufOfLinesPwrLmt[i/7], 100, "\"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\",",
-		regulation, band, bandwidth, rate, rf_path, chnl, val);
-#endif
 	}
 
 }

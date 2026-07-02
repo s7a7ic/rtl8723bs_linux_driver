@@ -46,7 +46,7 @@
 #include "phydm_math_lib.h"
 #include "phydm_noisemonitor.h"
 #include "phydm_api.h"
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN|ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	#include "phydm_beamforming.h"
 #endif
 
@@ -58,8 +58,6 @@
 	#include "halrf/halphyrf_ap.h"
 #elif(DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	#include "halrf/halphyrf_ce.h"
-#elif (DM_ODM_SUPPORT_TYPE & (ODM_WIN))
-	#include "halrf/halphyrf_win.h"
 #endif
 
 extern const u16 phy_rate_table[28];
@@ -503,15 +501,7 @@ struct	phydm_iot_center {
 
 };
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	#if (RT_PLATFORM != PLATFORM_LINUX)
-		typedef
-	#endif
-
-	struct PHY_DM_STRUCT
-#else/*for AP, CE Team*/
-	struct PHY_DM_STRUCT
-#endif
+struct PHY_DM_STRUCT
 {
 	/*Add for different team use temporarily*/
 	struct _ADAPTER		*adapter;		/*For CE/NIC team*/
@@ -833,20 +823,6 @@ struct	phydm_iot_center {
 #endif
 	struct timer_list	sbdcnt_timer;
 
-
-/*=== PHYDM Workitem ======================================= (start)*/
-
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-#if USE_WORKITEM
-	RT_WORK_ITEM	path_div_switch_workitem;
-	RT_WORK_ITEM	cck_path_diversity_workitem;
-	RT_WORK_ITEM	fast_ant_training_workitem;
-	RT_WORK_ITEM	ra_rpt_workitem;
-	RT_WORK_ITEM	sbdcnt_workitem;
-#endif
-#endif
-
-
 /*=== PHYDM Structure ======================================== (start)*/
 	struct	phydm_func_poiner			phydm_func_handler;
 	struct	phydm_iot_center				iot_table;
@@ -923,10 +899,6 @@ struct	phydm_iot_center {
 
 	struct _IQK_INFORMATION				IQK_info;
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _path_div_parameter_define_		path_iqk;
-#endif
-
 #if (defined(CONFIG_PATH_DIVERSITY))
 	struct _ODM_PATH_DIVERSITY_			dm_path_div;
 #endif
@@ -935,7 +907,7 @@ struct	phydm_iot_center {
 	struct _ANT_DETECTED_INFO			ant_detected_info;	/* Antenna detected information for RSSI tool*/
 #endif
 
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 #if (BEAMFORMING_SUPPORT == 1)
 	struct _RT_BEAMFORMING_INFO 		beamforming_info;
 #endif
@@ -947,18 +919,7 @@ struct	phydm_iot_center {
 	struct	phydm_pause_lv				pause_lv_table;	
 	struct	phydm_api_stuc 				api_table;
 /*==========================================================*/
-
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-
-#if (RT_PLATFORM != PLATFORM_LINUX)
-}PHY_DM_STRUCT;		/*DM_Dynamic_Mechanism_Structure*/
-#else
 };
-#endif
-
-#else	/*for AP,CE Team*/
-};
-#endif
 
 enum phydm_adv_ota {
 	PHYDM_PATHB_1RCCA = BIT(0),
@@ -1012,7 +973,6 @@ enum odm_fw_config_type {
 };
 
 /*status code*/
-#if (DM_ODM_SUPPORT_TYPE != ODM_WIN)
 enum rt_status {
 	RT_STATUS_SUCCESS,
 	RT_STATUS_FAILURE,
@@ -1023,8 +983,6 @@ enum rt_status {
 	RT_STATUS_NOT_SUPPORT,
 	RT_STATUS_OS_API_FAILED,
 };
-#endif	/*end of enum rt_status definition*/
-
 
 /*===========================================================*/
 /*AGC RX High Power mode*/
@@ -1180,8 +1138,6 @@ odm_release_all_timers(
 	struct PHY_DM_STRUCT	*p_dm
 );
 
-
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
 void odm_init_all_work_items(struct PHY_DM_STRUCT	*p_dm);
 void odm_free_all_work_items(struct PHY_DM_STRUCT	*p_dm);
 
@@ -1194,15 +1150,13 @@ void odm_free_all_work_items(struct PHY_DM_STRUCT	*p_dm);
 		} \
 	} while (0)
 
-#endif	/*#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)*/
-
 void *
 phydm_get_structure(
 	struct PHY_DM_STRUCT		*p_dm,
 	u8			structure_type
 );
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN) || (DM_ODM_SUPPORT_TYPE == ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE == ODM_CE)
 	/*===========================================================*/
 	/* The following is for compile only*/
 	/*===========================================================*/

@@ -40,9 +40,6 @@ odm_read_1byte(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER		*adapter = p_dm->adapter;
 	return rtw_read8(adapter, reg_addr);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	return	PlatformEFIORead1Byte(adapter, reg_addr);
 #endif
 
 }
@@ -64,9 +61,6 @@ odm_read_2byte(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER		*adapter = p_dm->adapter;
 	return rtw_read16(adapter, reg_addr);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	return	PlatformEFIORead2Byte(adapter, reg_addr);
 #endif
 
 }
@@ -88,9 +82,6 @@ odm_read_4byte(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER		*adapter = p_dm->adapter;
 	return rtw_read32(adapter, reg_addr);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	return	PlatformEFIORead4Byte(adapter, reg_addr);
 #endif
 
 }
@@ -113,9 +104,6 @@ odm_write_1byte(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER		*adapter = p_dm->adapter;
 	rtw_write8(adapter, reg_addr, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformEFIOWrite1Byte(adapter, reg_addr, data);
 #endif
 
 }
@@ -138,9 +126,6 @@ odm_write_2byte(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER		*adapter = p_dm->adapter;
 	rtw_write16(adapter, reg_addr, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformEFIOWrite2Byte(adapter, reg_addr, data);
 #endif
 
 }
@@ -163,9 +148,6 @@ odm_write_4byte(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER		*adapter = p_dm->adapter;
 	rtw_write32(adapter, reg_addr, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformEFIOWrite4Byte(adapter, reg_addr, data);
 #endif
 
 }
@@ -181,9 +163,6 @@ odm_set_mac_reg(
 {
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
 	phy_set_bb_reg(p_dm->priv, reg_addr, bit_mask, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PHY_SetBBReg(adapter, reg_addr, bit_mask, data);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	struct rtl_priv *rtlpriv = (struct rtl_priv *)p_dm->adapter;
 
@@ -203,8 +182,6 @@ odm_get_mac_reg(
 {
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
 	return phy_query_bb_reg(p_dm->priv, reg_addr, bit_mask);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	return PHY_QueryMacReg(p_dm->adapter, reg_addr, bit_mask);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	struct rtl_priv *rtlpriv = (struct rtl_priv *)p_dm->adapter;
 
@@ -225,9 +202,6 @@ odm_set_bb_reg(
 {
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
 	phy_set_bb_reg(p_dm->priv, reg_addr, bit_mask, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PHY_SetBBReg(adapter, reg_addr, bit_mask, data);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	struct rtl_priv *rtlpriv = (struct rtl_priv *)p_dm->adapter;
 
@@ -247,9 +221,6 @@ odm_get_bb_reg(
 {
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
 	return phy_query_bb_reg(p_dm->priv, reg_addr, bit_mask);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	return PHY_QueryBBReg(adapter, reg_addr, bit_mask);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	struct rtl_priv *rtlpriv = (struct rtl_priv *)p_dm->adapter;
 
@@ -271,11 +242,6 @@ odm_set_rf_reg(
 {
 #if (DM_ODM_SUPPORT_TYPE & ODM_AP)
 	phy_set_rf_reg(p_dm->priv, e_rf_path, reg_addr, bit_mask, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PHY_SetRFReg(adapter, e_rf_path, reg_addr, bit_mask, data);
-	ODM_delay_us(2);
-
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	struct rtl_priv *rtlpriv = (struct rtl_priv *)p_dm->adapter;
 
@@ -295,9 +261,6 @@ odm_get_rf_reg(
 {
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
 	return phy_query_rf_reg(p_dm->priv, e_rf_path, reg_addr, bit_mask, 1);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	return PHY_QueryRFReg(adapter, e_rf_path, reg_addr, bit_mask);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	struct rtl_priv *rtlpriv = (struct rtl_priv *)p_dm->adapter;
 
@@ -318,15 +281,7 @@ phydm_set_reg_by_fw(
 	u32 delay_time
 )
 {
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN))
-	return HAL_MAC_Config_PHY_WriteNByte(p_dm,
-									config_type,
-									offset,
-									data,
-									mask,
-									e_rf_path,
-									delay_time);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	return rtw_phydm_cfg_phy_para(p_dm,
 							config_type,
 							offset,
@@ -355,9 +310,6 @@ odm_allocate_memory(
 	*p_ptr = kmalloc(length, GFP_ATOMIC);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	*p_ptr = rtw_zvmalloc(length);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformAllocateMemory(adapter, p_ptr, length);
 #endif
 }
 
@@ -375,9 +327,6 @@ odm_free_memory(
 	kfree(p_ptr);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	rtw_vmfree(p_ptr, length);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	/* struct _ADAPTER*    adapter = p_dm->adapter; */
-	PlatformFreeMemory(p_ptr, length);
 #endif
 }
 
@@ -395,8 +344,6 @@ odm_move_memory(
 	memcpy(p_dest, p_src, length);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	_rtw_memcpy(p_dest, p_src, length);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformMoveMemory(p_dest, p_src, length);
 #endif
 }
 
@@ -413,8 +360,6 @@ void odm_memory_set(
 	memset(pbuf, value, length);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	_rtw_memset(pbuf, value, length);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformFillMemory(pbuf, length, value);
 #endif
 }
 s32 odm_compare_memory(
@@ -430,8 +375,6 @@ s32 odm_compare_memory(
 	return memcmp(p_buf1, p_buf2, length);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	return _rtw_memcmp(p_buf1, p_buf2, length);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	return PlatformCompareMemory(p_buf1, p_buf2, length);
 #endif
 }
 
@@ -452,9 +395,6 @@ odm_acquire_spin_lock(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER *adapter = p_dm->adapter;
 	rtw_odm_acquirespinlock(adapter, type);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformAcquireSpinLock(adapter, type);
 #endif
 }
 void
@@ -469,111 +409,8 @@ odm_release_spin_lock(
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	struct _ADAPTER *adapter = p_dm->adapter;
 	rtw_odm_releasespinlock(adapter, type);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformReleaseSpinLock(adapter, type);
 #endif
 }
-
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-/*
- * Work item relative API. FOr MP driver only~!
- *   */
-void
-odm_initialize_work_item(
-	struct PHY_DM_STRUCT					*p_dm,
-	PRT_WORK_ITEM				p_rt_work_item,
-	RT_WORKITEM_CALL_BACK		rt_work_item_callback,
-	void						*p_context,
-	const char					*sz_id
-)
-{
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformInitializeWorkItem(adapter, p_rt_work_item, rt_work_item_callback, p_context, sz_id);
-#endif
-}
-
-
-void
-odm_start_work_item(
-	PRT_WORK_ITEM	p_rt_work_item
-)
-{
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformStartWorkItem(p_rt_work_item);
-#endif
-}
-
-
-void
-odm_stop_work_item(
-	PRT_WORK_ITEM	p_rt_work_item
-)
-{
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformStopWorkItem(p_rt_work_item);
-#endif
-}
-
-
-void
-odm_free_work_item(
-	PRT_WORK_ITEM	p_rt_work_item
-)
-{
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformFreeWorkItem(p_rt_work_item);
-#endif
-}
-
-
-void
-odm_schedule_work_item(
-	PRT_WORK_ITEM	p_rt_work_item
-)
-{
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformScheduleWorkItem(p_rt_work_item);
-#endif
-}
-
-
-boolean
-odm_is_work_item_scheduled(
-	PRT_WORK_ITEM	p_rt_work_item
-)
-{
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	return PlatformIsWorkItemScheduled(p_rt_work_item);
-#endif
-}
-#endif
-
 
 /*
  * ODM Timer relative API.
@@ -588,8 +425,6 @@ ODM_delay_ms(u32	ms)
 	mdelay(ms);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	rtw_mdelay_os(ms);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	delay_ms(ms);
 #endif
 }
 
@@ -602,8 +437,6 @@ ODM_delay_us(u32	us)
 	udelay(us);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	rtw_udelay_os(us);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformStallExecution(us);
 #endif
 }
 
@@ -616,8 +449,6 @@ ODM_sleep_ms(u32	ms)
 	msleep(ms);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	rtw_msleep_os(ms);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	delay_ms(ms);
 #endif
 }
 
@@ -630,8 +461,6 @@ ODM_sleep_us(u32	us)
 	usleep_range(us, us + 1);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	rtw_usleep_os(us);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	PlatformStallExecution(us);
 #endif
 }
 
@@ -652,9 +481,6 @@ odm_set_timer(
 	mod_timer(p_timer, jiffies + msecs_to_jiffies(ms_delay));
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	_set_timer(p_timer, ms_delay); /* ms */
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PlatformSetTimer(adapter, p_timer, ms_delay);
 #endif
 
 }
@@ -686,10 +512,6 @@ odm_initialize_timer(
 	struct _ADAPTER *adapter = p_dm->adapter;
 
 	_init_timer(p_timer, adapter->pnetdev, call_back_func, p_dm);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER *adapter = p_dm->adapter;
-
-	PlatformInitializeTimer(adapter, p_timer, (RT_TIMER_CALL_BACK)call_back_func, p_context, sz_id);
 #endif
 }
 
@@ -710,9 +532,6 @@ odm_cancel_timer(
 	del_timer(p_timer);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	_cancel_timer_ex(p_timer);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER *adapter = p_dm->adapter;
-	PlatformCancelTimer(adapter, p_timer);
 #endif
 }
 
@@ -727,23 +546,7 @@ odm_release_timer(
 #endif //defined (LINUX_VERSION_CODE) && (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 15, 0))
 )
 {
-#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-
-	struct _ADAPTER *adapter = p_dm->adapter;
-
-	/* <20120301, Kordan> If the initilization fails, InitializeAdapterXxx will return regardless of InitHalDm.
-	 * Hence, uninitialized timers cause BSOD when the driver releases resources since the init fail. */
-	if (p_timer == 0) {
-		PHYDM_DBG(p_dm, ODM_COMP_INIT, ("=====>odm_release_timer(), The timer is NULL! Please check it!\n"));
-		return;
-	}
-
-	PlatformReleaseTimer(adapter, p_timer);
-#endif
+/* deadcode */
 }
 
 
@@ -759,15 +562,7 @@ phydm_trans_h2c_id(
 	/* 1 [0] */
 	case ODM_H2C_RSSI_REPORT:
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-		if (p_dm->support_ic_type == ODM_RTL8188E)
-			platform_h2c_id = H2C_88E_RSSI_REPORT;
-		else if (p_dm->support_ic_type == ODM_RTL8814A)
-			platform_h2c_id = H2C_8814A_RSSI_REPORT;
-		else
-			platform_h2c_id = H2C_RSSI_REPORT;
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 		platform_h2c_id = H2C_RSSI_SETTING;
 
@@ -789,41 +584,27 @@ phydm_trans_h2c_id(
 
 	/* 1 [3] */
 	case ODM_H2C_WIFI_CALIBRATION:
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-		platform_h2c_id = H2C_WIFI_CALIBRATION;
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 #if (RTL8723B_SUPPORT == 1)
 		platform_h2c_id = H2C_8723B_BT_WLAN_CALIBRATION;
 #endif
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_AP)
 #endif
 		break;
 
 
 	/* 1 [4] */
 	case ODM_H2C_IQ_CALIBRATION:
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-		platform_h2c_id = H2C_IQ_CALIBRATION;
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 #if ((RTL8812A_SUPPORT == 1) || (RTL8821A_SUPPORT == 1))
 		platform_h2c_id = H2C_8812_IQ_CALIBRATION;
 #endif
-#elif (DM_ODM_SUPPORT_TYPE & ODM_AP)
 #endif
 
 		break;
 	/* 1 [5] */
 	case ODM_H2C_RA_PARA_ADJUST:
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-		if (p_dm->support_ic_type & (ODM_RTL8814A | ODM_RTL8822B))
-			platform_h2c_id = H2C_8814A_RA_PARA_ADJUST;
-		else
-			platform_h2c_id = H2C_RA_PARA_ADJUST;
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 #if ((RTL8812A_SUPPORT == 1) || (RTL8821A_SUPPORT == 1))
 		platform_h2c_id = H2C_8812_RA_PARA_ADJUST;
@@ -855,10 +636,7 @@ phydm_trans_h2c_id(
 	/* 1 [6] */
 	case PHYDM_H2C_DYNAMIC_TX_PATH:
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-		if (p_dm->support_ic_type == ODM_RTL8814A)
-			platform_h2c_id = H2C_8814A_DYNAMIC_TX_PATH;
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 #if (RTL8814A_SUPPORT == 1)
 		if (p_dm->support_ic_type == ODM_RTL8814A)
 			platform_h2c_id = H2C_DYNAMIC_TX_PATH;
@@ -876,13 +654,7 @@ phydm_trans_h2c_id(
 	/* [7]*/
 	case PHYDM_H2C_FW_TRACE_EN:
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-		if (p_dm->support_ic_type & (ODM_RTL8814A | ODM_RTL8822B))
-			platform_h2c_id = H2C_8814A_FW_TRACE_EN;
-		else
-			platform_h2c_id = H2C_FW_TRACE_EN;
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 
 		platform_h2c_id = 0x49;
 
@@ -943,18 +715,7 @@ odm_fill_h2c_cmd(
 
 	PHYDM_DBG(p_dm, DBG_RA, ("[H2C]  h2c_id=((0x%x))\n", h2c_id));
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	if (p_dm->support_ic_type == ODM_RTL8188E)	{
-		if (!p_dm->ra_support88e)
-			FillH2CCmd88E(adapter, h2c_id, cmd_len, p_cmd_buffer);
-	} else if (p_dm->support_ic_type == ODM_RTL8814A)
-		FillH2CCmd8814A(adapter, h2c_id, cmd_len, p_cmd_buffer);
-	else if (p_dm->support_ic_type == ODM_RTL8822B)
-		FillH2CCmd8822B(adapter, h2c_id, cmd_len, p_cmd_buffer);
-	else
-		FillH2CCmd(adapter, h2c_id, cmd_len, p_cmd_buffer);
-
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 
 	#ifdef DM_ODM_CE_MAC80211
 	rtlpriv->cfg->ops->fill_h2c_cmd(rtlpriv->hw, h2c_id,cmd_len, p_cmd_buffer);
@@ -984,9 +745,6 @@ phydm_c2H_content_parsing(
 )
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	struct _ADAPTER	*adapter = p_dm->adapter;
-#endif
 	u8	extend_c2h_sub_id = 0;
 	u8	find_c2h_cmd = true;
 	
@@ -1016,19 +774,7 @@ phydm_c2H_content_parsing(
 		break;
 
 	case PHYDM_C2H_IQK_FINISH:
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-
-		if (p_dm->support_ic_type & (ODM_RTL8812 | ODM_RTL8821)) {
-
-			RT_TRACE(COMP_MP, DBG_LOUD, ("== FW IQK Finish ==\n"));
-			odm_acquire_spin_lock(p_dm, RT_IQK_SPINLOCK);
-			p_dm->rf_calibrate_info.is_iqk_in_progress = false;
-			odm_release_spin_lock(p_dm, RT_IQK_SPINLOCK);
-			p_dm->rf_calibrate_info.iqk_progressing_time = 0;
-			p_dm->rf_calibrate_info.iqk_progressing_time = odm_get_progressing_time(p_dm, p_dm->rf_calibrate_info.iqk_start_time);
-		}
-
-#endif
+		/* deadcode */
 		break;
 
 	case PHYDM_C2H_DBG_CODE:
@@ -1062,8 +808,6 @@ odm_get_current_time(
 	return jiffies;
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	return rtw_get_current_time();
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	return  PlatformGetCurrentTime();
 #endif
 }
 
@@ -1079,12 +823,10 @@ odm_get_progressing_time(
 	return jiffies_to_msecs(jiffies - start_time);
 #elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	return rtw_get_passing_time_ms((systime)start_time);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	return ((PlatformGetCurrentTime() - start_time) >> 10);
 #endif
 }
 
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN|ODM_CE)) && !defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE)) && !defined(DM_ODM_CE_MAC80211)
 
 void
 phydm_set_hw_reg_handler_interface (
@@ -1093,15 +835,9 @@ phydm_set_hw_reg_handler_interface (
 	u8				*val
 	)
 {
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN|ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	struct _ADAPTER *adapter = p_dm->adapter;
-
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	adapter->HalFunc.SetHwRegHandler(adapter, RegName, val);
-#else
 	adapter->hal_func.set_hw_reg_handler(adapter, RegName, val);
-#endif
-
 #endif
 
 }
@@ -1113,15 +849,9 @@ phydm_get_hal_def_var_handler_interface (
 	void						*p_value
 	)
 {
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN|ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	struct _ADAPTER *adapter = p_dm->adapter;
-
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	adapter->HalFunc.GetHalDefVarHandler(adapter, e_variable, p_value);
-#else
 	adapter->hal_func.get_hal_def_var_handler(adapter, e_variable, p_value);
-#endif
-
 #endif
 }
 
@@ -1135,10 +865,7 @@ odm_set_tx_power_index_by_rate_section (
 	u8				RateSection
 	)
 {
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-	PHY_SetTxPowerIndexByRateSection(adapter, path, Channel, RateSection);
-#elif (DM_ODM_SUPPORT_TYPE == ODM_CE) && defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE == ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	void *adapter = p_dm->adapter;
 
 	phy_set_tx_power_index_by_rs(adapter, Channel, path, RateSection);
@@ -1157,11 +884,7 @@ odm_get_tx_power_index (
 	u8				Channel
 	)
 {
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct _ADAPTER		*adapter = p_dm->adapter;
-
-	return PHY_GetTxPowerIndex(p_dm->adapter, path, tx_rate, (CHANNEL_WIDTH)band_width, Channel);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	void		*adapter = p_dm->adapter;
 
 	return phy_get_tx_power_index(adapter, (enum rf_path)path, tx_rate, band_width, Channel);
@@ -1180,11 +903,7 @@ odm_efuse_one_byte_read(
 	boolean		b_pseu_do_test
 	)
 {
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct	_ADAPTER	*adapter = p_dm->adapter;
-
-	return (u8)EFUSE_OneByteRead(adapter, addr, data, b_pseu_do_test);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	void		*adapter = p_dm->adapter;
 
 	return rtl_efuse_onebyte_read(adapter, addr, data, b_pseu_do_test);
@@ -1206,11 +925,7 @@ odm_efuse_logical_map_read(
 	u32	*data
 )
 {
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct	_ADAPTER *adapter = p_dm->adapter;
-
-	EFUSE_ShadowRead(adapter, type, offset, data);
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE) && defined(DM_ODM_CE_MAC80211)
 	void		*adapter = p_dm->adapter;
 
 	rtl_efuse_logical_map_read(adapter, type, offset, data);
@@ -1228,12 +943,7 @@ odm_iq_calibrate_by_fw(
 {
 	enum hal_status iqk_result = HAL_STATUS_FAILURE;
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	struct	_ADAPTER	*adapter = p_dm->adapter;
-
-	if (HAL_MAC_FWIQK_Trigger(&GET_HAL_MAC_INFO(adapter), clear, segment) == 0)
-		iqk_result = HAL_STATUS_SUCCESS;
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE)
 	iqk_result = rtw_phydm_fw_iqk(p_dm, clear, segment);
 #endif
 	return iqk_result;
@@ -1279,16 +989,13 @@ phydm_add_interrupt_mask_handler(
 	u8							interrupt_type
 )
 {
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-#elif (DM_ODM_SUPPORT_TYPE == ODM_AP)
-
+#if (DM_ODM_SUPPORT_TYPE == ODM_AP)
+/* deadcode */
 	struct rtl8192cd_priv	*priv = p_dm->priv;
 
 	#if IS_EXIST_PCI || IS_EXIST_EMBEDDED
 	GET_HAL_INTERFACE(priv)->AddInterruptMaskHandler(priv, interrupt_type);
 	#endif
-	
-#elif (DM_ODM_SUPPORT_TYPE == ODM_CE)
 #endif
 }
 
@@ -1297,16 +1004,13 @@ phydm_enable_rx_related_interrupt_handler(
 	struct PHY_DM_STRUCT		*p_dm
 )
 {
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-#elif (DM_ODM_SUPPORT_TYPE == ODM_AP)
-
+#if (DM_ODM_SUPPORT_TYPE == ODM_AP)
+	/* deadcode */
 	struct rtl8192cd_priv	*priv = p_dm->priv;
 
 	#if IS_EXIST_PCI || IS_EXIST_EMBEDDED
 	GET_HAL_INTERFACE(priv)->EnableRxRelatedInterruptHandler(priv);
 	#endif
-
-#elif (DM_ODM_SUPPORT_TYPE == ODM_CE)
 #endif
 }
 
@@ -1319,8 +1023,7 @@ phydm_get_txbf_en(
 {
 	boolean txbf_en = false;
 
-#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-#elif (DM_ODM_SUPPORT_TYPE & ODM_CE) && !defined(DM_ODM_CE_MAC80211)
+#if (DM_ODM_SUPPORT_TYPE & ODM_CE) && !defined(DM_ODM_CE_MAC80211)
 
 	#ifdef CONFIG_BEAMFORMING
 	enum beamforming_cap beamform_cap;

@@ -275,35 +275,6 @@ phydm_common_info_self_update(
 	u32	ma_rx_tp = 0;
 	struct cmn_sta_info	*p_sta;
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-
-	struct _ADAPTER	*adapter =  p_dm->adapter;
-	PMGNT_INFO	p_mgnt_info = &adapter->MgntInfo;
-
-	p_sta = p_dm->p_phydm_sta_info[0];
-	if (p_mgnt_info->mAssoc) {
-		p_sta->dm_ctrl |= STA_DM_CTRL_ACTIVE;
-		for (i = 0; i < 6; i++)
-			p_sta->mac_addr[i] = p_mgnt_info->Bssid[i];
-	} else if (GetFirstClientPort(adapter)) {
-		struct _ADAPTER	*p_client_adapter = GetFirstClientPort(adapter);
-
-		p_sta->dm_ctrl |= STA_DM_CTRL_ACTIVE;
-		for (i = 0; i < 6; i++)
-			p_sta->mac_addr[i] = p_client_adapter->MgntInfo.Bssid[i];
-	} else {
-		p_sta->dm_ctrl = p_sta->dm_ctrl & (~STA_DM_CTRL_ACTIVE);
-		for (i = 0; i < 6; i++)
-			p_sta->mac_addr[i] = 0;
-	}
-
-	/* STA mode is linked to AP */
-	if (is_sta_active(p_sta) && !ACTING_AS_AP(adapter))
-		p_dm->bsta_state = true;
-	else
-		p_dm->bsta_state = false;
-#endif
-
 	for (i = 0; i < ODM_ASSOCIATE_ENTRY_NUM; i++) {
 		p_sta = p_dm->p_phydm_sta_info[i];
 		if (is_sta_active(p_sta)) {
@@ -360,7 +331,7 @@ phydm_common_info_self_reset(
 	struct PHY_DM_STRUCT		*p_dm
 )
 {
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	p_dm->phy_dbg_info.num_qry_beacon_pkt = 0;
 #endif
 }
@@ -442,248 +413,6 @@ phydm_hw_setting(
 		phydm_hwsetting_8197f(p_dm);
 #endif
 }
-
-
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN))
-u64
-phydm_supportability_init_win(
-	void		*p_dm_void
-)
-{
-	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
-	u64			support_ability = 0;
-
-	switch (p_dm->support_ic_type) {
-
-	/*---------------N Series--------------------*/
-	#if (RTL8188E_SUPPORT == 1)	
-	case	ODM_RTL8188E:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR			|
-			ODM_BB_PRIMARY_CCA;
-		break;
-	#endif
-
-	#if (RTL8192E_SUPPORT == 1)
-	case	ODM_RTL8192E:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR			|
-			ODM_BB_PRIMARY_CCA;
-		break;
-	#endif
-
-	#if (RTL8723B_SUPPORT == 1)
-	case	ODM_RTL8723B:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR		|
-			ODM_BB_PRIMARY_CCA;
-		break;
-	#endif
-
-	#if (RTL8703B_SUPPORT == 1)
-	case	ODM_RTL8703B:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-
-	#if (RTL8723D_SUPPORT == 1)
-	case	ODM_RTL8723D:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/* ODM_BB_PWR_TRAIN	| */
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-
-	#if (RTL8710B_SUPPORT == 1)
-	case	ODM_RTL8710B:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-
-	#if (RTL8188F_SUPPORT == 1)
-	case	ODM_RTL8188F:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-	
-	/*---------------AC Series-------------------*/
-
-	#if ((RTL8812A_SUPPORT == 1) || (RTL8821A_SUPPORT == 1))
-	case	ODM_RTL8812:
-	case	ODM_RTL8821:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			ODM_BB_DYNAMIC_TXPWR	|
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-
-	#if (RTL8814A_SUPPORT == 1) 
-	case ODM_RTL8814A:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			ODM_BB_DYNAMIC_TXPWR	|
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-	
-	#if (RTL8814B_SUPPORT == 1) 
-	case ODM_RTL8814B:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-
-	#if (RTL8822B_SUPPORT == 1) 
-	case ODM_RTL8822B:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR			|
-			ODM_BB_ADAPTIVE_SOML;
-		break;
-	#endif
-
-	#if (RTL8821C_SUPPORT == 1) 
-	case ODM_RTL8821C:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-		break;
-	#endif
-
-	default:
-		support_ability |=
-			ODM_BB_DIG				|
-			ODM_BB_RA_MASK			|
-			/*ODM_BB_DYNAMIC_TXPWR	|*/
-			ODM_BB_FA_CNT			|
-			ODM_BB_RSSI_MONITOR		|
-			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
-			ODM_BB_RATE_ADAPTIVE	|
-			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR;
-
-			dbg_print("[Warning] Supportability Init Warning !!!\n");
-		break;
-
-	}
-
-	/*[Config Antenna Diveristy]*/
-	if (*(p_dm->p_enable_antdiv))
-		support_ability |= ODM_BB_ANT_DIV;
-	
-	/*[Config Adaptivity]*/
-	if (*(p_dm->p_enable_adaptivity))
-		support_ability |= ODM_BB_ADAPTIVITY;
-
-	return support_ability;
-}
-#endif
 
 #if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 u64
@@ -1183,9 +912,7 @@ phydm_supportability_init(
 		/**/
 	} else {
 
-		#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN))
-		support_ability = phydm_supportability_init_win(p_dm);
-		#elif (DM_ODM_SUPPORT_TYPE & (ODM_AP))
+		#if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
 		support_ability = phydm_supportability_init_ap(p_dm);
 		#elif(DM_ODM_SUPPORT_TYPE & (ODM_CE))
 		support_ability = phydm_supportability_init_ce(p_dm);
@@ -1216,9 +943,7 @@ phydm_dm_early_init(
 	struct PHY_DM_STRUCT	*p_dm
 )
 {
-	#if (DM_ODM_SUPPORT_TYPE & ODM_WIN)
-	halrf_init(p_dm);
-	#endif
+/* deadcode */
 }
 
 void
@@ -1258,7 +983,7 @@ odm_dm_init(
 	adc_smp_init(p_dm);
 #endif
 
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	phydm_beamforming_init(p_dm);
 #endif
 #if (RTL8188E_SUPPORT == 1)
@@ -1382,7 +1107,7 @@ phydm_watchdog_lps(
 	struct PHY_DM_STRUCT		*p_dm
 )
 {
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	PHYDM_DBG(p_dm, DBG_COMMON_FLOW, ("%s ======>\n", __func__));
 
 	phydm_common_info_self_update(p_dm);
@@ -1709,7 +1434,7 @@ phydm_watchdog(
 
 	phydm_hw_setting(p_dm);
 
-	#if 0 /*(DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))*/
+	#if 0 /*(DM_ODM_SUPPORT_TYPE & (ODM_CE))*/
 	if (*(p_dm->p_is_power_saving) == true) {
 
 		PHYDM_DBG(p_dm, DBG_COMMON_FLOW, ("PHYDM power saving mode\n"));
@@ -1746,7 +1471,7 @@ phydm_watchdog(
 	phydm_dynamic_rx_path(p_dm);
 #endif
 
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 	phydm_beamforming_watchdog(p_dm);
 #endif
 
@@ -2332,229 +2057,6 @@ phydm_cmn_info_query(
 	}
 }
 
-
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-void
-odm_init_all_work_items(struct PHY_DM_STRUCT	*p_dm)
-{
-
-	struct _ADAPTER		*p_adapter = p_dm->adapter;
-#if USE_WORKITEM
-
-#ifdef CONFIG_DYNAMIC_RX_PATH
-	odm_initialize_work_item(p_dm,
-			 &p_dm->dm_drp_table.phydm_dynamic_rx_path_workitem,
-		 (RT_WORKITEM_CALL_BACK)phydm_dynamic_rx_path_workitem_callback,
-				 (void *)p_adapter,
-				 "DynamicRxPathWorkitem");
-
-#endif
-
-#ifdef CONFIG_ADAPTIVE_SOML
-	odm_initialize_work_item(p_dm,
-			 &p_dm->dm_soml_table.phydm_adaptive_soml_workitem,
-		 (RT_WORKITEM_CALL_BACK)phydm_adaptive_soml_workitem_callback,
-				 (void *)p_adapter,
-				 "AdaptiveSOMLWorkitem");
-#endif
-
-#ifdef CONFIG_S0S1_SW_ANTENNA_DIVERSITY
-	odm_initialize_work_item(p_dm,
-		 &p_dm->dm_swat_table.phydm_sw_antenna_switch_workitem,
-			 (RT_WORKITEM_CALL_BACK)odm_sw_antdiv_workitem_callback,
-				 (void *)p_adapter,
-				 "AntennaSwitchWorkitem");
-#endif
-#if (defined(CONFIG_HL_SMART_ANTENNA))
-	odm_initialize_work_item(p_dm,
-			 &p_dm->dm_sat_table.hl_smart_antenna_workitem,
-		 (RT_WORKITEM_CALL_BACK)phydm_beam_switch_workitem_callback,
-				 (void *)p_adapter,
-				 "hl_smart_ant_workitem");
-
-	odm_initialize_work_item(p_dm,
-		 &p_dm->dm_sat_table.hl_smart_antenna_decision_workitem,
-		 (RT_WORKITEM_CALL_BACK)phydm_beam_decision_workitem_callback,
-				 (void *)p_adapter,
-				 "hl_smart_ant_decision_workitem");
-#endif
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->path_div_switch_workitem),
-		(RT_WORKITEM_CALL_BACK)odm_path_div_chk_ant_switch_workitem_callback,
-		(void *)p_adapter,
-		"SWAS_WorkItem");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->cck_path_diversity_workitem),
-		(RT_WORKITEM_CALL_BACK)odm_cck_tx_path_diversity_work_item_callback,
-		(void *)p_adapter,
-		"CCKTXPathDiversityWorkItem");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->ra_rpt_workitem),
-		(RT_WORKITEM_CALL_BACK)halrf_update_init_rate_work_item_callback,
-		(void *)p_adapter,
-		"ra_rpt_workitem");
-
-#if (defined(CONFIG_5G_CG_SMART_ANT_DIVERSITY)) || (defined(CONFIG_2G_CG_SMART_ANT_DIVERSITY))
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->fast_ant_training_workitem),
-		(RT_WORKITEM_CALL_BACK)odm_fast_ant_training_work_item_callback,
-		(void *)p_adapter,
-		"fast_ant_training_workitem");
-#endif
-
-#endif /*#if USE_WORKITEM*/
-
-#if (BEAMFORMING_SUPPORT == 1)
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_enter_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_enter_work_item_callback,
-		(void *)p_adapter,
-		"txbf_enter_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_leave_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_leave_work_item_callback,
-		(void *)p_adapter,
-		"txbf_leave_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_fw_ndpa_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_fw_ndpa_work_item_callback,
-		(void *)p_adapter,
-		"txbf_fw_ndpa_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_clk_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_clk_work_item_callback,
-		(void *)p_adapter,
-		"txbf_clk_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_rate_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_rate_work_item_callback,
-		(void *)p_adapter,
-		"txbf_rate_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_status_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_status_work_item_callback,
-		(void *)p_adapter,
-		"txbf_status_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_reset_tx_path_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_reset_tx_path_work_item_callback,
-		(void *)p_adapter,
-		"txbf_reset_tx_path_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->beamforming_info.txbf_info.txbf_get_tx_rate_work_item),
-		(RT_WORKITEM_CALL_BACK)hal_com_txbf_get_tx_rate_work_item_callback,
-		(void *)p_adapter,
-		"txbf_get_tx_rate_work_item");
-#endif
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->adaptivity.phydm_pause_edcca_work_item),
-		(RT_WORKITEM_CALL_BACK)phydm_pause_edcca_work_item_callback,
-		(void *)p_adapter,
-		"phydm_pause_edcca_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->adaptivity.phydm_resume_edcca_work_item),
-		(RT_WORKITEM_CALL_BACK)phydm_resume_edcca_work_item_callback,
-		(void *)p_adapter,
-		"phydm_resume_edcca_work_item");
-
-#if (PHYDM_LA_MODE_SUPPORT == 1)
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->adcsmp.adc_smp_work_item),
-		(RT_WORKITEM_CALL_BACK)adc_smp_work_item_callback,
-		(void *)p_adapter,
-		"adc_smp_work_item");
-
-	odm_initialize_work_item(
-		p_dm,
-		&(p_dm->adcsmp.adc_smp_work_item_1),
-		(RT_WORKITEM_CALL_BACK)adc_smp_work_item_callback,
-		(void *)p_adapter,
-		"adc_smp_work_item_1");
-#endif
-
-}
-
-void
-odm_free_all_work_items(struct PHY_DM_STRUCT	*p_dm)
-{
-#if USE_WORKITEM
-
-#ifdef CONFIG_S0S1_SW_ANTENNA_DIVERSITY
-	odm_free_work_item(&(p_dm->dm_swat_table.phydm_sw_antenna_switch_workitem));
-#endif
-
-#ifdef CONFIG_DYNAMIC_RX_PATH
-	odm_free_work_item(&(p_dm->dm_drp_table.phydm_dynamic_rx_path_workitem));
-#endif
-
-#ifdef CONFIG_ADAPTIVE_SOML
-	odm_free_work_item(&(p_dm->dm_soml_table.phydm_adaptive_soml_workitem));
-#endif
-
-
-#if (defined(CONFIG_HL_SMART_ANTENNA))
-	odm_free_work_item(&(p_dm->dm_sat_table.hl_smart_antenna_workitem));
-	odm_free_work_item(&(p_dm->dm_sat_table.hl_smart_antenna_decision_workitem));
-#endif
-
-	odm_free_work_item(&(p_dm->path_div_switch_workitem));
-	odm_free_work_item(&(p_dm->cck_path_diversity_workitem));
-#if (defined(CONFIG_5G_CG_SMART_ANT_DIVERSITY)) || (defined(CONFIG_2G_CG_SMART_ANT_DIVERSITY))
-	odm_free_work_item(&(p_dm->fast_ant_training_workitem));
-#endif
-	odm_free_work_item(&(p_dm->ra_rpt_workitem));
-	/*odm_free_work_item((&p_dm->sbdcnt_workitem));*/
-#endif
-
-#if (BEAMFORMING_SUPPORT == 1)
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_enter_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_leave_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_fw_ndpa_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_clk_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_rate_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_status_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_reset_tx_path_work_item));
-	odm_free_work_item((&p_dm->beamforming_info.txbf_info.txbf_get_tx_rate_work_item));
-#endif
-
-	odm_free_work_item((&p_dm->adaptivity.phydm_pause_edcca_work_item));
-	odm_free_work_item((&p_dm->adaptivity.phydm_resume_edcca_work_item));
-
-#if (PHYDM_LA_MODE_SUPPORT == 1)
-	odm_free_work_item((&p_dm->adcsmp.adc_smp_work_item));
-	odm_free_work_item((&p_dm->adcsmp.adc_smp_work_item_1));
-#endif
-
-}
-#endif /*#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)*/
-
 void
 odm_init_all_timers(
 	struct PHY_DM_STRUCT	*p_dm
@@ -2574,20 +2076,7 @@ odm_init_all_timers(
 	phydm_dynamic_rx_path_timers(p_dm, INIT_DRP_TIMMER);
 #endif
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	odm_initialize_timer(p_dm, &p_dm->path_div_switch_timer,
-		(void *)odm_path_div_chk_ant_switch_callback, NULL, "PathDivTimer");
-	odm_initialize_timer(p_dm, &p_dm->cck_path_diversity_timer,
-		(void *)odm_cck_tx_path_diversity_callback, NULL, "cck_path_diversity_timer");
-	odm_initialize_timer(p_dm, &p_dm->sbdcnt_timer,
-			     (void *)phydm_sbd_callback, NULL, "SbdTimer");
-#if (BEAMFORMING_SUPPORT == 1)
-	odm_initialize_timer(p_dm, &p_dm->beamforming_info.txbf_info.txbf_fw_ndpa_timer,
-		(void *)hal_com_txbf_fw_ndpa_timer_callback, NULL, "txbf_fw_ndpa_timer");
-#endif
-#endif
-
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 #if (BEAMFORMING_SUPPORT == 1)
 	odm_initialize_timer(p_dm, &p_dm->beamforming_info.beamforming_timer,
 		(void *)beamforming_sw_timer_callback, NULL, "beamforming_timer");
@@ -2600,14 +2089,6 @@ odm_cancel_all_timers(
 	struct PHY_DM_STRUCT	*p_dm
 )
 {
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	/*  */
-	/* 2012/01/12 MH Temp BSOD fix. We need to find NIC allocate mem fail reason in */
-	/* win7 platform. */
-	/*  */
-	HAL_ADAPTER_STS_CHK(p_dm);
-#endif
-
 #if (defined(CONFIG_PHYDM_ANTENNA_DIVERSITY))
 	odm_ant_div_timers(p_dm, CANCEL_ANTDIV_TIMMER);
 #endif
@@ -2623,16 +2104,7 @@ odm_cancel_all_timers(
 	phydm_dynamic_rx_path_timers(p_dm, CANCEL_DRP_TIMMER);
 #endif
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	odm_cancel_timer(p_dm, &p_dm->path_div_switch_timer);
-	odm_cancel_timer(p_dm, &p_dm->cck_path_diversity_timer);
-	odm_cancel_timer(p_dm, &p_dm->sbdcnt_timer);
-#if (BEAMFORMING_SUPPORT == 1)
-	odm_cancel_timer(p_dm, &p_dm->beamforming_info.txbf_info.txbf_fw_ndpa_timer);
-#endif
-#endif
-
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 #if (BEAMFORMING_SUPPORT == 1)
 	odm_cancel_timer(p_dm, &p_dm->beamforming_info.beamforming_timer);
 #endif
@@ -2659,16 +2131,7 @@ odm_release_all_timers(
 	phydm_dynamic_rx_path_timers(p_dm, RELEASE_DRP_TIMMER);
 #endif
 
-#if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
-	odm_release_timer(p_dm, &p_dm->path_div_switch_timer);
-	odm_release_timer(p_dm, &p_dm->cck_path_diversity_timer);
-	odm_release_timer(p_dm, &p_dm->sbdcnt_timer);
-#if (BEAMFORMING_SUPPORT == 1)
-	odm_release_timer(p_dm, &p_dm->beamforming_info.txbf_info.txbf_fw_ndpa_timer);
-#endif
-#endif
-
-#if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))
+#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
 #if (BEAMFORMING_SUPPORT == 1)
 	odm_release_timer(p_dm, &p_dm->beamforming_info.beamforming_timer);
 #endif
