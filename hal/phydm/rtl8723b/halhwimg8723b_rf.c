@@ -832,13 +832,8 @@ odm_read_and_config_mp_8723b_txpwr_lmt(
 )
 {
 	u32	i = 0;
-#if (DM_ODM_SUPPORT_TYPE == ODM_IOT)
-	u32	array_len = sizeof(array_mp_8723b_txpwr_lmt)/sizeof(u8);
-	u8	*array = (u8 *)array_mp_8723b_txpwr_lmt;
-#else
 	u32	array_len = sizeof(array_mp_8723b_txpwr_lmt)/sizeof(u8 *);
 	u8	**array = (u8 **)array_mp_8723b_txpwr_lmt;
-#endif
 
 #if (DM_ODM_SUPPORT_TYPE == ODM_WIN)
 	struct _ADAPTER	*adapter = p_dm->adapter;
