@@ -16,7 +16,6 @@
 #define __RTW_EEPROM_H__
 
 
-#define	RTL8712_EEPROM_ID			0x8712
 /* #define	EEPROM_MAX_SIZE			256 */
 
 #define	HWSET_MAX_SIZE_128		128

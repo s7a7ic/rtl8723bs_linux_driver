@@ -41,7 +41,6 @@
 enum _NIC_VERSION {
 
 	RTL8711_NIC,
-	RTL8712_NIC,
 	RTL8713_NIC,
 	RTL8716_NIC
 
@@ -156,7 +155,6 @@ struct specific_device_id {
 struct registry_priv {
 	u8	chip_version;
 	u8	rfintfs;
-	u8	lbkmode;
 	u8	hci;
 	NDIS_802_11_SSID	ssid;
 	u8	network_mode;	/* infra, ad-hoc, auto */
