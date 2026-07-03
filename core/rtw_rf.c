@@ -580,11 +580,7 @@ const u8 _rf_type_to_rf_rx_cnt[] = {
 		COUNTRY_CHPLAN_ASSIGN_DEF_MODULE_FLAGS(_def_module_flags) \
 	}
 
-#ifdef CONFIG_CUSTOMIZED_COUNTRY_CHPLAN_MAP
-
-#include "../platform/custom_country_chplan.h"
-
-#elif RTW_DEF_MODULE_REGULATORY_CERT
+#if RTW_DEF_MODULE_REGULATORY_CERT
 
 #if (RTW_DEF_MODULE_REGULATORY_CERT & RTW_MODULE_RTL8821AE_HMC_M2) /* 2013 certify */
 static const struct country_chplan RTL8821AE_HMC_M2_country_chplan_exc_map[] = {
@@ -734,7 +730,7 @@ static const struct country_chplan *rtw_def_module_get_chplan_from_country(const
 exit:
 	return ent;
 }
-#endif /* CONFIG_CUSTOMIZED_COUNTRY_CHPLAN_MAP or RTW_DEF_MODULE_REGULATORY_CERT */
+#endif /* RTW_DEF_MODULE_REGULATORY_CERT */
 
 static const struct country_chplan country_chplan_map[] = {
 	COUNTRY_CHPLAN_ENT("AD", 0x26, 1, 0x000), /* Andorra */
@@ -986,19 +982,14 @@ const struct country_chplan *rtw_get_chplan_from_country(const char *country_cod
 	code[0] = alpha_to_upper(country_code[0]);
 	code[1] = alpha_to_upper(country_code[1]);
 
-#if !defined(CONFIG_CUSTOMIZED_COUNTRY_CHPLAN_MAP) && RTW_DEF_MODULE_REGULATORY_CERT
+#if RTW_DEF_MODULE_REGULATORY_CERT
 	ent = rtw_def_module_get_chplan_from_country(code);
 	if (ent != NULL)
 		goto exit;
 #endif
 
-#ifdef CONFIG_CUSTOMIZED_COUNTRY_CHPLAN_MAP
-	map = CUSTOMIZED_country_chplan_map;
-	map_sz = sizeof(CUSTOMIZED_country_chplan_map) / sizeof(struct country_chplan);
-#else
 	map = country_chplan_map;
 	map_sz = sizeof(country_chplan_map) / sizeof(struct country_chplan);
-#endif
 
 	for (i = 0; i < map_sz; i++) {
 		if (strncmp(code, map[i].alpha2, 2) == 0) {
