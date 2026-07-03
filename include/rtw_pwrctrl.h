@@ -433,10 +433,6 @@ struct pwrctrl_priv {
 	u8		brfoffbyhw;
 	unsigned long PS_BBRegBackup[PSBBREG_TOTALCNT];
 
-#ifdef CONFIG_INTEL_PROXIM
-	u8	stored_power_mgnt;
-#endif
-
 #ifdef CONFIG_LPS_POFF
 	lps_poff_info_t	*plps_poff_info;
 #endif

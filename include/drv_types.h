@@ -1049,18 +1049,6 @@ enum _NAPI_STATE {
 };
 #endif
 
-#ifdef CONFIG_INTEL_PROXIM
-struct proxim {
-	bool proxim_support;
-	bool proxim_on;
-
-	void *proximity_priv;
-	int (*proxim_rx)(_adapter *padapter,
-			 union recv_frame *precv_frame);
-	u8(*proxim_get_var)(_adapter *padapter, u8 type);
-};
-#endif /* CONFIG_INTEL_PROXIM */
-
 struct tsf_info {
 	u8 sync_port;/*tsf sync from portx*/
 	u8 offset; /*tsf timer offset*/
@@ -1266,13 +1254,6 @@ struct _ADAPTER {
 
 	struct br_ext_info		ethBrExtInfo;
 #endif /* CONFIG_BR_EXT */
-
-#ifdef CONFIG_INTEL_PROXIM
-	/* intel Proximity, should be alloc mem
-	 * in intel Proximity module and can only
-	 * be used in intel Proximity mode */
-	struct proxim proximity;
-#endif /* CONFIG_INTEL_PROXIM */
 
 	/* for debug purpose */
 	u8 fix_rate;
