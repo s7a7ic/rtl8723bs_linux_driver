@@ -471,7 +471,7 @@ phydm_supportability_init_ce(
 			/*ODM_BB_PWR_TRAIN		|*/
 			ODM_BB_RATE_ADAPTIVE	|
 			ODM_BB_CFO_TRACKING		|
-			ODM_BB_ENV_MONITOR			|
+			/*ODM_BB_ENV_MONITOR			|*/
 			ODM_BB_PRIMARY_CCA;
 		break;
 	#endif
