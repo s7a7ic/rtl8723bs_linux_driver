@@ -463,13 +463,12 @@ phydm_supportability_init_ce(
 	#if (RTL8723B_SUPPORT == 1)
 	case	ODM_RTL8723B:
 		support_ability |=
-			ODM_BB_DIG				|
+			/*ODM_BB_DIG				|*/
 			ODM_BB_RA_MASK			|
 			/*ODM_BB_DYNAMIC_TXPWR	|*/
 			ODM_BB_FA_CNT			|
 			ODM_BB_RSSI_MONITOR		|
 			ODM_BB_CCK_PD			|
-			/*ODM_BB_PWR_TRAIN		|*/
 			ODM_BB_RATE_ADAPTIVE	|
 			ODM_BB_CFO_TRACKING		|
 			ODM_BB_ENV_MONITOR;
@@ -700,7 +699,7 @@ phydm_supportability_init_ap(
 	#if (RTL8723B_SUPPORT == 1)
 	case	ODM_RTL8723B:
 		support_ability |=
-			ODM_BB_DIG				|
+			/*ODM_BB_DIG				|*/
 			ODM_BB_RA_MASK			|
 			ODM_BB_FA_CNT			|
 			ODM_BB_RSSI_MONITOR		|
