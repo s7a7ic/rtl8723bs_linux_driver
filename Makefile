@@ -1052,9 +1052,6 @@ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
 ccflags-y += -DCONFIG_LITTLE_ENDIAN
 ccflags-y += -DCONFIG_PLATFORM_MSTAR
 ccflags-y += -DCONFIG_PLATFORM_MSTAR_HIGH
-ifeq ($(CONFIG_USB_HCI), y)
-ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX -DCONFIG_FIX_NR_BULKIN_BUFFER
-endif
 ARCH:=arm
 CROSS_COMPILE:= /usr/src/bin/arm-none-linux-gnueabi-
 KVER:= 3.1.10
@@ -1207,7 +1204,6 @@ endif
 
 ifeq ($(CONFIG_PLATFORM_TI_DM365), y)
 ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_TI_DM365
-ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
 ccflags-y += -DCONFIG_SINGLE_XMIT_BUF -DCONFIG_SINGLE_RECV_BUF
 ARCH := arm
 #CROSS_COMPILE := /home/cnsd4/Appro/mv_pro_5.0/montavista/pro/devkit/arm/v5t_le/bin/arm_v5t_le-
@@ -1512,10 +1508,6 @@ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
 #ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
 ccflags-y += -DCONFIG_QOS_OPTIMIZATION
 
-ifeq ($(CONFIG_USB_HCI), y)
-ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
-#_PLATFORM_FILES += platform/platform_ARM_SUNxI_usb.o
-endif
 ifeq ($(CONFIG_SDIO_HCI), y)
 _PLATFORM_FILES += platform/platform_ARM_SUNnI_sdio.o
 endif
@@ -1552,9 +1544,6 @@ ccflags-y += -Wno-error=date-time
 ifeq ($(RTK_ANDROID_VERSION), nougat)
 ccflags-y += -DRTW_P2P_GROUP_INTERFACE=1
 endif
-ifeq ($(CONFIG_USB_HCI), y)
-ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
-endif
 
 ARCH := arm64
 
@@ -1572,8 +1561,6 @@ ccflags-y += -DCONFIG_PLATFORM_NOVATEK_NT72668
 ccflags-y += -DCONFIG_LITTLE_ENDIAN
 ccflags-y += -DCONFIG_CONCURRENT_MODE
 ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
-ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
-ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
 ARCH ?= arm
 CROSS_COMPILE := arm-linux-gnueabihf-
 KVER := 3.8.0

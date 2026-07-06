@@ -116,16 +116,6 @@ int rtw_os_alloc_recvframe(_adapter *padapter, union recv_frame *precvframe, u8 
 
 #endif
 
-#ifdef CONFIG_USE_USB_BUFFER_ALLOC_RX
-		RTW_INFO("%s:can not allocate memory for skb copy\n", __func__);
-
-		precvframe->u.hdr.pkt = NULL;
-
-		/* rtw_free_recvframe(precvframe, pfree_recv_queue); */
-		/*exit_rtw_os_recv_resource_alloc;*/
-
-		res = _FAIL;
-#else
 		if ((pattrib->mfrag == 1) && (pattrib->frag_num == 0)) {
 			RTW_INFO("%s: alloc_skb fail , drop frag frame\n", __FUNCTION__);
 			/* rtw_free_recvframe(precvframe, pfree_recv_queue); */
@@ -149,7 +139,6 @@ int rtw_os_alloc_recvframe(_adapter *padapter, union recv_frame *precvframe, u8 
 			/*exit_rtw_os_recv_resource_alloc;*/
 			res = _FAIL;
 		}
-#endif
 	}
 
 exit_rtw_os_recv_resource_alloc:
