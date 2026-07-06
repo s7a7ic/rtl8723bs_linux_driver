@@ -504,22 +504,6 @@ uint rtw_FileMaskEfuse = 0;
 module_param(rtw_FileMaskEfuse, uint, 0644);
 MODULE_PARM_DESC(rtw_FileMaskEfuse, "default drv Mask Efuse value:0");
 
-uint rtw_rxgain_offset_2g = 0;
-module_param(rtw_rxgain_offset_2g, uint, 0644);
-MODULE_PARM_DESC(rtw_rxgain_offset_2g, "default RF Gain 2G Offset value:0");
-
-uint rtw_rxgain_offset_5gl = 0;
-module_param(rtw_rxgain_offset_5gl, uint, 0644);
-MODULE_PARM_DESC(rtw_rxgain_offset_5gl, "default RF Gain 5GL Offset value:0");
-
-uint rtw_rxgain_offset_5gm = 0;
-module_param(rtw_rxgain_offset_5gm, uint, 0644);
-MODULE_PARM_DESC(rtw_rxgain_offset_5gm, "default RF Gain 5GM Offset value:0");
-
-uint rtw_rxgain_offset_5gh = 0;
-module_param(rtw_rxgain_offset_5gh, uint, 0644);
-MODULE_PARM_DESC(rtw_rxgain_offset_5gm, "default RF Gain 5GL Offset value:0");
-
 uint rtw_pll_ref_clk_sel = CONFIG_RTW_PLL_REF_CLK_SEL;
 module_param(rtw_pll_ref_clk_sel, uint, 0644);
 MODULE_PARM_DESC(rtw_pll_ref_clk_sel, "force pll_ref_clk_sel, 0xF:use autoload value");
@@ -954,10 +938,6 @@ uint loadparam(_adapter *padapter)
 #ifdef CONFIG_BACKGROUND_NOISE_MONITOR
 	registry_par->nm_mode = (u8)rtw_nm;
 #endif
-	registry_par->reg_rxgain_offset_2g = (u32) rtw_rxgain_offset_2g;
-	registry_par->reg_rxgain_offset_5gl = (u32) rtw_rxgain_offset_5gl;
-	registry_par->reg_rxgain_offset_5gm = (u32) rtw_rxgain_offset_5gm;
-	registry_par->reg_rxgain_offset_5gh = (u32) rtw_rxgain_offset_5gh;
 
 #ifdef CONFIG_DFS_MASTER
 	registry_par->dfs_region_domain = (u8)rtw_dfs_region_domain;

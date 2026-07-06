@@ -343,10 +343,6 @@ struct registry_priv {
 #ifdef CONFIG_BACKGROUND_NOISE_MONITOR
 	u8 nm_mode;
 #endif
-	u32	reg_rxgain_offset_2g;
-	u32	reg_rxgain_offset_5gl;
-	u32	reg_rxgain_offset_5gm;
-	u32	reg_rxgain_offset_5gh;
 
 #ifdef CONFIG_DFS_MASTER
 	u8 dfs_region_domain;
