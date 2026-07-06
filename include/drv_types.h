@@ -268,8 +268,6 @@ struct registry_priv {
 	u8	antdiv_type;
 	u8	drv_ant_band_switch;
 
-	u8	switch_usb_mode;
-
 	u8	usbss_enable;/* 0:disable,1:enable */
 	u8	hwpdn_mode;/* 0:disable,1:enable,2:decide by EFUSE config */
 	u8	hwpwrp_detect;/* 0:disable,1:enable */
@@ -1220,9 +1218,6 @@ struct _ADAPTER {
 	/*	Added by Albert 2012/12/06 */
 	/*	The driver will show the current P2P status when the upper application reads it. */
 	u8 bShowGetP2PState;
-#endif
-#ifdef CONFIG_AUTOSUSPEND
-	u8	bDisableAutosuspend;
 #endif
 
 	u8 isprimary; /* is primary adapter or not */
