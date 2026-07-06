@@ -87,9 +87,6 @@ int rtw_check_fw_ps = 1;
 int rtw_early_mode = 1;
 #endif
 
-int rtw_usb_rxagg_mode = 2;/* RX_AGG_DMA=1, RX_AGG_USB=2 */
-module_param(rtw_usb_rxagg_mode, int, 0644);
-
 int rtw_dynamic_agg_enable = 1;
 module_param(rtw_dynamic_agg_enable, int, 0644);
 
@@ -812,7 +809,6 @@ uint loadparam(_adapter *padapter)
 	registry_par->software_decrypt = (u8)rtw_software_decrypt;
 
 	registry_par->acm_method = (u8)rtw_acm_method;
-	registry_par->usb_rxagg_mode = (u8)rtw_usb_rxagg_mode;
 	registry_par->dynamic_agg_enable = (u8)rtw_dynamic_agg_enable;
 
 	/* WMM */

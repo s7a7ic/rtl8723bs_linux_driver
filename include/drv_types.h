@@ -176,7 +176,6 @@ struct registry_priv {
 #ifdef CONFIG_WMMPS_STA
 	u8	wmm_smart_ps;
 #endif /* CONFIG_WMMPS_STA */
-	u8   usb_rxagg_mode;
 	u8	dynamic_agg_enable;
 	u8	long_retry_lmt;
 	u8	short_retry_lmt;
