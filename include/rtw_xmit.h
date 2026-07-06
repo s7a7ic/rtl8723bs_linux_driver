@@ -39,11 +39,7 @@
 /* xmit extension buff defination */
 #define MAX_XMIT_EXTBUF_SZ	(1536)
 
-#ifdef CONFIG_SINGLE_XMIT_BUF
-	#define NR_XMIT_EXTBUFF	(1)
-#else
-	#define NR_XMIT_EXTBUFF	(32)
-#endif
+#define NR_XMIT_EXTBUFF	(32)
 
 #ifdef CONFIG_RTL8812A
 	#define MAX_CMDBUF_SZ	(512 * 17)
