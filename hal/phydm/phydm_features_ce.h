@@ -13,8 +13,8 @@
  *
  *****************************************************************************/
 
-#ifndef	__PHYDM_FEATURES_CE_H__
-#define __PHYDM_FEATURES_CE
+#ifndef __PHYDM_FEATURES_CE_H__
+#define __PHYDM_FEATURES_CE_H__
 
 #if (RTL8822B_SUPPORT == 1)
 	/*#define PHYDM_PHYSTAUS_SMP_MODE*/
@@ -100,4 +100,4 @@
 #define	PHYDM_SUPPORT_RSSI_MONITOR
 /*#define	PHYDM_AUTO_DEGBUG*/
 
-#endif
+#endif /* __PHYDM_FEATURES_CE_H__ */

@@ -13,8 +13,8 @@
  *
  *****************************************************************************/
 
-#ifndef	__PHYDM_FEATURES_AP_H__
-#define __PHYDM_FEATURES_AP
+#ifndef __PHYDM_FEATURES_AP_H__
+#define __PHYDM_FEATURES_AP_H__
 
 #if (RTL8822B_SUPPORT == 1)
 	/*#define PHYDM_PHYSTAUS_SMP_MODE*/
@@ -111,4 +111,4 @@
 #endif
 /* --------------------------------------------------*/
 
-#endif
+#endif /* __PHYDM_FEATURES_AP_H__ */
