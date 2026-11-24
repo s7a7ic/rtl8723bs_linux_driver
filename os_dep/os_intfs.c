@@ -309,8 +309,8 @@ int rtw_nm = 1;/*noise monitor*/
 module_param(rtw_nm, int, 0644);
 #endif
 
-char *ifname = "wlan%d";
-module_param(ifname, charp, 0644);
+char ifname[IFNAMSIZ] = "wlan%d";
+module_param_string(ifname, ifname, IFNAMSIZ, 0644);
 MODULE_PARM_DESC(ifname, "The default name to allocate for first interface");
 
 char *if2name = "wlan%d";
@@ -1254,7 +1254,11 @@ int rtw_ndev_init(struct net_device *dev)
 
 	RTW_PRINT(FUNC_ADPT_FMT" if%d mac_addr="MAC_FMT"\n"
 		, FUNC_ADPT_ARG(adapter), (adapter->iface_id + 1), MAC_ARG(dev->dev_addr));
+	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 3, 0))
+	strscpy(adapter->old_ifname, dev->name, IFNAMSIZ);
+	#else
 	strncpy(adapter->old_ifname, dev->name, IFNAMSIZ);
+	#endif
 	adapter->old_ifname[IFNAMSIZ - 1] = '\0';
 	rtw_adapter_proc_init(dev);
 

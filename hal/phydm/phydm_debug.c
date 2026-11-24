@@ -2992,7 +2992,7 @@ phydm_fw_trace_handler(
 	c2h_seq = (buf_0 & 0xf0) >> 4;
 	/*PHYDM_DBG(p_dm, DBG_FW_TRACE,("[FW debug message] freg_num = (( %d )), c2h_seq = (( %d ))\n", freg_num,c2h_seq ));*/
 
-	/*strncpy(debug_trace_11byte,&cmd_buf[1],(cmd_len-1));*/
+	/*memcpy(debug_trace_11byte,&cmd_buf[1],(cmd_len-1));*/
 	/*debug_trace_11byte[cmd_len-1] = '\0';*/
 	/*PHYDM_DBG(p_dm, DBG_FW_TRACE,("[FW debug message] %s\n", debug_trace_11byte));*/
 	/*PHYDM_DBG(p_dm, DBG_FW_TRACE,("[FW debug message] cmd_len = (( %d ))\n", cmd_len));*/
@@ -3016,7 +3016,7 @@ phydm_fw_trace_handler(
 		return;
 	}
 
-	strncpy((char *)&(p_dm->fw_debug_trace[p_dm->c2h_cmd_start]), (char *)&cmd_buf[1], (cmd_len - 1));
+	memcpy((char *)&(p_dm->fw_debug_trace[p_dm->c2h_cmd_start]), (char *)&cmd_buf[1], (cmd_len - 1));
 	p_dm->c2h_cmd_start += (cmd_len - 1);
 	p_dm->fw_buff_is_enpty = false;
 
