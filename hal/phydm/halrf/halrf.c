@@ -20,12 +20,8 @@
 #include "mp_precomp.h"
 #include "phydm_precomp.h"
 
-void halrf_basic_profile(
-	void			*p_dm_void,
-	u32			*_used,
-	char			*output,
-	u32			*_out_len
-)
+void halrf_basic_profile(void *p_dm_void, u32 *_used, char *output,
+	u32 *_out_len)
 {
 #ifdef CONFIG_PHYDM_DEBUG_FUNCTION
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
@@ -78,7 +74,6 @@ u32 halrf_psd_log2base(IN u32 val)
 		shiftcount++;
 	}
 
-
 	val_integerd_b = shiftcount + 1;
 
 	tmp2 = 1;
@@ -96,16 +91,9 @@ u32 halrf_psd_log2base(IN u32 val)
 	result = val_integerd_b * 100 - val_fractiond_b;
 	
 	return result;
-
-
 }
 
-void phydm_get_iqk_cfir(
-	void *p_dm_void,
-	u8 idx,
-	u8 path,
-	boolean debug
-)
+void phydm_get_iqk_cfir(void *p_dm_void, u8 idx, u8 path, boolean debug)
 {
 	struct PHY_DM_STRUCT	*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _IQK_INFORMATION	*p_iqk_info = &p_dm->IQK_info;
@@ -134,11 +122,7 @@ void phydm_get_iqk_cfir(
 	odm_set_bb_reg(p_dm, 0x1b0c, BIT(13) | BIT(12), 0x0);
 }
 
-void
-halrf_iqk_xym_enable(
-	struct PHY_DM_STRUCT *p_dm,
-	u8 xym_enable
-	)
+void halrf_iqk_xym_enable(struct PHY_DM_STRUCT *p_dm, u8 xym_enable)
 {
 	struct _IQK_INFORMATION *p_iqk_info = &p_dm->IQK_info;
 
@@ -150,12 +134,9 @@ halrf_iqk_xym_enable(
 	PHYDM_DBG(p_dm, ODM_COMP_CALIBRATION, ("[IQK]%-20s %s\n", "xym_read = ", (p_iqk_info->xym_read ? "true": "false")));	
 }
 
-void
-halrf_iqk_xym_read(
-	void *p_dm_void,
-	u8 path,
-	u8 xym_type /*0: rx_sym; 1: tx_xym; 2:gs1_xym; 3:gs2_sym; 4: rxk1_xym*/
- )
+void halrf_iqk_xym_read(void *p_dm_void, u8 path, u8 xym_type
+	/*0: rx_sym; 1: tx_xym; 2:gs1_xym; 3:gs2_sym; 4: rxk1_xym*/
+)
 {
 	struct PHY_DM_STRUCT	*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _IQK_INFORMATION *p_iqk_info = &p_dm->IQK_info;	
@@ -233,10 +214,9 @@ halrf_iqk_xym_read(
 	}
 }
 
-void halrf_iqk_xym_show(
-	struct PHY_DM_STRUCT *p_dm,
-	u8 xym_type /*0: rx_sym; 1: tx_xym; 2:gs1_xym; 3:gs2_sym; 4: rxk1_xym*/
- )
+void halrf_iqk_xym_show(struct PHY_DM_STRUCT *p_dm, u8 xym_type
+	/*0: rx_sym; 1: tx_xym; 2:gs1_xym; 3:gs2_sym; 4: rxk1_xym*/
+)
 {
 	u8 num, path, path_num, i;		
 	struct _IQK_INFORMATION *p_iqk_info = &p_dm->IQK_info;	
@@ -286,11 +266,7 @@ void halrf_iqk_xym_show(
 	}
 }
 
-
-void
-halrf_iqk_xym_dump(
-	void *p_dm_void
- )
+void halrf_iqk_xym_dump(void *p_dm_void)
 {
 	u32 tmp1, tmp2;
  	struct PHY_DM_STRUCT	 *p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
@@ -382,7 +358,6 @@ void halrf_iqk_info_dump(
 #endif
 	*_used = used;
 	*_out_len = out_len;
-
 }
 
 void halrf_get_fw_version(void	*p_dm_void)
@@ -419,8 +394,7 @@ void halrf_get_fw_version(void	*p_dm_void)
 #endif
 }
 
-
-void halrf_iqk_dbg(void	*p_dm_void)
+void halrf_iqk_dbg(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT *p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	u8 rf_path, j, reload_iqk = 0;
@@ -482,9 +456,6 @@ void halrf_iqk_dbg(void	*p_dm_void)
 	PHYDM_DBG(p_dm, ODM_COMP_CALIBRATION, ("%-20s: %llu %s\n",
 				"progressing_time", p_dm->rf_calibrate_info.iqk_progressing_time, "(ms)"));
 
-	
-
-
 	tmp = odm_read_4byte(p_dm, 0x1bf0);
 	for(rf_path = RF_PATH_A; rf_path <= RF_PATH_B; rf_path++)
 		for(j = 0; j < 2; j++)
@@ -502,9 +473,8 @@ void halrf_iqk_dbg(void	*p_dm_void)
 	PHYDM_DBG(p_dm, ODM_COMP_CALIBRATION, ("%-20s: %s\n",
 				"PATH_B-Rx result", (iqk_result[0][RF_PATH_B][1]) ?  "Fail" : "Pass"));
 #endif
-
-
 }
+
 void halrf_lck_dbg(struct PHY_DM_STRUCT *p_dm)
 {
 	PHYDM_DBG(p_dm, ODM_COMP_CALIBRATION, ("%-20s\n", "====== LCK Info ======"));
@@ -514,8 +484,7 @@ void halrf_lck_dbg(struct PHY_DM_STRUCT *p_dm)
 				"progressing_time", p_dm->rf_calibrate_info.lck_progressing_time, "(ms)"));
 }
 
-void
-halrf_iqk_dbg_cfir_backup(struct PHY_DM_STRUCT *p_dm)
+void halrf_iqk_dbg_cfir_backup(struct PHY_DM_STRUCT *p_dm)
 {
 	struct _IQK_INFORMATION *p_iqk_info = &p_dm->IQK_info;
 	u8	path, idx, i;
@@ -542,11 +511,7 @@ halrf_iqk_dbg_cfir_backup(struct PHY_DM_STRUCT *p_dm)
 	}
 }
 
-
-void
-halrf_iqk_dbg_cfir_backup_update(
-	struct PHY_DM_STRUCT			*p_dm
-)
+void halrf_iqk_dbg_cfir_backup_update(struct PHY_DM_STRUCT *p_dm)
 {
 	struct _IQK_INFORMATION	*p_iqk_info = &p_dm->IQK_info;
 	u8 i, path, idx;
@@ -580,11 +545,7 @@ halrf_iqk_dbg_cfir_backup_update(
 	PHYDM_DBG(p_dm, ODM_COMP_CALIBRATION, ("[IQK]%-20s\n", "update new CFIR"));
 }
 
-
-void
-halrf_iqk_dbg_cfir_reload(
-	struct PHY_DM_STRUCT			*p_dm
-)
+void halrf_iqk_dbg_cfir_reload(struct PHY_DM_STRUCT *p_dm)
 {
 	struct _IQK_INFORMATION	*p_iqk_info = &p_dm->IQK_info;
 	u8 i, path, idx;
@@ -618,8 +579,7 @@ halrf_iqk_dbg_cfir_reload(
 	PHYDM_DBG(p_dm, ODM_COMP_CALIBRATION, ("[IQK]%-20s\n", "write CFIR with default value"));
 }
 
-void
-halrf_iqk_dbg_cfir_write(
+void halrf_iqk_dbg_cfir_write(
 	struct PHY_DM_STRUCT			*p_dm,
 	u8	type,
 	u32 path,
@@ -635,8 +595,7 @@ halrf_iqk_dbg_cfir_write(
 		p_iqk_info->IQK_CFIR_imag[2][path][idx][i] = data;
 }
 
-void
-halrf_iqk_dbg_cfir_backup_show(struct PHY_DM_STRUCT *p_dm)
+void halrf_iqk_dbg_cfir_backup_show(struct PHY_DM_STRUCT *p_dm)
 {
 	struct _IQK_INFORMATION *p_iqk_info = &p_dm->IQK_info;
 	u8	path, idx, i;
@@ -657,11 +616,7 @@ halrf_iqk_dbg_cfir_backup_show(struct PHY_DM_STRUCT *p_dm)
 	}
 }
 
-void
-halrf_do_imr_test(
-	void	*p_dm_void,
-	u8  flag_imr_test
-)
+void halrf_do_imr_test(void *p_dm_void, u8 flag_imr_test)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 
@@ -725,11 +680,7 @@ void halrf_iqk_debug(
 		halrf_do_imr_test(p_dm, (u8)dm_value[1]);
 }
 
-void
-halrf_iqk_hwtx_check(
-	void *p_dm_void,
-	boolean		is_check
-)
+void halrf_iqk_hwtx_check(void *p_dm_void, boolean is_check)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _IQK_INFORMATION	*p_iqk_info = &p_dm->IQK_info;
@@ -746,8 +697,7 @@ halrf_iqk_hwtx_check(
 	}
 }
 
-void
-halrf_segment_iqk_trigger(
+void halrf_segment_iqk_trigger(
 	void			*p_dm_void,
 	boolean		clear,
 	boolean		segment_iqk
@@ -813,16 +763,9 @@ halrf_segment_iqk_trigger(
 		ODM_RT_TRACE(p_dm, ODM_COMP_CALIBRATION, ODM_DBG_LOUD, ("== Return the IQK CMD, because RFKs in Progress ==\n"));
 }
 
-
-
 #endif
 
-
-void
-halrf_rf_lna_setting(
-	void	*p_dm_void,
-	enum phydm_lna_set type
-)
+void halrf_rf_lna_setting(void *p_dm_void, enum phydm_lna_set type)
 {
 	struct PHY_DM_STRUCT *p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_	 *p_rf = &(p_dm->rf_table);
@@ -867,12 +810,9 @@ halrf_rf_lna_setting(
 		default:
 			break;
 		}
-
 	}
 
-
-void
-halrf_support_ability_debug(
+void halrf_support_ability_debug(
 	void		*p_dm_void,
 	char		input[][16],
 	u32		*_used,
@@ -888,7 +828,7 @@ halrf_support_ability_debug(
 	u8	i;
 
 	for (i = 0; i < 5; i++) {
-		if (input[i + 1]) {
+		if (input[i + 2][0]) {
 			PHYDM_SSCANF(input[i + 1], DCMD_DECIMAL, &dm_value[i]);
 		}
 	}
@@ -921,12 +861,8 @@ halrf_support_ability_debug(
 	*_out_len = out_len;
 }
 
-void
-halrf_cmn_info_init(
-	void		*p_dm_void,
-enum halrf_cmninfo_init_e	cmn_info,
-	u32			value
-)
+void halrf_cmn_info_init( void *p_dm_void, enum halrf_cmninfo_init_e cmn_info,
+	u32 value)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_				*p_rf = &(p_dm->rf_table);
@@ -943,13 +879,8 @@ enum halrf_cmninfo_init_e	cmn_info,
 	}
 }
 
-
-void
-halrf_cmn_info_hook(
-	void		*p_dm_void,
-enum halrf_cmninfo_hook_e cmn_info,
-	void		*p_value
-)
+void halrf_cmn_info_hook(void *p_dm_void, enum halrf_cmninfo_hook_e cmn_info,
+	void *p_value)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_				*p_rf = &(p_dm->rf_table);
@@ -973,12 +904,7 @@ enum halrf_cmninfo_hook_e cmn_info,
 	}
 }
 
-void
-halrf_cmn_info_set(
-	void		*p_dm_void,
-	u32			cmn_info,
-	u64			value
-)
+void halrf_cmn_info_set(void *p_dm_void, u32 cmn_info, u64 value)
 {
 	/*  */
 	/* This init variable may be changed in run time. */
@@ -1009,15 +935,9 @@ halrf_cmn_info_set(
 	}
 }
 
-u64
-halrf_cmn_info_get(
-	void		*p_dm_void,
-	u32			cmn_info
-)
+u64 halrf_cmn_info_get(void *p_dm_void, u32 cmn_info)
 {
-	/*  */
 	/* This init variable may be changed in run time. */
-	/*  */
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_				*p_rf = &(p_dm->rf_table);
 	u64	return_value = 0;
@@ -1043,10 +963,7 @@ halrf_cmn_info_get(
 	return	return_value;
 }
 
-void
-halrf_supportability_init_mp(
-	void		*p_dm_void
-)
+void halrf_supportability_init_mp(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_				*p_rf = &(p_dm->rf_table);
@@ -1101,10 +1018,7 @@ halrf_supportability_init_mp(
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("IC = ((0x%x)), RF_Supportability Init MP = ((0x%x))\n", p_dm->support_ic_type, p_rf->rf_supportability));
 }
 
-void
-halrf_supportability_init(
-	void		*p_dm_void
-)
+void halrf_supportability_init(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_				*p_rf = &(p_dm->rf_table);
@@ -1152,16 +1066,12 @@ halrf_supportability_init(
 			/*HAL_RF_DPK				|*/
 			0;
 		break;
-
 	}
 
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("IC = ((0x%x)), RF_Supportability Init = ((0x%x))\n", p_dm->support_ic_type, p_rf->rf_supportability));
 }
 
-void
-halrf_watchdog(
-	void			*p_dm_void
-)
+void halrf_watchdog(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	phydm_rf_watchdog(p_dm);
@@ -1197,12 +1107,7 @@ halrf_iqk_init(
 }
 #endif
 
-
-void
-halrf_iqk_trigger(
-	void			*p_dm_void,
-	boolean		is_recovery
-)
+void halrf_iqk_trigger(void *p_dm_void, boolean is_recovery)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _IQK_INFORMATION		*p_iqk_info = &p_dm->IQK_info;
@@ -1318,12 +1223,7 @@ halrf_iqk_trigger(
 		ODM_RT_TRACE(p_dm, ODM_COMP_CALIBRATION, ODM_DBG_LOUD, ("== Return the IQK CMD, because RFKs in Progress ==\n"));
 }
 
-
-
-void
-halrf_lck_trigger(
-	void			*p_dm_void
-)
+void halrf_lck_trigger(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _IQK_INFORMATION		*p_iqk_info = &p_dm->IQK_info;
@@ -1444,10 +1344,7 @@ halrf_lck_trigger(
 		ODM_RT_TRACE(p_dm, ODM_COMP_CALIBRATION, ODM_DBG_LOUD, ("== Return the LCK CMD, because RFK is in Progress ==\n"));
 }
 
-void
-halrf_init(
-	void			*p_dm_void
-)
+void halrf_init(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	
@@ -1462,7 +1359,3 @@ halrf_init(
 	/*iqk_init();*/
 	/*dpk_init();*/
 }
-
-
-
-

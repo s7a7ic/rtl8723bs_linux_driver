@@ -13,7 +13,6 @@
  *
  *****************************************************************************/
 
-
 #include <drv_types.h>
 #include <rtw_bt_mp.h>
 
@@ -26,7 +25,6 @@ void MPh2c_timeout_handle(void *FunctionContext)
 {
 	PADAPTER pAdapter;
 	PMPT_CONTEXT pMptCtx;
-
 
 	RTW_INFO("[MPT], MPh2c_timeout_handle\n");
 
@@ -67,8 +65,7 @@ u32 WaitC2Hevent(PADAPTER pAdapter, u8 *C2H_event, u32 delay_time)
 	return _TRUE;
 }
 
-BT_CTRL_STATUS
-mptbt_CheckC2hFrame(
+BT_CTRL_STATUS mptbt_CheckC2hFrame(
 	PADAPTER		Adapter,
 	PBT_H2C			pH2c,
 	PBT_EXT_C2H		pExtC2h
@@ -93,17 +90,16 @@ mptbt_CheckC2hFrame(
 	return c2hStatus;
 }
 
-BT_CTRL_STATUS
-mptbt_SendH2c(
+BT_CTRL_STATUS mptbt_SendH2c(
 	PADAPTER	Adapter,
 	PBT_H2C	pH2c,
-	u2Byte		h2cCmdLen
+	u16		h2cCmdLen
 )
 {
 	/* KIRQL				OldIrql = KeGetCurrentIrql(); */
 	BT_CTRL_STATUS	h2cStatus = BT_STATUS_H2C_SUCCESS;
 	PMPT_CONTEXT		pMptCtx = &(Adapter->mppriv.mpt_ctx);
-	u1Byte				i;
+	u8				i;
 
 	RTW_INFO("[MPT], mptbt_SendH2c()=========>\n");
 
@@ -151,10 +147,7 @@ mptbt_SendH2c(
 	return h2cStatus;
 }
 
-
-
-BT_CTRL_STATUS
-mptbt_CheckBtRspStatus(
+BT_CTRL_STATUS mptbt_CheckBtRspStatus(
 	PADAPTER			Adapter,
 	PBT_EXT_C2H			pExtC2h
 )
@@ -187,22 +180,19 @@ mptbt_CheckBtRspStatus(
 	return retStatus;
 }
 
-
-
-BT_CTRL_STATUS
-mptbt_BtFwOpCodeProcess(
+BT_CTRL_STATUS mptbt_BtFwOpCodeProcess(
 	PADAPTER		Adapter,
-	u1Byte			btFwOpCode,
-	u1Byte			opCodeVer,
-	pu1Byte			pH2cPar,
-	u1Byte			h2cParaLen
+	u8			btFwOpCode,
+	u8			opCodeVer,
+	u8			*pH2cPar,
+	u8			h2cParaLen
 )
 {
-	u1Byte				H2C_Parameter[6] = {0};
+	u8				H2C_Parameter[6] = {0};
 	PBT_H2C				pH2c = (PBT_H2C)&H2C_Parameter[0];
 	PMPT_CONTEXT		pMptCtx = &(Adapter->mppriv.mpt_ctx);
 	PBT_EXT_C2H			pExtC2h = (PBT_EXT_C2H)&pMptCtx->c2hBuf[0];
-	u2Byte				paraLen = 0, i;
+	u16				paraLen = 0, i;
 	BT_CTRL_STATUS	h2cStatus = BT_STATUS_H2C_SUCCESS, c2hStatus = BT_STATUS_C2H_SUCCESS;
 	BT_CTRL_STATUS	retStatus = BT_STATUS_H2C_BT_NO_RSP;
 
@@ -245,28 +235,24 @@ mptbt_BtFwOpCodeProcess(
 	return retStatus;
 }
 
-
-
-
-u2Byte
-mptbt_BtReady(
+u16 mptbt_BtReady(
 	PADAPTER		Adapter,
 	PBT_REQ_CMD	pBtReq,
 	PBT_RSP_CMD	pBtRsp
 )
 {
-	u1Byte				h2cParaBuf[6] = {0};
-	u1Byte				h2cParaLen = 0;
-	u2Byte				paraLen = 0;
-	u1Byte				retStatus = BT_STATUS_BT_OP_SUCCESS;
-	u1Byte				btOpcode;
-	u1Byte				btOpcodeVer = 0;
+	u8				h2cParaBuf[6] = {0};
+	u8				h2cParaLen = 0;
+	u16				paraLen = 0;
+	u8				retStatus = BT_STATUS_BT_OP_SUCCESS;
+	u8				btOpcode;
+	u8				btOpcodeVer = 0;
 	PMPT_CONTEXT		pMptCtx = &(Adapter->mppriv.mpt_ctx);
 	PBT_EXT_C2H			pExtC2h = (PBT_EXT_C2H)&pMptCtx->c2hBuf[0];
-	u1Byte				i;
-	u1Byte				btFwVer = 0, bdAddr[6] = {0};
-	u2Byte				btRealFwVer = 0;
-	pu2Byte			pu2Tmp = NULL;
+	u8				i;
+	u8				btFwVer = 0, bdAddr[6] = {0};
+	u16				btRealFwVer = 0;
+	u16				*pu2Tmp = NULL;
 
 	/*  */
 	/* check upper layer parameters */
@@ -296,7 +282,7 @@ mptbt_BtReady(
 		RTW_INFO("[MPT], Error!! status code=0x%x\n", pBtRsp->status);
 		return paraLen;
 	} else {
-		pu2Tmp = (pu2Byte)&pExtC2h->buf[0];
+		pu2Tmp = (u16 *)&pExtC2h->buf[0];
 		btRealFwVer = *pu2Tmp;
 		btFwVer = pExtC2h->buf[1];
 		RTW_INFO("[MPT], btRealFwVer=0x%x, btFwVer=0x%x\n", btRealFwVer, btFwVer);
@@ -337,7 +323,7 @@ mptbt_BtReady(
 		RTW_INFO(" 0x%x ", bdAddr[i]);
 	pBtRsp->status = BT_STATUS_SUCCESS;
 	pBtRsp->pParamStart[0] = MP_BT_READY;
-	pu2Tmp = (pu2Byte)&pBtRsp->pParamStart[1];
+	pu2Tmp = (u16 *)&pBtRsp->pParamStart[1];
 	*pu2Tmp = btRealFwVer;
 	pBtRsp->pParamStart[3] = btFwVer;
 	for (i = 0; i < 6; i++)
@@ -390,8 +376,7 @@ u4Byte mptbt_switch_RF(PADAPTER	Adapter, u1Byte	Enter)
 	return 0;
 }
 
-u2Byte
-mptbt_BtSetMode(
+u2Byte mptbt_BtSetMode(
 	PADAPTER		Adapter,
 	PBT_REQ_CMD	pBtReq,
 	PBT_RSP_CMD	pBtRsp
@@ -454,9 +439,7 @@ mptbt_BtSetMode(
 	return paraLen;
 }
 
-
-VOID
-MPTBT_FwC2hBtMpCtrl(
+VOID MPTBT_FwC2hBtMpCtrl(
 	PADAPTER	Adapter,
 	pu1Byte	tmpBuf,
 	u1Byte		length
@@ -519,14 +502,9 @@ MPTBT_FwC2hBtMpCtrl(
 		RTW_INFO("[MPT], EXT_C2H Target not found,pExtC2h->extendId =%d ,pExtC2h->reqNum=%d\n", pExtC2h->extendId, pExtC2h->reqNum);
 		break;
 	}
-
-
-
 }
 
-
-u2Byte
-mptbt_BtGetGeneral(
+u2Byte mptbt_BtGetGeneral(
 	IN	PADAPTER		Adapter,
 	IN	PBT_REQ_CMD	pBtReq,
 	IN	PBT_RSP_CMD	pBtRsp
@@ -545,7 +523,7 @@ mptbt_BtGetGeneral(
 	u1Byte				regType = 0, reportType = 0;
 	u4Byte				regAddr = 0, regValue = 0;
 	pu4Byte			pu4Tmp;
-	pu2Byte			pu2Tmp;
+	u16			*pu2Tmp;
 	pu1Byte			pu1Tmp;
 
 	/*  */
@@ -626,9 +604,8 @@ mptbt_BtGetGeneral(
 		return paraLen;
 	}
 
-	/*  */
 	/* execute lower layer opcodes */
-	/*  */
+
 	if (BT_GGET_REG == getType) {
 		/* fill h2c parameters */
 		/* here we should write reg value first then write the address, adviced by Austin */
@@ -646,7 +623,7 @@ mptbt_BtGetGeneral(
 			return paraLen;
 		}
 
-		pu2Tmp = (pu2Byte)&pExtC2h->buf[0];
+		pu2Tmp = (u16 *)&pExtC2h->buf[0];
 		regValue = *pu2Tmp;
 		RTW_INFO("[MPT], read reg regType=0x%02x, regAddr=0x%08x, regValue=0x%04x\n",
 			 regType, regAddr, regValue);
@@ -827,10 +804,7 @@ mptbt_BtGetGeneral(
 	return paraLen;
 }
 
-
-
-u2Byte
-mptbt_BtSetGeneral(
+u2Byte mptbt_BtSetGeneral(
 	IN	PADAPTER		Adapter,
 	IN	PBT_REQ_CMD	pBtReq,
 	IN	PBT_RSP_CMD	pBtRsp
@@ -847,12 +821,10 @@ mptbt_BtSetGeneral(
 	u1Byte				regType = 0, bdAddr[6] = {0}, calVal = 0;
 	u4Byte				regAddr = 0, regValue = 0;
 	pu4Byte			pu4Tmp;
-	pu2Byte			pu2Tmp;
+	u16			*pu2Tmp;
 	pu1Byte			pu1Tmp;
 
-	/*  */
 	/* check upper layer parameters */
-	/*  */
 
 	/* check upper layer opcode version */
 	if (pBtReq->opCodeVer != 1) {
@@ -988,9 +960,8 @@ mptbt_BtSetGeneral(
 		return paraLen;
 	}
 
-	/*  */
 	/* execute lower layer opcodes */
-	/*  */
+
 	if (BT_GSET_REG == setType) {
 		/* fill h2c parameters */
 		/* here we should write reg value first then write the address, adviced by Austin */
@@ -1114,29 +1085,24 @@ mptbt_BtSetGeneral(
 	return paraLen;
 }
 
-
-
-u2Byte
-mptbt_BtSetTxRxPars(
+u16 mptbt_BtSetTxRxPars(
 	IN	PADAPTER		Adapter,
 	IN	PBT_REQ_CMD	pBtReq,
 	IN	PBT_RSP_CMD	pBtRsp
 )
 {
-	u1Byte				h2cParaBuf[6] = {0};
-	u1Byte				h2cParaLen = 0;
-	u2Byte				paraLen = 0;
-	u1Byte				retStatus = BT_STATUS_BT_OP_SUCCESS;
-	u1Byte				btOpcode;
-	u1Byte				btOpcodeVer = 0;
+	u8				h2cParaBuf[6] = {0};
+	u8				h2cParaLen = 0;
+	u16				paraLen = 0;
+	u8				retStatus = BT_STATUS_BT_OP_SUCCESS;
+	u8				btOpcode;
+	u8				btOpcodeVer = 0;
 	PBT_TXRX_PARAMETERS pTxRxPars = (PBT_TXRX_PARAMETERS)&pBtReq->pParamStart[0];
-	u2Byte				lenTxRx = sizeof(BT_TXRX_PARAMETERS);
-	u1Byte				i;
-	u1Byte				bdAddr[6] = {0};
+	u16				lenTxRx = sizeof(BT_TXRX_PARAMETERS);
+	u8				i;
+	u8				bdAddr[6] = {0};
 
-	/*  */
 	/* check upper layer parameters */
-	/*  */
 
 	/* 1. check upper layer opcode version */
 	if (pBtReq->opCodeVer != 1) {
@@ -1168,9 +1134,7 @@ mptbt_BtSetTxRxPars(
 		return paraLen;
 	}
 
-	/*  */
 	/* execute lower layer opcodes */
-	/*  */
 
 	/* fill h2c parameters */
 	btOpcode = BT_LO_OP_SET_PKT_HEADER;
@@ -1314,7 +1278,6 @@ mptbt_BtSetTxRxPars(
 		return paraLen;
 	}
 
-
 	/* fill h2c parameters */
 	btOpcode = BT_LO_OP_SET_CHNL_TX_GAIN;
 	if ((pTxRxPars->txrxChannel > 78) ||
@@ -1393,26 +1356,21 @@ mptbt_BtSetTxRxPars(
 	return paraLen;
 }
 
-
-
-u2Byte
-mptbt_BtTestCtrl(
+u16 mptbt_BtTestCtrl(
 	IN	PADAPTER		Adapter,
 	IN	PBT_REQ_CMD	pBtReq,
 	IN	PBT_RSP_CMD	pBtRsp
 )
 {
-	u1Byte				h2cParaBuf[6] = {0};
-	u1Byte				h2cParaLen = 0;
-	u2Byte				paraLen = 0;
-	u1Byte				retStatus = BT_STATUS_BT_OP_SUCCESS;
-	u1Byte				btOpcode;
-	u1Byte				btOpcodeVer = 0;
-	u1Byte				testCtrl = 0;
+	u8	h2cParaBuf[6] = {0};
+	u8	h2cParaLen = 0;
+	u16	paraLen = 0;
+	u8	retStatus = BT_STATUS_BT_OP_SUCCESS;
+	u8	btOpcode;
+	u8	btOpcodeVer = 0;
+	u8	testCtrl = 0;
 
-	/*  */
 	/* check upper layer parameters */
-	/*  */
 
 	/* 1. check upper layer opcode version */
 	if (pBtReq->opCodeVer != 1) {
@@ -1430,9 +1388,7 @@ mptbt_BtTestCtrl(
 		return paraLen;
 	}
 
-	/*  */
 	/* execute lower layer opcodes */
-	/*  */
 
 	/* 1. fill h2c parameters	 */
 	/* check bt mode */
@@ -1459,22 +1415,19 @@ mptbt_BtTestCtrl(
 	return paraLen;
 }
 
-
-u2Byte
-mptbt_TestBT(
+u16 mptbt_TestBT(
 	IN	PADAPTER		Adapter,
 	IN	PBT_REQ_CMD	pBtReq,
 	IN	PBT_RSP_CMD	pBtRsp
 )
 {
-
-	u1Byte				h2cParaBuf[6] = {0};
-	u1Byte				h2cParaLen = 0;
-	u2Byte				paraLen = 0;
-	u1Byte				retStatus = BT_STATUS_BT_OP_SUCCESS;
-	u1Byte				btOpcode;
-	u1Byte				btOpcodeVer = 0;
-	u1Byte				testCtrl = 0;
+	u8				h2cParaBuf[6] = {0};
+	u8				h2cParaLen = 0;
+	u16				paraLen = 0;
+	u8				retStatus = BT_STATUS_BT_OP_SUCCESS;
+	u8				btOpcode;
+	u8				btOpcodeVer = 0;
+	u8				testCtrl = 0;
 
 	/* 1. fill h2c parameters	 */
 	btOpcode =  0x11;
@@ -1487,7 +1440,6 @@ mptbt_TestBT(
 	/*	retStatus = mptbt_BtFwOpCodeProcess(Adapter, btOpcode, btOpcodeVer, &h2cParaBuf[0], h2cParaLen); */
 	retStatus = mptbt_BtFwOpCodeProcess(Adapter, btOpcode, btOpcodeVer, h2cParaBuf, h2cParaLen);
 
-
 	/* 3. construct respond status code and data. */
 	if (BT_STATUS_BT_OP_SUCCESS != retStatus) {
 		pBtRsp->status = ((btOpcode << 8) | retStatus);
@@ -1499,8 +1451,7 @@ mptbt_TestBT(
 	return paraLen;
 }
 
-VOID
-mptbt_BtControlProcess(
+VOID mptbt_BtControlProcess(
 	PADAPTER	Adapter,
 	PVOID		pInBuf
 )
@@ -1511,7 +1462,6 @@ mptbt_BtControlProcess(
 	PBT_REQ_CMD	pBtReq = (PBT_REQ_CMD)pInBuf;
 	PBT_RSP_CMD	pBtRsp;
 	u1Byte			i;
-
 
 	RTW_INFO("[MPT], mptbt_BtControlProcess()=========>\n");
 

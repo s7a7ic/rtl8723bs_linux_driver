@@ -301,7 +301,7 @@ extern uint rtw_drv_log_level;
 #ifdef CONFIG_DBG_COUNTER
 	#define DBG_COUNTER(counter) counter++
 #else
-	#define DBG_COUNTER(counter)
+	#define DBG_COUNTER(counter) ((void)sizeof(#counter))
 #endif
 
 void dump_drv_version(void *sel);

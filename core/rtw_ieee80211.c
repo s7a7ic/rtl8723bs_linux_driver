@@ -1444,7 +1444,7 @@ void dump_ht_cap_ie_content(void *sel, u8 *buf, u32 buf_len)
 		      , HT_SUP_MCS_SET_ARG(HT_CAP_ELE_SUP_MCS_SET(buf)));
 }
 
-void dump_ht_cap_ie(void *sel, u8 *ie, u32 ie_len)
+static void dump_ht_cap_ie(void *sel, u8 *ie, u32 ie_len)
 {
 	u8 *pos = (u8 *)ie;
 	u16 id;

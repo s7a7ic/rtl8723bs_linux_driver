@@ -196,56 +196,28 @@ halrf_support_ability_debug(
 	u32		*_out_len
 );
 
-void
-halrf_cmn_info_init(
+void halrf_cmn_info_init(
 	void		*p_dm_void,
 	enum halrf_cmninfo_init_e	cmn_info,
 	u32		value
 );
 
-void
-halrf_cmn_info_hook(
-	void		*p_dm_void,
-	u32		cmn_info,
-	void		*p_value
-);
+void halrf_cmn_info_hook(void *p_dm_void, enum halrf_cmninfo_hook_e cmn_info,
+	void *p_value);
 
-void
-halrf_cmn_info_set(
-	void		*p_dm_void,
-	u32			cmn_info,
-	u64			value
-);
+void halrf_cmn_info_set(void *p_dm_void, u32 cmn_info, u64 value);
 
-u64
-halrf_cmn_info_get(
-	void		*p_dm_void,
-	u32			cmn_info
-);
+u64 halrf_cmn_info_get(void *p_dm_void, u32 cmn_info);
 
-void
-halrf_watchdog(
-	void			*p_dm_void
-);
+void halrf_watchdog(void *p_dm_void);
 
-void
-halrf_supportability_init(
-	void		*p_dm_void
-);
+void halrf_supportability_init(void *p_dm_void);
 
-void
-halrf_init(
-	void			*p_dm_void
-);
+void halrf_init(void *p_dm_void);
 
-void
-halrf_iqk_trigger(
-	void			*p_dm_void,
-	boolean		is_recovery
-);
+void halrf_iqk_trigger(void *p_dm_void, boolean is_recovery);
 
-void
-halrf_segment_iqk_trigger(
+void halrf_segment_iqk_trigger(
 	void			*p_dm_void,
 	boolean		clear,
 	boolean		segment_iqk

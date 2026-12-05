@@ -53,7 +53,7 @@ BOOLEAN rtw_file_efuse_IsMasked(PADAPTER pAdapter, u16 Offset)
 	return (result > 0) ? 0 : 1;
 }
 
-BOOLEAN efuse_IsMasked(PADAPTER pAdapter, u16 Offset)
+static __maybe_unused BOOLEAN efuse_IsMasked(PADAPTER pAdapter, u16 Offset)
 {
 	PHAL_DATA_TYPE pHalData = GET_HAL_DATA(pAdapter);
 
@@ -711,10 +711,11 @@ void rtw_efuse_analyze(PADAPTER	padapter, u8 Type, u8 Fake)
 	for (i = 0; i < mapLen; i++) {
 		if (i % 16 == 0)
 			RTW_PRINT_SEL(RTW_DBGDUMP, "0x%03x: ", i);
-		_RTW_PRINT_SEL(RTW_DBGDUMP, "%02X%s", pEfuseHal->fakeEfuseInitMap[i],
-			       ((i + 1) % 16 == 0) ? "\n" : (((i + 1) % 8 == 0) ? "	  " : " ")
-			      );
-		}
+		_RTW_PRINT_SEL(RTW_DBGDUMP, "%02X%s"
+			, pEfuseHal->fakeEfuseInitMap[i]
+			, ((i + 1) % 16 == 0) ? "\n" : (((i + 1) % 8 == 0) ? "	  " : " ")
+		);
+	}
 	_RTW_PRINT_SEL(RTW_DBGDUMP, "\n");
 	if (eFuseWord)
 		rtw_mfree((u8 *)eFuseWord, EFUSE_MAX_SECTION_NUM * (EFUSE_MAX_WORD_UNIT * 2));
@@ -725,9 +726,9 @@ void rtw_efuse_analyze(PADAPTER	padapter, u8 Type, u8 Fake)
 #define EFUSE_CTRL			REG_EFUSE_CTRL		/* E-Fuse Control. */
 /* ------------------------------------------------------------------------------ */
 
-VOID efuse_PreUpdateAction(
+static void efuse_PreUpdateAction(
 	PADAPTER	pAdapter,
-	pu4Byte	BackupRegs)
+	u32	BackupRegs)
 {
 #if defined(CONFIG_RTL8812A)
 	if (IS_HARDWARE_TYPE_8812AU(pAdapter)) {
@@ -751,9 +752,9 @@ VOID efuse_PreUpdateAction(
 #endif
 }
 
-VOID efuse_PostUpdateAction(
+static void efuse_PostUpdateAction(
 	PADAPTER	pAdapter,
-	pu4Byte	BackupRegs)
+	u32	BackupRegs)
 {
 #if defined(CONFIG_RTL8812A)
 	if (IS_HARDWARE_TYPE_8812AU(pAdapter)) {
