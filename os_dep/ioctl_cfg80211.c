@@ -5208,14 +5208,14 @@ static s32 cfg80211_rtw_remain_on_channel(struct wiphy *wiphy,
 	enum nl80211_channel_type channel_type,
 #endif
 	unsigned int duration,
-	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0))
 	u64 cookie
-	#else
+#else
 	u64 *cookie_out
-	#endif
-	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0))
+#endif
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0))
 	, const u8 *rx_addr
-	#endif  // if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0))
+#endif  // if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0))
 )
 {
 	s32 err = 0;
@@ -5224,6 +5224,9 @@ static s32 cfg80211_rtw_remain_on_channel(struct wiphy *wiphy,
 	u8 i;
 	_adapter *padapter = NULL;
 	struct rtw_wdev_priv *pwdev_priv;
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0))
+	u64 cookie;
+#endif
 	struct wifidirect_info *pwdinfo;
 	struct cfg80211_wifidirect_info *pcfg80211_wdinfo;
 	u8 is_p2p_find = _FALSE;
@@ -5258,11 +5261,11 @@ static s32 cfg80211_rtw_remain_on_channel(struct wiphy *wiphy,
 	is_p2p_find = (duration < (pwdinfo->ext_listen_interval)) ? _TRUE : _FALSE;
 #endif
 
-	#if (LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0))
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0))
 	/* Starting with Linux 7.3, cfg80211 supplies the cookie. */
-	cookie = ATOMIC_INC_RETURN(&prochinfo->ro_ch_cookie_gen);
+	cookie = ATOMIC_INC_RETURN(&pcfg80211_wdinfo->ro_ch_cookie_gen);
 	*cookie_out = cookie;
-	#endif
+#endif
 
 	RTW_INFO(FUNC_ADPT_FMT"%s ch:%u duration:%d, cookie:0x%llx\n"
 		, FUNC_ADPT_ARG(padapter), wdev == wiphy_to_pd_wdev(wiphy) ? " PD" : ""
@@ -5809,10 +5812,10 @@ static int cfg80211_rtw_mgmt_tx(struct wiphy *wiphy,
 #else
 	struct cfg80211_mgmt_tx_params *params,
 #endif
-	#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0))
 	u64 cookie)
 #else
-u64 *cookie_out)
+	u64 *cookie_out)
 #endif
 {
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0)) || defined(COMPAT_KERNEL_RELEASE)
