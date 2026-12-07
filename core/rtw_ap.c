@@ -95,7 +95,12 @@ static void update_BCNTIM(_adapter *padapter)
 				offset += tmp_len + 2;
 
 			/*DS Parameter Set IE, len=3*/
-			offset += 3;
+			if (offset > pnetwork_mlmeext->IELength)
+				return;
+			/* The DS Parameter Set may be absent on 5 GHz. */
+			if (pnetwork_mlmeext->IELength - offset >= 3 &&
+				pie[offset] == _DSSET_IE_ && pie[offset + 1] == 1)
+				offset += 3;
 
 			premainder_ie = pie + offset;
 
