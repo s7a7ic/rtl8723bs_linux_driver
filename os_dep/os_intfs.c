@@ -217,11 +217,7 @@ module_param(rtw_rf_config, int, 0644);
 int rtw_check_hw_status = 0;
 
 int rtw_low_power = 0;
-#ifdef CONFIG_WIFI_TEST
-	int rtw_wifi_spec = 1;/* for wifi test */
-#else
-	int rtw_wifi_spec = 0;
-#endif
+int rtw_wifi_spec = 0; /* 1 for wifi test */
 
 int rtw_special_rf_path = 0; /* 0: 2T2R ,1: only turn on path A 1T1R */
 
@@ -288,13 +284,6 @@ int rtw_mc2u_disable = 0;
 #ifdef CONFIG_80211D
 int rtw_80211d = 0;
 #endif
-
-#ifdef CONFIG_QOS_OPTIMIZATION
-int rtw_qos_opt_enable = 1; /* 0: disable,1:enable */
-#else
-int rtw_qos_opt_enable = 0; /* 0: disable,1:enable */
-#endif
-module_param(rtw_qos_opt_enable, int, 0644);
 
 #ifdef CONFIG_RTW_ACS
 int rtw_acs_auto_scan = 0; /*0:disable, 1:enable*/
@@ -462,12 +451,6 @@ int rtw_adaptivity_th_edcca_hl_diff = CONFIG_RTW_ADAPTIVITY_TH_EDCCA_HL_DIFF;
 module_param(rtw_adaptivity_th_edcca_hl_diff, int, 0644);
 MODULE_PARM_DESC(rtw_adaptivity_th_edcca_hl_diff, "th_edcca_hl_diff for Adaptivity");
 
-#ifdef CONFIG_DFS_MASTER
-uint rtw_dfs_region_domain = CONFIG_RTW_DFS_REGION_DOMAIN;
-module_param(rtw_dfs_region_domain, uint, 0644);
-MODULE_PARM_DESC(rtw_dfs_region_domain, "0:UNKNOWN, 1:FCC, 2:MKK, 3:ETSI");
-#endif
-
 uint rtw_amplifier_type_2g = CONFIG_RTW_AMPLIFIER_TYPE_2G;
 module_param(rtw_amplifier_type_2g, uint, 0644);
 MODULE_PARM_DESC(rtw_amplifier_type_2g, "BIT3:2G ext-PA, BIT4:2G ext-LNA");
@@ -537,28 +520,6 @@ static int rtw_target_tx_pwr_2g_d[RATE_SECTION_NUM] = CONFIG_RTW_TARGET_TX_PWR_2
 static int rtw_target_tx_pwr_2g_d_num = 0;
 module_param_array(rtw_target_tx_pwr_2g_d, int, &rtw_target_tx_pwr_2g_d_num, 0644);
 MODULE_PARM_DESC(rtw_target_tx_pwr_2g_d, "2.4G target tx power (unit:dBm) of RF path D for each rate section, should match the real calibrate power, -1: undefined");
-
-#ifdef CONFIG_IEEE80211_BAND_5GHZ
-static int rtw_target_tx_pwr_5g_a[RATE_SECTION_NUM - 1] = CONFIG_RTW_TARGET_TX_PWR_5G_A;
-static int rtw_target_tx_pwr_5g_a_num = 0;
-module_param_array(rtw_target_tx_pwr_5g_a, int, &rtw_target_tx_pwr_5g_a_num, 0644);
-MODULE_PARM_DESC(rtw_target_tx_pwr_5g_a, "5G target tx power (unit:dBm) of RF path A for each rate section, should match the real calibrate power, -1: undefined");
-
-static int rtw_target_tx_pwr_5g_b[RATE_SECTION_NUM - 1] = CONFIG_RTW_TARGET_TX_PWR_5G_B;
-static int rtw_target_tx_pwr_5g_b_num = 0;
-module_param_array(rtw_target_tx_pwr_5g_b, int, &rtw_target_tx_pwr_5g_b_num, 0644);
-MODULE_PARM_DESC(rtw_target_tx_pwr_5g_b, "5G target tx power (unit:dBm) of RF path B for each rate section, should match the real calibrate power, -1: undefined");
-
-static int rtw_target_tx_pwr_5g_c[RATE_SECTION_NUM - 1] = CONFIG_RTW_TARGET_TX_PWR_5G_C;
-static int rtw_target_tx_pwr_5g_c_num = 0;
-module_param_array(rtw_target_tx_pwr_5g_c, int, &rtw_target_tx_pwr_5g_c_num, 0644);
-MODULE_PARM_DESC(rtw_target_tx_pwr_5g_c, "5G target tx power (unit:dBm) of RF path C for each rate section, should match the real calibrate power, -1: undefined");
-
-static int rtw_target_tx_pwr_5g_d[RATE_SECTION_NUM - 1] = CONFIG_RTW_TARGET_TX_PWR_5G_D;
-static int rtw_target_tx_pwr_5g_d_num = 0;
-module_param_array(rtw_target_tx_pwr_5g_d, int, &rtw_target_tx_pwr_5g_d_num, 0644);
-MODULE_PARM_DESC(rtw_target_tx_pwr_5g_d, "5G target tx power (unit:dBm) of RF path D for each rate section, should match the real calibrate power, -1: undefined");
-#endif /* CONFIG_IEEE80211_BAND_5GHZ */
 
 #ifdef CONFIG_LOAD_PHY_PARA_FROM_FILE
 char *rtw_phy_file_path = REALTEK_CONFIG_PATH;
@@ -684,22 +645,6 @@ void rtw_regsty_load_target_tx_power(struct registry_priv *regsty)
 		for (rs = CCK; rs < RATE_SECTION_NUM; rs++)
 			regsty->target_tx_pwr_2g[path][rs] = target_tx_pwr[rs];
 	}
-
-#ifdef CONFIG_IEEE80211_BAND_5GHZ
-	for (path = RF_PATH_A; path < RF_PATH_MAX; path++) {
-		if (path == RF_PATH_A)
-			target_tx_pwr = rtw_target_tx_pwr_5g_a;
-		else if (path == RF_PATH_B)
-			target_tx_pwr = rtw_target_tx_pwr_5g_b;
-		else if (path == RF_PATH_C)
-			target_tx_pwr = rtw_target_tx_pwr_5g_c;
-		else if (path == RF_PATH_D)
-			target_tx_pwr = rtw_target_tx_pwr_5g_d;
-
-		for (rs = OFDM; rs < RATE_SECTION_NUM; rs++)
-			regsty->target_tx_pwr_5g[path][rs - 1] = target_tx_pwr[rs - 1];
-	}
-#endif /* CONFIG_IEEE80211_BAND_5GHZ */
 }
 
 inline void rtw_regsty_load_excl_chs(struct registry_priv *regsty)
@@ -783,7 +728,6 @@ uint loadparam(_adapter *padapter)
 	registry_par->long_retry_lmt = (u8)rtw_long_retry_lmt;
 	registry_par->short_retry_lmt = (u8)rtw_short_retry_lmt;
 	registry_par->busy_thresh = (u16)rtw_busy_thresh;
-	/* registry_par->qos_enable = (u8)rtw_qos_enable; */
 	registry_par->ack_policy = (u8)rtw_ack_policy;
 	registry_par->mp_mode = (u8)rtw_mp_mode;
 #if defined(CONFIG_MP_INCLUDED) && defined(CONFIG_RTW_CUSTOMER_STR)
@@ -917,7 +861,6 @@ uint loadparam(_adapter *padapter)
 	registry_par->load_phy_file = (u8)rtw_load_phy_file;
 	registry_par->RegDecryptCustomFile = (u8)rtw_decrypt_phy_file;
 #endif
-	registry_par->qos_opt_enable = (u8)rtw_qos_opt_enable;
 
 	registry_par->hiq_filter = (u8)rtw_hiq_filter;
 
@@ -937,10 +880,6 @@ uint loadparam(_adapter *padapter)
 #endif
 #ifdef CONFIG_BACKGROUND_NOISE_MONITOR
 	registry_par->nm_mode = (u8)rtw_nm;
-#endif
-
-#ifdef CONFIG_DFS_MASTER
-	registry_par->dfs_region_domain = (u8)rtw_dfs_region_domain;
 #endif
 
 #ifdef CONFIG_MCC_MODE
@@ -2205,10 +2144,6 @@ void rtw_cancel_all_timer(_adapter *padapter)
 	_cancel_timer_ex(&padapter->mlmepriv.assoc_timer);
 
 	_cancel_timer_ex(&padapter->mlmepriv.scan_to_timer);
-
-#ifdef CONFIG_DFS_MASTER
-	_cancel_timer_ex(&padapter->mlmepriv.dfs_master_timer);
-#endif
 
 	_cancel_timer_ex(&adapter_to_dvobj(padapter)->dynamic_chk_timer);
 #ifdef CONFIG_RTW_SW_LED

@@ -84,12 +84,6 @@ void rtw_odm_releasespinlock(_adapter *adapter,	enum rt_spinlock_type type);
 
 u8 rtw_odm_get_dfs_domain(_adapter *adapter);
 u8 rtw_odm_dfs_domain_unknown(_adapter *adapter);
-#ifdef CONFIG_DFS_MASTER
-VOID rtw_odm_radar_detect_reset(_adapter *adapter);
-VOID rtw_odm_radar_detect_disable(_adapter *adapter);
-VOID rtw_odm_radar_detect_enable(_adapter *adapter);
-BOOLEAN rtw_odm_radar_detect(_adapter *adapter);
-#endif /* CONFIG_DFS_MASTER */
 
 void rtw_odm_parse_rx_phy_status_chinfo(union recv_frame *rframe, u8 *phys);
 

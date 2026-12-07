@@ -33,7 +33,6 @@
 #include "phydm_cfotracking.h"
 #include "phydm_acs.h"
 #include "phydm_adaptivity.h"
-#include "phydm_dfs.h"
 #include "phydm_ccx.h"
 #include "txbf/phydm_hal_txbf_api.h"
 #include "phydm_adc_sampling.h"
@@ -800,18 +799,6 @@ struct PHY_DM_STRUCT
 	u32			tx_agc_ofdm_18_6;
 	u8			rx_pkt_type;
 
-#ifdef CONFIG_PHYDM_DFS_MASTER
-	u8			dfs_region_domain;
-	u8			*dfs_master_enabled;
-	/*---phydm_radar_detect_with_dbg_parm start --------------------*/
-	u8			radar_detect_dbg_parm_en;
-	u32			radar_detect_reg_918;
-	u32			radar_detect_reg_91c;
-	u32			radar_detect_reg_920;
-	u32			radar_detect_reg_924;
-	/*-----------------------------------------------------------*/
-#endif
-
 /*=== PHYDM Timer ========================================== (start)*/
 
 	struct timer_list	mpt_dig_timer;	/*MPT DIG timer*/
@@ -833,7 +820,6 @@ struct PHY_DM_STRUCT
 
 	struct	pkt_process_info				pkt_proc_struct;
 	struct phydm_adaptivity_struct			adaptivity;
-	struct _DFS_STATISTICS		dfs;
 
 	struct _ODM_NOISE_MONITOR_			noise_level;
 

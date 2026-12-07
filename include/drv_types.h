@@ -297,9 +297,6 @@ struct registry_priv {
 
 	u8 target_tx_pwr_valid;
 	s8 target_tx_pwr_2g[RF_PATH_MAX][RATE_SECTION_NUM];
-#ifdef CONFIG_IEEE80211_BAND_5GHZ
-	s8 target_tx_pwr_5g[RF_PATH_MAX][RATE_SECTION_NUM - 1];
-#endif
 
 	s8	TxBBSwing_2G;
 	s8	TxBBSwing_5G;
@@ -319,7 +316,6 @@ struct registry_priv {
 #ifdef CONFIG_CONCURRENT_MODE
 	u8 virtual_iface_num;
 #endif
-	u8 qos_opt_enable;
 
 	u8 hiq_filter;
 	u8 adaptivity_en;
@@ -338,10 +334,6 @@ struct registry_priv {
 
 #ifdef CONFIG_BACKGROUND_NOISE_MONITOR
 	u8 nm_mode;
-#endif
-
-#ifdef CONFIG_DFS_MASTER
-	u8 dfs_region_domain;
 #endif
 
 #ifdef CONFIG_MCC_MODE
@@ -780,29 +772,6 @@ struct rf_ctl_t {
 	const char *regd_name;
 
 	u8 txpwr_lmt_2g_cck_ofdm_state;
-	#ifdef CONFIG_IEEE80211_BAND_5GHZ
-	u8 txpwr_lmt_5g_cck_ofdm_state;
-	u8 txpwr_lmt_5g_20_40_ref;
-	#endif
-#endif
-
-#ifdef CONFIG_DFS_MASTER
-	bool radar_detect_by_others;
-	u8 dfs_master_enabled;
-	bool radar_detected;
-
-	u8 radar_detect_ch;
-	u8 radar_detect_bw;
-	u8 radar_detect_offset;
-
-	systime cac_start_time;
-	systime cac_end_time;
-
-	u8 dfs_ch_sel_d_flags;
-
-	u8 dbg_dfs_master_fake_radar_detect_cnt;
-	u8 dbg_dfs_master_radar_detect_trigger_non;
-	u8 dbg_dfs_master_choose_dfs_ch_first;
 #endif
 };
 

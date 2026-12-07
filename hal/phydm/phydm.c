@@ -320,9 +320,6 @@ phydm_common_info_self_update(
 	phydm_traffic_load_decision(p_dm);
 
 	p_dm->phydm_sys_up_time += p_dm->phydm_period;
-
-	p_dm->is_dfs_band = phydm_is_dfs_band(p_dm);
-
 }
 
 void
@@ -373,10 +370,6 @@ phydm_get_structure(
 
 	case	PHYDM_ADAPTIVITY:
 		p_struct = &(p_dm->adaptivity);
-		break;
-
-	case	PHYDM_DFS:
-		p_struct = &(p_dm->dfs);
 		break;
 
 	default:
@@ -1043,7 +1036,6 @@ phydm_support_ability_debug(
 		PHYDM_SNPRINTF((output + used, out_len - used, "08. (( %s ))PWR_TRAIN\n", ((p_dm->support_ability & ODM_BB_PWR_TRAIN) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "09. (( %s ))RA\n", ((p_dm->support_ability & ODM_BB_RATE_ADAPTIVE) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "10. (( %s ))PATH_DIV\n", ((p_dm->support_ability & ODM_BB_PATH_DIV) ? ("V") : ("."))));
-		PHYDM_SNPRINTF((output + used, out_len - used, "11. (( %s ))DFS\n", ((p_dm->support_ability & ODM_BB_DFS) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "12. (( %s ))DYN_ARFR\n", ((p_dm->support_ability & ODM_BB_DYNAMIC_ARFR) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "13. (( %s ))ADAPTIVITY\n", ((p_dm->support_ability & ODM_BB_ADAPTIVITY) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "14. (( %s ))CFO_TRACK\n", ((p_dm->support_ability & ODM_BB_CFO_TRACKING) ? ("V") : ("."))));
@@ -1659,12 +1651,6 @@ odm_cmn_info_init(
 	case	ODM_CMNINFO_ADVANCE_OTA:
 		p_dm->p_advance_ota = (u8)value;
 		break;
-		
-#ifdef CONFIG_PHYDM_DFS_MASTER
-	case	ODM_CMNINFO_DFS_REGION_DOMAIN:
-		p_dm->dfs_region_domain = (u8)value;
-		break;
-#endif
 	case	ODM_CMNINFO_SOFT_AP_SPECIAL_SETTING:
 		p_dm->soft_ap_special_setting = (u32)value;
 		break;
@@ -1802,11 +1788,6 @@ odm_cmn_info_hook(
 	case	ODM_CMNINFO_SOUNDING_SEQ:
 		p_dm->p_sounding_seq = (u8 *)p_value;
 		break;
-#ifdef CONFIG_PHYDM_DFS_MASTER
-	case	ODM_CMNINFO_DFS_MASTER_ENABLE:
-		p_dm->dfs_master_enabled = (u8 *)p_value;
-		break;
-#endif
 	case	ODM_CMNINFO_FORCE_TX_ANT_BY_TXDESC:
 		p_dm->dm_fat_table.p_force_tx_ant_by_desc = (u8 *)p_value;
 		break;
@@ -1921,12 +1902,6 @@ odm_cmn_info_update(
 	case	ODM_CMNINFO_AP_TOTAL_NUM:
 		p_dm->ap_total_num = (u8)value;
 		break;
-
-#ifdef CONFIG_PHYDM_DFS_MASTER
-	case	ODM_CMNINFO_DFS_REGION_DOMAIN:
-		p_dm->dfs_region_domain = (u8)value;
-		break;
-#endif
 
 #if 0
 	case	ODM_CMNINFO_OP_MODE:

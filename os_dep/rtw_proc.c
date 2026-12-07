@@ -1128,115 +1128,6 @@ exit:
 }
 #endif /* CONFIG_RTW_PRE_LINK_STA */
 
-#ifdef CONFIG_DFS_MASTER
-ssize_t proc_set_update_non_ocp(struct file *file, const char __user *buffer, size_t count, loff_t *pos, void *data)
-{
-	struct net_device *dev = data;
-	_adapter *adapter = (_adapter *)rtw_netdev_priv(dev);
-	struct rf_ctl_t *rfctl = adapter_to_rfctl(adapter);
-	char tmp[32];
-	u8 ch, bw = CHANNEL_WIDTH_20, offset = HAL_PRIME_CHNL_OFFSET_DONT_CARE;
-	int ms = -1;
-
-	if (count < 1)
-		return -EFAULT;
-
-	if (count > sizeof(tmp)) {
-		rtw_warn_on(1);
-		return -EFAULT;
-	}
-
-	if (buffer && !copy_from_user(tmp, buffer, count)) {
-
-		int num = sscanf(tmp, "%hhu %hhu %hhu %d", &ch, &bw, &offset, &ms);
-
-		if (num < 1 || (bw != CHANNEL_WIDTH_20 && num < 3))
-			goto exit;
-
-		if (bw == CHANNEL_WIDTH_20)
-			rtw_chset_update_non_ocp_ms(rfctl->channel_set
-				, ch, bw, HAL_PRIME_CHNL_OFFSET_DONT_CARE, ms);
-		else
-			rtw_chset_update_non_ocp_ms(rfctl->channel_set
-				, ch, bw, offset, ms);
-	}
-
-exit:
-	return count;
-}
-
-ssize_t proc_set_radar_detect(struct file *file, const char __user *buffer, size_t count, loff_t *pos, void *data)
-{
-	struct net_device *dev = data;
-	_adapter *adapter = (_adapter *)rtw_netdev_priv(dev);
-	struct rf_ctl_t *rfctl = adapter_to_rfctl(adapter);
-	char tmp[32];
-	u8 fake_radar_detect_cnt = 0;
-
-	if (count < 1)
-		return -EFAULT;
-
-	if (count > sizeof(tmp)) {
-		rtw_warn_on(1);
-		return -EFAULT;
-	}
-
-	if (buffer && !copy_from_user(tmp, buffer, count)) {
-
-		int num = sscanf(tmp, "%hhu", &fake_radar_detect_cnt);
-
-		if (num < 1)
-			goto exit;
-
-		rfctl->dbg_dfs_master_fake_radar_detect_cnt = fake_radar_detect_cnt;
-	}
-
-exit:
-	return count;
-}
-
-static int proc_get_dfs_ch_sel_d_flags(struct seq_file *m, void *v)
-{
-	struct net_device *dev = m->private;
-	_adapter *adapter = (_adapter *)rtw_netdev_priv(dev);
-	struct rf_ctl_t *rfctl = adapter_to_rfctl(adapter);
-
-	RTW_PRINT_SEL(m, "0x%02x\n", rfctl->dfs_ch_sel_d_flags);
-
-	return 0;
-}
-
-static ssize_t proc_set_dfs_ch_sel_d_flags(struct file *file, const char __user *buffer, size_t count, loff_t *pos, void *data)
-{
-	struct net_device *dev = data;
-	_adapter *adapter = (_adapter *)rtw_netdev_priv(dev);
-	struct rf_ctl_t *rfctl = adapter_to_rfctl(adapter);
-	char tmp[32];
-	u8 d_flags;
-	int num;
-
-	if (count < 1)
-		return -EFAULT;
-
-	if (count > sizeof(tmp)) {
-		rtw_warn_on(1);
-		return -EFAULT;
-	}
-
-	if (!buffer || copy_from_user(tmp, buffer, count))
-		goto exit;
-
-	num = sscanf(tmp, "%hhx", &d_flags);
-	if (num !=	1)
-		goto exit;
-
-	rfctl->dfs_ch_sel_d_flags = d_flags;
-
-exit:
-	return count;
-}
-#endif /* CONFIG_DFS_MASTER */
-
 #ifdef CONFIG_80211N_HT
 int proc_get_rx_ampdu_size_limit(struct seq_file *m, void *v)
 {
@@ -1595,11 +1486,6 @@ static int proc_get_hal_txpwr_info(struct seq_file *m, void *v)
 	if (hal_is_band_support(adapter, BAND_ON_2_4G))
 		dump_hal_txpwr_info_2g(m, adapter, hal_spec->rfpath_num_2g, hal_spec->max_tx_cnt);
 
-#ifdef CONFIG_IEEE80211_BAND_5GHZ
-	if (hal_is_band_support(adapter, BAND_ON_5G))
-		dump_hal_txpwr_info_5g(m, adapter, hal_spec->rfpath_num_5g, hal_spec->max_tx_cnt);
-#endif
-
 	return 0;
 }
 
@@ -1844,18 +1730,6 @@ static ssize_t proc_set_kfree_bb_gain(struct file *file, const char __user *buff
 		}
 		if (strcmp("2G", ch_band_Group) == 0)
 			chidx = BB_GAIN_2G;
-#ifdef CONFIG_IEEE80211_BAND_5GHZ
-		else if (strcmp("5GLB1", ch_band_Group) == 0)
-			chidx = BB_GAIN_5GLB1;
-		else if (strcmp("5GLB2", ch_band_Group) == 0)
-			chidx = BB_GAIN_5GLB2;
-		else if (strcmp("5GMB1", ch_band_Group) == 0)
-			chidx = BB_GAIN_5GMB1;
-		else if (strcmp("5GMB2", ch_band_Group) == 0)
-			chidx = BB_GAIN_5GMB2;
-		else if (strcmp("5GHB", ch_band_Group) == 0)
-			chidx = BB_GAIN_5GHB;
-#endif /*CONFIG_IEEE80211_BAND_5GHZ*/
 		else {
 			RTW_INFO("Error Head Format, channel Group select\n,Please input:\t 2G , 5GLB1 , 5GLB2 , 5GMB1 , 5GMB2 , 5GHB\n");
 			return count;
@@ -2800,12 +2674,6 @@ const struct rtw_proc_hdl adapter_proc_hdls[] = {
 #endif
 #if CONFIG_RTW_PRE_LINK_STA
 	RTW_PROC_HDL_SSEQ("pre_link_sta", proc_get_pre_link_sta, proc_set_pre_link_sta),
-#endif
-#ifdef CONFIG_DFS_MASTER
-	RTW_PROC_HDL_SSEQ("dfs_master_test_case", proc_get_dfs_master_test_case, proc_set_dfs_master_test_case),
-	RTW_PROC_HDL_SSEQ("update_non_ocp", NULL, proc_set_update_non_ocp),
-	RTW_PROC_HDL_SSEQ("radar_detect", NULL, proc_set_radar_detect),
-	RTW_PROC_HDL_SSEQ("dfs_ch_sel_d_flags", proc_get_dfs_ch_sel_d_flags, proc_set_dfs_ch_sel_d_flags),
 #endif
 	RTW_PROC_HDL_SSEQ("new_bcn_max", proc_get_new_bcn_max, proc_set_new_bcn_max),
 	RTW_PROC_HDL_SSEQ("sink_udpport", proc_get_udpport, proc_set_udpport),

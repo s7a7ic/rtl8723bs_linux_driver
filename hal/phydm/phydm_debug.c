@@ -43,7 +43,6 @@ phydm_init_debug_setting(
 		/*									DBG_PWR_TRAIN					|*/
 		/*									DBG_RA					|*/
 		/*									DBG_PATH_DIV				|*/
-		/*									DBG_DFS					|*/
 		/*									DBG_DYN_ARFR			|*/
 		/*									DBG_ADPTVTY			|*/
 		/*									DBG_CFO_TRK		|*/
@@ -1404,7 +1403,6 @@ void phydm_basic_profile(
 	PHYDM_SNPRINTF((output + used, out_len - used, "  %-35s: %s\n", "PathDiv", PATHDIV_VERSION));
 	PHYDM_SNPRINTF((output + used, out_len - used, "  %-35s: %s\n", "LA mode", DYNAMIC_LA_MODE));
 	PHYDM_SNPRINTF((output + used, out_len - used, "  %-35s: %s\n", "Primary CCA", PRIMARYCCA_VERSION));
-	PHYDM_SNPRINTF((output + used, out_len - used, "  %-35s: %s\n", "DFS", DFS_VERSION));
 
 #if (RTL8822B_SUPPORT == 1)
 	if (p_dm->support_ic_type & ODM_RTL8822B)
@@ -1636,7 +1634,6 @@ phydm_debug_trace(
 		PHYDM_SNPRINTF((output + used, out_len - used, "08. (( %s ))PWR_TRAIN\n", ((p_dm->debug_components & F08_PWR_TRAIN) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "09. (( %s ))RA\n", ((p_dm->debug_components & DBG_RA) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "10. (( %s ))PATH_DIV\n", ((p_dm->debug_components & DBG_PATH_DIV) ? ("V") : ("."))));
-		PHYDM_SNPRINTF((output + used, out_len - used, "11. (( %s ))DFS\n", ((p_dm->debug_components & DBG_DFS) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "12. (( %s ))DYN_ARFR\n", ((p_dm->debug_components & DBG_DYN_ARFR) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "13. (( %s ))ADAPTIVITY\n", ((p_dm->debug_components & DBG_ADPTVTY) ? ("V") : ("."))));
 		PHYDM_SNPRINTF((output + used, out_len - used, "14. (( %s ))CFO_TRK\n", ((p_dm->debug_components & DBG_CFO_TRK) ? ("V") : ("."))));
@@ -2026,7 +2023,6 @@ enum PHYDM_CMD_ID {
 	PHYDM_SHOW_RXRATE,
 	PHYDM_NBI_EN,
 	PHYDM_CSI_MASK_EN,
-	PHYDM_DFS_DEBUG,
 	PHYDM_NHM,
 	PHYDM_CLM,
 	PHYDM_BB_INFO,
@@ -2074,7 +2070,6 @@ struct _PHYDM_COMMAND phy_dm_ary[] = {
 	{"rxrate", PHYDM_SHOW_RXRATE},
 	{"nbi", PHYDM_NBI_EN},
 	{"csi_mask", PHYDM_CSI_MASK_EN},
-	{"dfs", PHYDM_DFS_DEBUG},
 	{"nhm", PHYDM_NHM},
 	{"clm", PHYDM_CLM},
 	{"bbinfo", PHYDM_BB_INFO},
@@ -2514,24 +2509,6 @@ phydm_cmd_parser(
 		}
 
 
-		break;
-
-	case PHYDM_DFS_DEBUG:
-#ifdef CONFIG_PHYDM_DFS_MASTER
-		{
-			u32 var[4] = {0};
-
-			for (i = 0; i < 4; i++) {
-				if (input[i + 1]) {
-					PHYDM_SSCANF(input[i + 1], DCMD_HEX, &var[i]);
-					input_idx++;
-				}
-			}
-
-			if (input_idx >= 1)
-				phydm_dfs_debug(p_dm, var, &used, output, &out_len);
-		}
-#endif
 		break;
 
 	case PHYDM_NHM:

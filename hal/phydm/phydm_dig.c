@@ -809,11 +809,7 @@ phydm_dig(
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP | ODM_CE))
 	/* Modify lower bound for DFS band */
 	if (p_dm->is_dfs_band) {
-		#if (DM_ODM_SUPPORT_TYPE & (ODM_CE))
-		if (phydm_dfs_master_enabled(p_dm))
-		#endif
-			is_dfs_band = true;
-		
+		is_dfs_band = true;
 		PHYDM_DBG(p_dm, DBG_DIG, ("In DFS band\n"));
 	}
 #endif
