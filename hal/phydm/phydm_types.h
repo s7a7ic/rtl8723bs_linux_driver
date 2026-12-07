@@ -15,7 +15,6 @@
 #ifndef __ODM_TYPES_H__
 #define __ODM_TYPES_H__
 
-
 /*Define Different SW team support*/
 #define	ODM_AP			0x01	/*BIT(0)*/
 #define	ODM_CE			0x04	/*BIT(2)*/
@@ -51,9 +50,7 @@ enum hal_status {
 	RT_STATUS_OS_API_FAILED,*/
 };
 
-/*
- * Declare for ODM spin lock defintion temporarily fro compile pass.
- *   */
+/* Declare for ODM spin lock defintion temporarily fro compile pass. */
 enum rt_spinlock_type {
 	RT_TX_SPINLOCK = 1,
 	RT_RX_SPINLOCK = 2,
@@ -145,7 +142,6 @@ enum rt_spinlock_type {
 	#if defined(CONFIG_SDIO_HCI)
 		#define DEV_BUS_TYPE	RT_SDIO_INTERFACE
 	#endif
-
 
 	#if defined(__LITTLE_ENDIAN)
 		#define	ODM_ENDIAN_TYPE			ODM_ENDIAN_LITTLE

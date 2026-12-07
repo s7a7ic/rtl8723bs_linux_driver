@@ -704,7 +704,6 @@ odm_txpowertracking_callback_thermal_meter(
 
 	}
 
-
 	if (p_dm->support_ic_type == ODM_RTL8703B || p_dm->support_ic_type == ODM_RTL8723D || p_dm->support_ic_type == ODM_RTL8710B) {/* JJ ADD 20161014 */
 
 #if (DM_ODM_SUPPORT_TYPE == ODM_CE) && defined(DM_ODM_CE_MAC80211)
@@ -803,19 +802,16 @@ odm_txpowertracking_callback_thermal_meter(
 	p_rf_calibrate_info->tx_powercount = 0;
 }
 
-
-
 /* 3============================================================
  * 3 IQ Calibration
  * 3============================================================ */
 
 void
-odm_reset_iqk_result(
-	void					*p_dm_void
-)
+odm_reset_iqk_result(void *p_dm_void)
 {
 	return;
 }
+
 #if !(DM_ODM_SUPPORT_TYPE & ODM_AP)
 u8 odm_get_right_chnl_place_for_iqk(u8 chnl)
 {
@@ -836,10 +832,7 @@ u8 odm_get_right_chnl_place_for_iqk(u8 chnl)
 }
 #endif
 
-void
-odm_iq_calibrate(
-	struct PHY_DM_STRUCT	*p_dm
-)
+void odm_iq_calibrate(struct PHY_DM_STRUCT *p_dm)
 {
 	struct _ADAPTER	*adapter = p_dm->adapter;
 	struct _IQK_INFORMATION	*p_iqk_info = &p_dm->IQK_info;
@@ -869,7 +862,7 @@ odm_iq_calibrate(
 		p_dm->linked_interval = 0;
 }
 
-void phydm_rf_init(void		*p_dm_void)
+void phydm_rf_init(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	odm_txpowertracking_init(p_dm);
@@ -884,10 +877,9 @@ void phydm_rf_init(void		*p_dm_void)
 		phy_iq_calibrate_8814a_init(p_dm);
 #endif
 #endif
-
 }
 
-void phydm_rf_watchdog(void		*p_dm_void)
+void phydm_rf_watchdog(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 #if (DM_ODM_SUPPORT_TYPE & (ODM_WIN | ODM_CE))

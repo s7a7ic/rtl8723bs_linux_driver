@@ -41,8 +41,6 @@
 
 #define IQK_BB_REG_NUM		9
 
-
-
 #define iqk_matrix_reg_num	8
 #if (DM_ODM_SUPPORT_TYPE == ODM_CE) && defined(DM_ODM_CE_MAC80211)
 #else
@@ -113,7 +111,6 @@ struct odm_rf_calibration_structure {
 	boolean	is_reloadtxpowerindex;
 	u8	is_rf_pi_enable;
 	u32 	txpowertracking_callback_cnt; /* cosa add for debug */
-
 
 	/* ------------------------- Tx power Tracking ------------------------- */
 	u8	is_cck_in_ch14;
@@ -239,8 +236,6 @@ struct odm_rf_calibration_structure {
 	u8	retry_count[4][2]; /* [4]: path ABCD, [2] TXK, RXK */
 	boolean	is_mp_mode;
 
-
-
 	/* <James> IQK time measurement */
 	u64	iqk_start_time;
 	u64	iqk_progressing_time;
@@ -270,73 +265,37 @@ struct odm_rf_calibration_structure {
 	/*Add by Yuchen for Kfree Phydm*/
 	u8			reg_rf_kfree_enable;	/*for registry*/
 	u8			rf_kfree_enable;		/*for efuse enable check*/
-
 };
 
+void odm_txpowertracking_check(void *p_dm_void);
 
-void
-odm_txpowertracking_check(
-	void		*p_dm_void
-);
+void odm_txpowertracking_init(void *p_dm_void);
 
+void odm_txpowertracking_check_ap(void *p_dm_void);
 
-void
-odm_txpowertracking_init(
-	void		*p_dm_void
-);
+void odm_txpowertracking_thermal_meter_init(void *p_dm_void);
 
-void
-odm_txpowertracking_check_ap(
-	void		*p_dm_void
-);
+void odm_txpowertracking_init(void *p_dm_void);
 
-void
-odm_txpowertracking_thermal_meter_init(
-	void		*p_dm_void
-);
+void odm_txpowertracking_check_mp(void *p_dm_void);
 
-void
-odm_txpowertracking_init(
-	void		*p_dm_void
-);
+void odm_txpowertracking_check_ce(void *p_dm_void);
 
-void
-odm_txpowertracking_check_mp(
-	void		*p_dm_void
-);
+u8 get_cck_swing_index(void *p_dm_void);
 
-
-void
-odm_txpowertracking_check_ce(
-	void		*p_dm_void
-);
+u8 get_swing_index(void *p_dm_void);
 
 #if (DM_ODM_SUPPORT_TYPE & (ODM_WIN))
 
-void
-odm_txpowertracking_callback_thermal_meter92c(
-	struct _ADAPTER	*adapter
-);
+void odm_txpowertracking_callback_thermal_meter92c(struct _ADAPTER *adapter);
 
-void
-odm_txpowertracking_callback_rx_gain_thermal_meter92d(
-	struct _ADAPTER	*adapter
-);
+void odm_txpowertracking_callback_rx_gain_thermal_meter92d(struct _ADAPTER *adapter);
 
-void
-odm_txpowertracking_callback_thermal_meter92d(
-	struct _ADAPTER	*adapter
-);
+void odm_txpowertracking_callback_thermal_meter92d(struct _ADAPTER *adapter);
 
-void
-odm_txpowertracking_direct_call92c(
-	struct _ADAPTER		*adapter
-);
+void odm_txpowertracking_direct_call92c(struct _ADAPTER *adapter);
 
-void
-odm_txpowertracking_thermal_meter_check(
-	struct _ADAPTER		*adapter
-);
+void odm_txpowertracking_thermal_meter_check(struct _ADAPTER *adapter);
 
 #endif
 

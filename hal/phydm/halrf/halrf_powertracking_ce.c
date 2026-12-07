@@ -460,10 +460,7 @@ u32 tx_scaling_table_jaguar[TXSCALE_TABLE_SIZE] = {
 	0x3FE  /* 36, +6.0dB	*/
 };
 
-void
-odm_txpowertracking_init(
-	void	*p_dm_void
-)
+void odm_txpowertracking_init(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 #if (DM_ODM_SUPPORT_TYPE & (ODM_AP))
@@ -474,10 +471,7 @@ odm_txpowertracking_init(
 	odm_txpowertracking_thermal_meter_init(p_dm);
 }
 
-u8
-get_swing_index(
-	void	*p_dm_void
-)
+u8 get_swing_index(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 #if ((RTL8812A_SUPPORT == 1) || (RTL8821A_SUPPORT == 1))
@@ -522,10 +516,7 @@ get_swing_index(
 	return i;
 }
 
-u8
-get_cck_swing_index(
-	void		*p_dm_void
-)
+u8 get_cck_swing_index(void *p_dm_void)
 {
 	struct PHY_DM_STRUCT		*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 

@@ -16,7 +16,6 @@
 #ifndef __RTW_BT_MP_H
 #define __RTW_BT_MP_H
 
-
 #if (MP_DRIVER == 1)
 
 #pragma pack(1)
@@ -33,7 +32,6 @@ typedef enum _MP_BT_MODE {
 	MP_BT_MODE_CONNECT_TEST_MODE							= 3,
 	MP_BT_MODE_MAX
 } MP_BT_MODE, *PMP_BT_MODE;
-
 
 /* definition for BT_UP_OP_BT_SET_TX_RX_PARAMETER */
 typedef struct _BT_TXRX_PARAMETERS {
@@ -73,7 +71,6 @@ typedef enum _MP_BT_PAYLOAD_TYPE {
 	MP_BT_PAYLOAD_MAX						= 8,
 } MP_BT_PAYLOAD_TYPE, *PMP_BT_PAYLOAD_TYPE;
 
-
 /* definition for BT_UP_OP_BT_TEST_CTRL */
 typedef enum _MP_BT_TEST_CTRL {
 	MP_BT_TEST_STOP_ALL_TESTS						= 0,
@@ -88,7 +85,6 @@ typedef enum _MP_BT_TEST_CTRL {
 	MP_BT_TEST_START_LE_CONNECT_TEST_ADVERTISER	= 9,
 	MP_BT_TEST_MAX
 } MP_BT_TEST_CTRL, *PMP_BT_TEST_CTRL;
-
 
 typedef enum _RTL_EXT_C2H_EVT {
 	EXT_C2H_WIFI_FW_ACTIVE_RSP = 0,
@@ -107,7 +103,6 @@ typedef enum _BT_CTRL_OPCODE_UPPER {
 	BT_UP_OP_TEST_BT										= 0x06,
 	BT_UP_OP_MAX
 } BT_CTRL_OPCODE_UPPER, *PBT_CTRL_OPCODE_UPPER;
-
 
 typedef enum _BT_SET_GENERAL {
 	BT_GSET_REG											= 0x00,
@@ -208,15 +203,12 @@ typedef struct _BT_RSP_CMD {
 	UCHAR       pParamStart[100];
 } BT_RSP_CMD, *PBT_RSP_CMD;
 
-
 typedef struct _BT_H2C {
 	u1Byte	opCodeVer:4;
 	u1Byte	reqNum:4;
 	u1Byte	opCode;
 	u1Byte	buf[100];
 } BT_H2C, *PBT_H2C;
-
-
 
 typedef struct _BT_EXT_C2H {
 	u1Byte	extendId;
@@ -227,7 +219,6 @@ typedef struct _BT_EXT_C2H {
 	u1Byte	buf[100];
 } BT_EXT_C2H, *PBT_EXT_C2H;
 
-
 typedef enum _BT_OPCODE_STATUS {
 	BT_OP_STATUS_SUCCESS									= 0x00, /* Success */
 	BT_OP_STATUS_VERSION_MISMATCH							= 0x01,
@@ -235,8 +226,6 @@ typedef enum _BT_OPCODE_STATUS {
 	BT_OP_STATUS_ERROR_PARAMETER							= 0x03,
 	BT_OP_STATUS_MAX
 } BT_OPCODE_STATUS, *PBT_OPCODE_STATUS;
-
-
 
 /* OP codes definition between driver and bt fw */
 typedef enum _BT_CTRL_OPCODE_LOWER {
@@ -280,8 +269,68 @@ typedef enum _BT_CTRL_OPCODE_LOWER {
 	BT_LO_OP_MAX
 } BT_CTRL_OPCODE_LOWER, *PBT_CTRL_OPCODE_LOWER;
 
+BT_CTRL_STATUS mptbt_CheckBtRspStatus(PADAPTER Adapter, PBT_EXT_C2H pExtC2h);
 
+BT_CTRL_STATUS mptbt_SendH2c(PADAPTER Adapter, PBT_H2C pH2c, u16 h2cCmdLen);
 
+BT_CTRL_STATUS mptbt_CheckC2hFrame(PADAPTER Adapter, PBT_H2C pH2c,
+	PBT_EXT_C2H pExtC2h);
+
+BT_CTRL_STATUS mptbt_BtFwOpCodeProcess(
+	PADAPTER		Adapter,
+	u8			btFwOpCode,
+	u8			opCodeVer,
+	u8			*pH2cPar,
+	u8			h2cParaLen
+);
+
+u2Byte mptbt_BtSetGeneral(
+	IN	PADAPTER		Adapter,
+	IN	PBT_REQ_CMD	pBtReq,
+	IN	PBT_RSP_CMD	pBtRsp
+);
+
+u2Byte mptbt_BtGetGeneral(
+	IN	PADAPTER		Adapter,
+	IN	PBT_REQ_CMD	pBtReq,
+	IN	PBT_RSP_CMD	pBtRsp
+);
+
+u16 mptbt_BtReady(
+	PADAPTER		Adapter,
+	PBT_REQ_CMD	pBtReq,
+	PBT_RSP_CMD	pBtRsp
+);
+
+u2Byte mptbt_BtSetMode(
+	PADAPTER		Adapter,
+	PBT_REQ_CMD	pBtReq,
+	PBT_RSP_CMD	pBtRsp
+);
+
+u16 mptbt_BtSetTxRxPars(
+	IN	PADAPTER		Adapter,
+	IN	PBT_REQ_CMD	pBtReq,
+	IN	PBT_RSP_CMD	pBtRsp
+);
+
+u16 mptbt_BtTestCtrl(
+	IN	PADAPTER		Adapter,
+	IN	PBT_REQ_CMD	pBtReq,
+	IN	PBT_RSP_CMD	pBtRsp
+);
+
+void mptbt_close_WiFiRF(PADAPTER Adapter);
+void mptbt_open_WiFiRF(PADAPTER Adapter);
+u4Byte mptbt_switch_RF(PADAPTER Adapter, u1Byte Enter);
+
+u16 mptbt_TestBT(
+	IN	PADAPTER		Adapter,
+	IN	PBT_REQ_CMD	pBtReq,
+	IN	PBT_RSP_CMD	pBtRsp
+);
+
+u32 WaitC2Hevent(PADAPTER pAdapter, u8 *C2H_event, u32 delay_time);
 
 #endif  /* #if(MP_DRIVER == 1) */
 

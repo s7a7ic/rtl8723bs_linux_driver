@@ -213,6 +213,8 @@ void halrf_watchdog(void *p_dm_void);
 
 void halrf_supportability_init(void *p_dm_void);
 
+void halrf_supportability_init_mp(void *p_dm_void);
+
 void halrf_init(void *p_dm_void);
 
 void halrf_iqk_trigger(void *p_dm_void, boolean is_recovery);

@@ -65,11 +65,8 @@ u32 WaitC2Hevent(PADAPTER pAdapter, u8 *C2H_event, u32 delay_time)
 	return _TRUE;
 }
 
-BT_CTRL_STATUS mptbt_CheckC2hFrame(
-	PADAPTER		Adapter,
-	PBT_H2C			pH2c,
-	PBT_EXT_C2H		pExtC2h
-)
+BT_CTRL_STATUS mptbt_CheckC2hFrame(PADAPTER Adapter, PBT_H2C pH2c,
+	PBT_EXT_C2H pExtC2h)
 {
 	BT_CTRL_STATUS	c2hStatus = BT_STATUS_C2H_SUCCESS;
 
@@ -90,11 +87,7 @@ BT_CTRL_STATUS mptbt_CheckC2hFrame(
 	return c2hStatus;
 }
 
-BT_CTRL_STATUS mptbt_SendH2c(
-	PADAPTER	Adapter,
-	PBT_H2C	pH2c,
-	u16		h2cCmdLen
-)
+BT_CTRL_STATUS mptbt_SendH2c(PADAPTER Adapter, PBT_H2C pH2c, u16 h2cCmdLen)
 {
 	/* KIRQL				OldIrql = KeGetCurrentIrql(); */
 	BT_CTRL_STATUS	h2cStatus = BT_STATUS_H2C_SUCCESS;
@@ -147,10 +140,7 @@ BT_CTRL_STATUS mptbt_SendH2c(
 	return h2cStatus;
 }
 
-BT_CTRL_STATUS mptbt_CheckBtRspStatus(
-	PADAPTER			Adapter,
-	PBT_EXT_C2H			pExtC2h
-)
+BT_CTRL_STATUS mptbt_CheckBtRspStatus(PADAPTER Adapter, PBT_EXT_C2H pExtC2h)
 {
 	BT_CTRL_STATUS	retStatus = BT_OP_STATUS_SUCCESS;
 
@@ -235,11 +225,7 @@ BT_CTRL_STATUS mptbt_BtFwOpCodeProcess(
 	return retStatus;
 }
 
-u16 mptbt_BtReady(
-	PADAPTER		Adapter,
-	PBT_REQ_CMD	pBtReq,
-	PBT_RSP_CMD	pBtRsp
-)
+u16 mptbt_BtReady(PADAPTER Adapter, PBT_REQ_CMD pBtReq, PBT_RSP_CMD pBtRsp)
 {
 	u8				h2cParaBuf[6] = {0};
 	u8				h2cParaLen = 0;
@@ -339,14 +325,14 @@ void mptbt_close_WiFiRF(PADAPTER Adapter)
 	phy_set_rf_reg(Adapter, RF_PATH_A, 0x0, 0xF0000, 0x0);
 }
 
-void mptbt_open_WiFiRF(PADAPTER	Adapter)
+void mptbt_open_WiFiRF(PADAPTER Adapter)
 {
 	phy_set_bb_reg(Adapter, 0x824, 0x700000, 0x3);
 	phy_set_bb_reg(Adapter, 0x824, 0xF, 0x2);
 	phy_set_rf_reg(Adapter, RF_PATH_A, 0x0, 0xF0000, 0x3);
 }
 
-u4Byte mptbt_switch_RF(PADAPTER	Adapter, u1Byte	Enter)
+u4Byte mptbt_switch_RF(PADAPTER Adapter, u1Byte Enter)
 {
 	u2Byte	tmp_2byte = 0;
 
@@ -439,7 +425,7 @@ u2Byte mptbt_BtSetMode(
 	return paraLen;
 }
 
-VOID MPTBT_FwC2hBtMpCtrl(
+void MPTBT_FwC2hBtMpCtrl(
 	PADAPTER	Adapter,
 	pu1Byte	tmpBuf,
 	u1Byte		length
@@ -1451,10 +1437,7 @@ u16 mptbt_TestBT(
 	return paraLen;
 }
 
-VOID mptbt_BtControlProcess(
-	PADAPTER	Adapter,
-	PVOID		pInBuf
-)
+void mptbt_BtControlProcess(PADAPTER Adapter, PVOID pInBuf)
 {
 	u1Byte			H2C_Parameter[6] = {0};
 	PBT_H2C		pH2c = (PBT_H2C)&H2C_Parameter[0];

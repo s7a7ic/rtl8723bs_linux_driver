@@ -16,8 +16,6 @@
 #include "mp_precomp.h"
 #include "../../phydm_precomp.h"
 
-
-
 /*---------------------------Define Local Constant---------------------------*/
 /* 2010/04/25 MH Define the max tx power tracking tx agc power. */
 #define	ODM_TXPWRTRACK_MAX_IDX8723B	6
@@ -39,19 +37,13 @@
 #define	idx_0xc4c						2
 #define	idx_0xc1c						0
 #define	idx_0xc78						1
-
-
 /*---------------------------Define Local Constant---------------------------*/
-
 
 /* 3============================================================
  * 3 Tx Power Tracking
  * 3============================================================ */
 
-void halrf_rf_lna_setting_8723b(
-	struct PHY_DM_STRUCT	*p_dm,
-	enum phydm_lna_set type
-)
+void halrf_rf_lna_setting_8723b(struct PHY_DM_STRUCT *p_dm, enum phydm_lna_set type)
 {
 		/*phydm_disable_lna*/
 		if (type == phydm_lna_disable) {
@@ -157,12 +149,7 @@ void set_iqk_matrix_8723b(
 		(u32)iqk_result_x, (u32)iqk_result_y, (u32)ele_A, (u32)ele_C, (u32)ele_D, (u32)iqk_result_x, (u32)iqk_result_y));
 }
 
-
-void
-set_cck_filter_coefficient(
-	struct PHY_DM_STRUCT	*p_dm,
-	u8		cck_swing_index
-)
+void set_cck_filter_coefficient(struct PHY_DM_STRUCT *p_dm, u8 cck_swing_index)
 {
 	if (!p_dm->rf_calibrate_info.is_cck_in_ch14) {
 		odm_write_1byte(p_dm, 0xa22, cck_swing_table_ch1_ch13_new[cck_swing_index][0]);
@@ -476,9 +463,7 @@ odm_tx_pwr_track_set_pwr_8723b(
 	}
 }
 
-void
-get_delta_swing_table_8723b(
-	void		*p_dm_void,
+void get_delta_swing_table_8723b(void *p_dm_void,
 	u8 **temperature_up_a,
 	u8 **temperature_down_a,
 	u8 **temperature_up_b,
@@ -542,14 +527,10 @@ get_delta_swing_table_8723b(
 		*temperature_up_b   = (u8 *)delta_swing_table_idx_2ga_p_8188e;
 		*temperature_down_b = (u8 *)delta_swing_table_idx_2ga_n_8188e;
 	}
-
 	return;
 }
 
-
-void configure_txpower_track_8723b(
-	struct _TXPWRTRACK_CFG *p_config
-)
+void configure_txpower_track_8723b(struct _TXPWRTRACK_CFG *p_config)
 {
 	p_config->swing_table_size_cck = CCK_TABLE_SIZE;
 	p_config->swing_table_size_ofdm = OFDM_TABLE_SIZE;
@@ -646,7 +627,6 @@ phy_path_a_iqk_8723b(
 
 	/* leave IQK mode */
 	odm_set_bb_reg(p_dm, REG_FPGA0_IQK, MASKH3BYTES, 0x000000);
-
 
 	/* Check failed */
 	reg_eac = odm_get_bb_reg(p_dm, REG_RX_POWER_AFTER_IQK_A_2, MASKDWORD);
@@ -795,7 +775,6 @@ phy_path_a_rx_iqk_8723b(
 	/* PA, PAD setting */
 	odm_set_rf_reg(p_dm, RF_PATH_A, 0xdf, RFREGOFFSETMASK, 0xf80);
 	odm_set_rf_reg(p_dm, RF_PATH_A, 0x55, RFREGOFFSETMASK, 0x4021f);
-
 
 	/* IQK setting */
 	odm_set_bb_reg(p_dm, REG_RX_IQK, MASKDWORD, 0x01004800);
@@ -981,7 +960,6 @@ phy_path_b_iqk_8723b(
 
 #endif
 }
-
 
 u8			/* bit0 = 1 => Tx OK, bit1 = 1 => Rx OK */
 phy_path_b_rx_iqk_8723b(
@@ -1193,9 +1171,7 @@ phy_path_b_rx_iqk_8723b(
 	return result;
 }
 
-
-void
-_phy_path_a_fill_iqk_matrix8723b(
+void _phy_path_a_fill_iqk_matrix8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	boolean	is_iqk_ok,
 	s32		result[][8],
@@ -1276,8 +1252,7 @@ _phy_path_a_fill_iqk_matrix8723b(
 	}
 }
 
-void
-_phy_path_b_fill_iqk_matrix8723b(
+void _phy_path_b_fill_iqk_matrix8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	boolean	is_iqk_ok,
 	s32		result[][8],
@@ -1360,8 +1335,7 @@ _phy_path_b_fill_iqk_matrix8723b(
  *
  * MP Already declare in odm.c */
 
-void
-odm_set_iqc_by_rfpath(
+void odm_set_iqc_by_rfpath(
 	struct PHY_DM_STRUCT		*p_dm,
 	u32 rf_path
 )
@@ -1390,8 +1364,7 @@ odm_set_iqc_by_rfpath(
 	}
 }
 
-void
-_phy_save_adda_registers8723b(
+void _phy_save_adda_registers8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	u32	*adda_reg,
 	u32	*adda_backup,
@@ -1405,9 +1378,7 @@ _phy_save_adda_registers8723b(
 		adda_backup[i] = odm_get_bb_reg(p_dm, adda_reg[i], MASKDWORD);
 }
 
-
-void
-_phy_save_mac_registers8723b(
+void _phy_save_mac_registers8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	u32	*mac_reg,
 	u32	*mac_backup
@@ -1421,9 +1392,7 @@ _phy_save_mac_registers8723b(
 	mac_backup[i] = odm_read_4byte(p_dm, mac_reg[i]);
 }
 
-
-void
-_phy_reload_adda_registers8723b(
+void _phy_reload_adda_registers8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	u32	*adda_reg,
 	u32	*adda_backup,
@@ -1437,8 +1406,7 @@ _phy_reload_adda_registers8723b(
 		odm_set_bb_reg(p_dm, adda_reg[i], MASKDWORD, adda_backup[i]);
 }
 
-void
-_phy_reload_mac_registers8723b(
+void _phy_reload_mac_registers8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	u32	*mac_reg,
 	u32	*mac_backup
@@ -1452,10 +1420,7 @@ _phy_reload_mac_registers8723b(
 	odm_write_4byte(p_dm, mac_reg[i], mac_backup[i]);
 }
 
-
-void
-_phy_path_adda_on8723b(
-	struct PHY_DM_STRUCT		*p_dm,
+void _phy_path_adda_on8723b(struct PHY_DM_STRUCT *p_dm,
 	u32	*adda_reg,
 	boolean	is_path_a_on,
 	boolean	is2T
@@ -1475,11 +1440,9 @@ _phy_path_adda_on8723b(
 
 	for (i = 1 ; i < IQK_ADDA_REG_NUM ; i++)
 		odm_set_bb_reg(p_dm, adda_reg[i], MASKDWORD, path_on);
-
 }
 
-void
-_phy_mac_setting_calibration8723b(
+void _phy_mac_setting_calibration8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	u32	*mac_reg,
 	u32	*mac_backup
@@ -1494,10 +1457,7 @@ _phy_mac_setting_calibration8723b(
 	odm_write_1byte(p_dm, mac_reg[i], (u8)(mac_backup[i] & (~BIT(5))));
 }
 
-void
-_phy_path_a_stand_by8723b(
-	struct PHY_DM_STRUCT		*p_dm
-)
+void _phy_path_a_stand_by8723b(struct PHY_DM_STRUCT *p_dm)
 {
 	ODM_RT_TRACE(p_dm, ODM_COMP_CALIBRATION, ODM_DBG_LOUD, ("path-A standby mode!\n"));
 	odm_set_bb_reg(p_dm, REG_FPGA0_IQK, MASKH3BYTES, 0x0);
@@ -1508,11 +1468,7 @@ _phy_path_a_stand_by8723b(
 	odm_set_bb_reg(p_dm, REG_FPGA0_IQK, MASKH3BYTES, 0x808000);
 }
 
-void
-_phy_pi_mode_switch8723b(
-	struct PHY_DM_STRUCT		*p_dm,
-	boolean	pi_mode
-)
+void _phy_pi_mode_switch8723b(struct PHY_DM_STRUCT *p_dm, boolean pi_mode)
 {
 	u32	mode;
 
@@ -1522,8 +1478,7 @@ _phy_pi_mode_switch8723b(
 	odm_set_bb_reg(p_dm, REG_FPGA0_XB_HSSI_PARAMETER1, MASKDWORD, mode);
 }
 
-boolean
-phy_simularity_compare_8723b(
+boolean phy_simularity_compare_8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	s32		result[][8],
 	u8		 c1,
@@ -1616,9 +1571,7 @@ phy_simularity_compare_8723b(
 	}
 }
 
-
-void
-_phy_iq_calibrate_8723b(
+void _phy_iq_calibrate_8723b(
 	struct PHY_DM_STRUCT		*p_dm,
 	s32		result[][8],
 	u8		t,
@@ -1890,12 +1843,7 @@ _phy_iq_calibrate_8723b(
 	ODM_RT_TRACE(p_dm, ODM_COMP_CALIBRATION, ODM_DBG_LOUD, ("_phy_iq_calibrate_8723b() <==\n"));
 }
 
-
-void
-_phy_lc_calibrate_8723b(
-	struct PHY_DM_STRUCT		*p_dm,
-	boolean	is2T
-)
+void _phy_lc_calibrate_8723b(struct PHY_DM_STRUCT *p_dm, boolean is2T)
 {
 	u8	tmp_reg;
 	u32	rf_amode = 0, rf_bmode = 0, lc_cal;
@@ -1955,11 +1903,7 @@ _phy_lc_calibrate_8723b(
 
 /* IQK version:0x19    20140123
  * IQK is controlled by is_2ant, RF path */
-void
-phy_iq_calibrate_8723b(
-	void		*p_dm_void,
-	boolean		is_recovery
-)
+void phy_iq_calibrate_8723b(void *p_dm_void, boolean is_recovery)
 {
 	struct PHY_DM_STRUCT	*p_dm = (struct PHY_DM_STRUCT *)p_dm_void;
 	struct _hal_rf_				*p_rf = &(p_dm->rf_table);
@@ -2046,7 +1990,6 @@ phy_iq_calibrate_8723b(
 	/* set GNT_BT=0, pause BT traffic
 	*	odm_set_bb_reg(p_dm, 0x764, BIT(12), 0x0);
 	*	odm_set_bb_reg(p_dm, 0x764, BIT(11), 0x1); */
-
 
 	for (i = 0; i < 8; i++) {
 		result[0][i] = 0;
@@ -2181,11 +2124,7 @@ out:
 	return;
 }
 
-
-void
-phy_lc_calibrate_8723b(
-	void		*p_dm_void
-)
+void phy_lc_calibrate_8723b(void *p_dm_void)
 {
 	u32			start_time;
 	s32			progressing_time;

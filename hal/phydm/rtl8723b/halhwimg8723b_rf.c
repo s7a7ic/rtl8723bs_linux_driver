@@ -252,11 +252,9 @@ u32 array_mp_8723b_radioa[] = {
 		0x076, 0x00000032,
 		0x01F, 0x00001008,
 		0x001, 0x00000780,
-
 };
 
-void
-odm_read_and_config_mp_8723b_radioa(
+void odm_read_and_config_mp_8723b_radioa(
 	struct	PHY_DM_STRUCT *p_dm
 )
 {
@@ -360,7 +358,6 @@ odm_read_and_config_mp_8723b_txpowertrack_ap(
 
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("===> ODM_ReadAndConfig_MP_mp_8723b\n"));
 
-
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_p, g_delta_swing_table_idx_mp_2ga_p_txpowertrack_ap_8723b, DELTA_SWINGIDX_SIZE);
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_n, g_delta_swing_table_idx_mp_2ga_n_txpowertrack_ap_8723b, DELTA_SWINGIDX_SIZE);
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2gb_p, g_delta_swing_table_idx_mp_2gb_p_txpowertrack_ap_8723b, DELTA_SWINGIDX_SIZE);
@@ -413,8 +410,7 @@ u8 g_delta_swing_table_idx_mp_2g_cck_a_n_txpowertrack_pcie_8723b[] = {0, 0, 1, 2
 u8 g_delta_swing_table_idx_mp_2g_cck_a_p_txpowertrack_pcie_8723b[] = {0, 0, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 10, 10, 11, 11, 12, 12, 13, 14, 15};
 #endif
 
-void
-odm_read_and_config_mp_8723b_txpowertrack_pcie(
+void odm_read_and_config_mp_8723b_txpowertrack_pcie(
 	struct PHY_DM_STRUCT	 *p_dm
 )
 {
@@ -422,7 +418,6 @@ odm_read_and_config_mp_8723b_txpowertrack_pcie(
 	struct odm_rf_calibration_structure  *p_rf_calibrate_info = &(p_dm->rf_calibrate_info);
 
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("===> ODM_ReadAndConfig_MP_mp_8723b\n"));
-
 
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_p, g_delta_swing_table_idx_mp_2ga_p_txpowertrack_pcie_8723b, DELTA_SWINGIDX_SIZE);
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_n, g_delta_swing_table_idx_mp_2ga_n_txpowertrack_pcie_8723b, DELTA_SWINGIDX_SIZE);
@@ -476,8 +471,7 @@ u8 g_delta_swing_table_idx_mp_2g_cck_a_n_txpowertrack_sdio_8723b[] = {0, 0, 1, 2
 u8 g_delta_swing_table_idx_mp_2g_cck_a_p_txpowertrack_sdio_8723b[] = {0, 0, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 10, 10, 11, 11, 12, 12, 13, 14, 15};
 #endif
 
-void
-odm_read_and_config_mp_8723b_txpowertrack_sdio(
+void odm_read_and_config_mp_8723b_txpowertrack_sdio(
 	struct PHY_DM_STRUCT	 *p_dm
 )
 {
@@ -485,7 +479,6 @@ odm_read_and_config_mp_8723b_txpowertrack_sdio(
 	struct odm_rf_calibration_structure  *p_rf_calibrate_info = &(p_dm->rf_calibrate_info);
 
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("===> ODM_ReadAndConfig_MP_mp_8723b\n"));
-
 
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_p, g_delta_swing_table_idx_mp_2ga_p_txpowertrack_sdio_8723b, DELTA_SWINGIDX_SIZE);
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_n, g_delta_swing_table_idx_mp_2ga_n_txpowertrack_sdio_8723b, DELTA_SWINGIDX_SIZE);
@@ -539,16 +532,12 @@ u8 g_delta_swing_table_idx_mp_2g_cck_a_n_txpowertrack_usb_8723b[] = {0, 0, 1, 2,
 u8 g_delta_swing_table_idx_mp_2g_cck_a_p_txpowertrack_usb_8723b[] = {0, 0, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 10, 10, 11, 11, 12, 12, 13, 14, 15};
 #endif
 
-void
-odm_read_and_config_mp_8723b_txpowertrack_usb(
-	struct PHY_DM_STRUCT	 *p_dm
-)
+void odm_read_and_config_mp_8723b_txpowertrack_usb(struct PHY_DM_STRUCT *p_dm)
 {
 #if DEV_BUS_TYPE == RT_USB_INTERFACE
 	struct odm_rf_calibration_structure  *p_rf_calibrate_info = &(p_dm->rf_calibrate_info);
 
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("===> ODM_ReadAndConfig_MP_mp_8723b\n"));
-
 
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_p, g_delta_swing_table_idx_mp_2ga_p_txpowertrack_usb_8723b, DELTA_SWINGIDX_SIZE);
 	odm_move_memory(p_dm, p_rf_calibrate_info->delta_swing_table_idx_2ga_n, g_delta_swing_table_idx_mp_2ga_n_txpowertrack_usb_8723b, DELTA_SWINGIDX_SIZE);
@@ -826,10 +815,7 @@ const char *array_mp_8723b_txpwr_lmt[] = {
 	"MKK", "2.4G", "40M", "HT", "2T", "14", "63"
 };
 
-void
-odm_read_and_config_mp_8723b_txpwr_lmt(
-	struct PHY_DM_STRUCT	*p_dm
-)
+void odm_read_and_config_mp_8723b_txpwr_lmt(struct PHY_DM_STRUCT *p_dm)
 {
 	u32	i = 0;
 	u32	array_len = sizeof(array_mp_8723b_txpwr_lmt)/sizeof(u8 *);
@@ -838,15 +824,6 @@ odm_read_and_config_mp_8723b_txpwr_lmt(
 	ODM_RT_TRACE(p_dm, ODM_COMP_INIT, ODM_DBG_LOUD, ("===> odm_read_and_config_mp_8723b_txpwr_lmt\n"));
 
 	for (i = 0; i < array_len; i += 7) {
-#if (DM_ODM_SUPPORT_TYPE == ODM_IOT)
-		u8	regulation = array[i];
-		u8	band = array[i+1];
-		u8	bandwidth = array[i+2];
-		u8	rate = array[i+3];
-		u8	rf_path = array[i+4];
-		u8	chnl = array[i+5];
-		u8	val = array[i+6];
-#else
 		u8	*regulation = array[i];
 		u8	*band = array[i+1];
 		u8	*bandwidth = array[i+2];
@@ -854,12 +831,9 @@ odm_read_and_config_mp_8723b_txpwr_lmt(
 		u8	*rf_path = array[i+4];
 		u8	*chnl = array[i+5];
 		u8	*val = array[i+6];
-#endif
 
 		odm_config_bb_txpwr_lmt_8723b(p_dm, regulation, band, bandwidth, rate, rf_path, chnl, val);
 	}
-
 }
 
 #endif /* end of HWIMG_SUPPORT*/
-
