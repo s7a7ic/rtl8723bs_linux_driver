@@ -48,7 +48,6 @@ CONFIG_POWER_SAVING = y
 CONFIG_HW_PWRP_DETECTION = n
 CONFIG_WIFI_TEST = n
 CONFIG_BT_COEXIST = y
-CONFIG_WAPI_SUPPORT = n
 CONFIG_EFUSE_CONFIG_FILE = y
 CONFIG_EXT_CLK = n
 CONFIG_TRAFFIC_PROTECT = n
@@ -682,11 +681,6 @@ ifeq ($(CONFIG_BT_COEXIST), y)
 ccflags-y += -DCONFIG_BT_COEXIST
 endif
 
-ifeq ($(CONFIG_WAPI_SUPPORT), y)
-ccflags-y += -DCONFIG_WAPI_SUPPORT
-endif
-
-
 ifeq ($(CONFIG_EFUSE_CONFIG_FILE), y)
 ccflags-y += -DCONFIG_EFUSE_CONFIG_FILE
 
@@ -949,9 +943,6 @@ rtk_core += core/rtw_sdio.o
 endif
 
 $(MODULE_NAME)-y += $(rtk_core)
-
-$(MODULE_NAME)-$(CONFIG_WAPI_SUPPORT) += core/rtw_wapi.o	\
-					core/rtw_wapi_sms4.o
 
 $(MODULE_NAME)-y += $(_OS_INTFS_FILES)
 $(MODULE_NAME)-y += $(_HAL_INTFS_FILES)
