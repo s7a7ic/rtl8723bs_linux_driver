@@ -1,6 +1,6 @@
 # rtl8723bs linux driver
 
-Realtek SDIO Wi-Fi driver patched for newer linux kernel versions (tested on 6.12 to 7.0).
+Realtek SDIO Wi-Fi driver patched for newer linux kernel versions (tested on 6.12 to 7.3).
 
 Driver version: `v5.2.17.1_26955.20180307_COEX20180201-6f52`
 
