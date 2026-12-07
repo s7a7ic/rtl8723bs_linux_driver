@@ -62,12 +62,10 @@ CONFIG_80211W = n
 CONFIG_REDUCE_TX_CPU_LOADING = n
 CONFIG_BR_EXT = n
 CONFIG_TDLS = n
-CONFIG_WIFI_MONITOR = n
 CONFIG_MCC_MODE = n
 CONFIG_APPEND_VENDOR_IE_ENABLE = n
 CONFIG_RTW_NAPI = y
 CONFIG_RTW_GRO = y
-CONFIG_RTW_IPCAM_APPLICATION = n
 CONFIG_RTW_REPEATER_SON = n
 CONFIG_RTW_WIFI_HAL = y
 ########################## Debug ###########################
@@ -823,10 +821,6 @@ ifeq ($(CONFIG_TDLS), y)
 ccflags-y += -DCONFIG_TDLS
 endif
 
-ifeq ($(CONFIG_WIFI_MONITOR), y)
-ccflags-y += -DCONFIG_WIFI_MONITOR
-endif
-
 ifeq ($(CONFIG_MCC_MODE), y)
 ccflags-y += -DCONFIG_MCC_MODE
 endif
@@ -841,13 +835,6 @@ endif
 
 ifeq ($(CONFIG_RTW_REPEATER_SON), y)
 ccflags-y += -DCONFIG_RTW_REPEATER_SON
-endif
-
-ifeq ($(CONFIG_RTW_IPCAM_APPLICATION), y)
-ccflags-y += -DCONFIG_RTW_IPCAM_APPLICATION
-ifeq ($(CONFIG_WIFI_MONITOR), n)
-ccflags-y += -DCONFIG_WIFI_MONITOR
-endif
 endif
 
 ifeq ($(CONFIG_RTW_WIFI_HAL), y)
