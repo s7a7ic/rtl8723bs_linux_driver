@@ -30,7 +30,6 @@ static u8 CardEnable(PADAPTER padapter)
 	u8 bMacPwrCtrlOn;
 	u8 ret = _FAIL;
 
-
 	bMacPwrCtrlOn = _FALSE;
 	rtw_hal_get_hwreg(padapter, HW_VAR_APFM_ON_MAC, &bMacPwrCtrlOn);
 	if (bMacPwrCtrlOn == _FALSE) {
@@ -126,7 +125,6 @@ _init_power_on:
 	value16 |= (HCI_TXDMA_EN | HCI_RXDMA_EN | TXDMA_EN | RXDMA_EN
 		    | PROTOCOL_EN | SCHEDULE_EN | ENSEC | CALTMR_EN);
 	rtw_write16(padapter, REG_CR, value16);
-
 
 	/* PowerOnCheck() */
 	ret = sdio_power_on_check(padapter);
@@ -236,8 +234,7 @@ static void _InitTxBufferBoundary(PADAPTER padapter)
 #endif /* CONFIG_CONCURRENT_MODE */
 }
 
-static VOID
-_InitNormalChipRegPriority(
+static VOID _InitNormalChipRegPriority(
 	IN	PADAPTER	Adapter,
 	IN	u16		beQ,
 	IN	u16		bkQ,
@@ -256,10 +253,7 @@ _InitNormalChipRegPriority(
 	rtw_write16(Adapter, REG_TRXDMA_CTRL, value16);
 }
 
-static VOID
-_InitNormalChipOneOutEpPriority(
-	IN	PADAPTER Adapter
-)
+static VOID _InitNormalChipOneOutEpPriority(IN PADAPTER Adapter)
 {
 	HAL_DATA_TYPE	*pHalData	= GET_HAL_DATA(Adapter);
 
@@ -287,18 +281,13 @@ _InitNormalChipOneOutEpPriority(
 				   value,
 				   value
 				  );
-
 }
 
-static VOID
-_InitNormalChipTwoOutEpPriority(
-	IN	PADAPTER Adapter
-)
+static VOID _InitNormalChipTwoOutEpPriority(IN PADAPTER Adapter)
 {
 	HAL_DATA_TYPE	*pHalData	= GET_HAL_DATA(Adapter);
 	struct registry_priv *pregistrypriv = &Adapter->registrypriv;
 	u16			beQ, bkQ, viQ, voQ, mgtQ, hiQ;
-
 
 	u16	valueHi = 0;
 	u16	valueLow = 0;
@@ -338,13 +327,9 @@ _InitNormalChipTwoOutEpPriority(
 	}
 
 	_InitNormalChipRegPriority(Adapter, beQ, bkQ, viQ, voQ, mgtQ, hiQ);
-
 }
 
-static VOID
-_InitNormalChipThreeOutEpPriority(
-	IN	PADAPTER padapter
-)
+static VOID _InitNormalChipThreeOutEpPriority(IN PADAPTER padapter)
 {
 	struct registry_priv *pregistrypriv = &padapter->registrypriv;
 	u16			beQ, bkQ, viQ, voQ, mgtQ, hiQ;
@@ -367,10 +352,7 @@ _InitNormalChipThreeOutEpPriority(
 	_InitNormalChipRegPriority(padapter, beQ, bkQ, viQ, voQ, mgtQ, hiQ);
 }
 
-static VOID
-_InitNormalChipQueuePriority(
-	IN	PADAPTER Adapter
-)
+static VOID _InitNormalChipQueuePriority(IN PADAPTER Adapter)
 {
 	HAL_DATA_TYPE	*pHalData	= GET_HAL_DATA(Adapter);
 
@@ -388,8 +370,6 @@ _InitNormalChipQueuePriority(
 		/* RT_ASSERT(FALSE,("Shall not reach here!\n")); */
 		break;
 	}
-
-
 }
 
 static void _InitQueuePriority(PADAPTER padapter)
@@ -527,7 +507,6 @@ static void HalRxAggr8723BSdio(PADAPTER padapter)
 	u8	valueDMATimeout;
 	u8	valueDMAPageCount;
 
-
 	pregistrypriv = &padapter->registrypriv;
 
 	if (pregistrypriv->wifi_spec) {
@@ -602,7 +581,6 @@ static void _RXAggrSwitch(PADAPTER padapter, u8 enable)
 	u8 valueDMA;
 	u8 valueRxAggCtrl;
 
-
 	pHalData = GET_HAL_DATA(padapter);
 
 	valueDMA = rtw_read8(padapter, REG_TRXDMA_CTRL);
@@ -665,11 +643,6 @@ static void _BBTurnOnBlock(PADAPTER padapter)
 	phy_set_bb_reg(padapter, rFPGA0_RFMOD, bOFDMEn, 0x1);
 }
 
-static void _RfPowerSave(PADAPTER padapter)
-{
-	/* YJ,TODO */
-}
-
 static void _InitAntenna_Selection(PADAPTER padapter)
 {
 	rtw_write8(padapter, REG_LEDCFG2, 0x82);
@@ -683,7 +656,6 @@ static void _InitPABias(PADAPTER padapter)
 	/* FIXED PA current issue */
 	/* efuse_one_byte_read(padapter, 0x1FA, &pa_setting); */
 	efuse_OneByteRead(padapter, 0x1FA, &pa_setting, _FALSE);
-
 
 	if (!(pa_setting & BIT0)) {
 		phy_set_rf_reg(padapter, RF_PATH_A, 0x15, 0x0FFFFF, 0x0F406);
@@ -700,15 +672,12 @@ static void _InitPABias(PADAPTER padapter)
 	}
 }
 
-/*
- * 2010/08/09 MH Add for power down check.
- *   */
+/* 2010/08/09 MH Add for power down check. */
 static BOOLEAN HalDetectPwrDownMode(PADAPTER Adapter)
 {
 	u8 tmpvalue;
 	HAL_DATA_TYPE *pHalData = GET_HAL_DATA(Adapter);
 	struct pwrctrl_priv *pwrctrlpriv = adapter_to_pwrctl(Adapter);
-
 
 	EFUSE_ShadowRead(Adapter, 1, EEPROM_FEATURE_OPTION_8723B, (u32 *)&tmpvalue);
 
@@ -777,9 +746,9 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 		pHalData->LastHMEBoxNum = 0;
 
 #ifdef CONFIG_BT_COEXIST
-		rtw_btcoex_HAL_Initialize(padapter, _FALSE);
+		hal_btcoex_InitHwConfig(padapter, _FALSE);
 #else
-		rtw_btcoex_HAL_Initialize(padapter, _TRUE);
+		hal_btcoex_InitHwConfig(padapter, _TRUE);
 #endif /* CONFIG_BT_COEXIST */
 
 		return _SUCCESS;
@@ -832,9 +801,9 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 		rtw_hal_set_hwreg(padapter, HW_VAR_APFM_ON_MAC, &bMacPwrCtrlOn);
 
 #ifdef CONFIG_BT_COEXIST
-		rtw_btcoex_HAL_Initialize(padapter, _FALSE);
+		hal_btcoex_InitHwConfig(padapter, _FALSE);
 #else
-		rtw_btcoex_HAL_Initialize(padapter, _TRUE);
+		hal_btcoex_InitHwConfig(padapter, _TRUE);
 #endif /* CONFIG_BT_COEXIST */
 
 #ifdef DBG_CHECK_FW_PS_STATE
@@ -870,7 +839,6 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 		RTW_INFO("check fw_ps_state fail after PowerOn!\n");
 		pdbgpriv->dbg_ips_drvopen_fail_cnt++;
 	}
-
 
 	rtw_write8(padapter, REG_EARLY_MODE_CONTROL, 0);
 
@@ -931,12 +899,9 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 #endif
 	}
 
-	/*  */
 	/* Joseph Note: Keep RfRegChnlVal for later use. */
-	/*  */
 	pHalData->RfRegChnlVal[0] = phy_query_rf_reg(padapter, RF_PATH_A, RF_CHNLBW, bRFRegOffsetMask);
 	pHalData->RfRegChnlVal[1] = phy_query_rf_reg(padapter, RF_PATH_B, RF_CHNLBW, bRFRegOffsetMask);
-
 
 	/* if (!pHalData->bMACFuncEnable) { */
 	_InitQueueReservedPage(padapter);
@@ -987,7 +952,6 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 #endif /* CONFIG_TX_MCAST2UNI */
 #endif /* CONFIG_CONCURRENT_MODE || CONFIG_TX_MCAST2UNI */
 
-
 	invalidate_cam_all(padapter);
 
 	rtw_hal_set_chnl_bw(padapter, padapter->registrypriv.channel,
@@ -995,10 +959,7 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 
 	rtl8723b_InitAntenna_Selection(padapter);
 
-	/*  */
-	/* Disable BAR, suggested by Scott */
-	/* 2010.04.09 add by hpfan */
-	/*  */
+/* Disable BAR, suggested by Scott - 2010.04.09 add by hpfan */
 	rtw_write32(padapter, REG_BAR_MODE_CTRL, 0x0201ffff);
 
 	/* HW SEQ CTRL */
@@ -1014,8 +975,6 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 	u4Tmp = rtw_read32(padapter, SDIO_LOCAL_BASE | SDIO_REG_TX_CTRL);
 	u4Tmp &= 0x0000FFF8;
 	rtw_write32(padapter, SDIO_LOCAL_BASE | SDIO_REG_TX_CTRL, u4Tmp);
-
-	_RfPowerSave(padapter);
 
 	rtl8723b_InitHalDm(padapter);
 
@@ -1100,11 +1059,10 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
 
 #ifdef CONFIG_BT_COEXIST
 	/* Init BT hw config. */
-	rtw_btcoex_HAL_Initialize(padapter, _FALSE);
+	hal_btcoex_InitHwConfig(padapter, _FALSE);
 #else
-	rtw_btcoex_HAL_Initialize(padapter, _TRUE);
+	hal_btcoex_InitHwConfig(padapter, _TRUE);
 #endif
-
 
 	return _SUCCESS;
 }
@@ -1114,7 +1072,7 @@ static u32 rtl8723bs_hal_init(PADAPTER padapter)
  *	RTL8723e card disable power sequence v003 which suggested by Scott.
  *
  * First created by tynli. 2011.01.28.
- *   */
+ */
 static void CardDisableRTL8723BSdio(PADAPTER padapter)
 {
 	u8		u1bTmp;
@@ -1186,7 +1144,6 @@ static u32 rtl8723bs_hal_deinit(PADAPTER padapter)
 			rtw_write32(padapter, 0x130, 0x0);
 			rtw_write32(padapter, 0x138, 0x100);
 			rtw_write8(padapter, 0x13d, 0x1);
-
 
 			bMacPwrCtrlOn = _FALSE;	/* Disable CMD53 R/W	 */
 			rtw_hal_set_hwreg(padapter, HW_VAR_APFM_ON_MAC, &bMacPwrCtrlOn);
@@ -1274,10 +1231,10 @@ static u32 rtl8723bs_hal_deinit(PADAPTER padapter)
 
 	return _SUCCESS;
 }
+
 static void rtl8723bs_init_default_value(PADAPTER padapter)
 {
 	PHAL_DATA_TYPE pHalData;
-
 
 	pHalData = GET_HAL_DATA(padapter);
 
@@ -1293,7 +1250,6 @@ static void rtl8723bs_interface_configure(PADAPTER padapter)
 	struct dvobj_priv		*pdvobjpriv = adapter_to_dvobj(padapter);
 	struct registry_priv	*pregistrypriv = &padapter->registrypriv;
 	BOOLEAN		bWiFiConfig	= pregistrypriv->wifi_spec;
-
 
 	/* F-Cut patch for IC always can response SDIO recognition commands */
 	if (IS_F_CUT(pHalData->version_id)) {
@@ -1347,10 +1303,7 @@ static void rtl8723bs_interface_configure(PADAPTER padapter)
  *
  *	Added by Roger, 2010.11.23.
  *   */
-static void
-_EfuseCellSel(
-	IN	PADAPTER	padapter
-)
+static void _EfuseCellSel(IN PADAPTER padapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(padapter);
 
@@ -1364,10 +1317,7 @@ _EfuseCellSel(
 	}
 }
 
-static VOID
-_ReadRFType(
-	IN	PADAPTER	Adapter
-)
+static VOID _ReadRFType(IN PADAPTER Adapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(Adapter);
 
@@ -1378,14 +1328,10 @@ _ReadRFType(
 #endif
 }
 
-static VOID
-_ReadEfuseInfo8723BS(
-	IN PADAPTER			padapter
-)
+static VOID _ReadEfuseInfo8723BS(IN PADAPTER padapter)
 {
 	PHAL_DATA_TYPE pHalData = GET_HAL_DATA(padapter);
 	u8			*hwinfo = NULL;
-
 
 	/*  */
 	/* This part read and parse the eeprom/efuse content */
@@ -1424,12 +1370,9 @@ _ReadEfuseInfo8723BS(
 #ifdef CONFIG_RF_POWER_TRIM
 	Hal_ReadRFGainOffset(padapter, hwinfo, pHalData->bautoload_fail_flag);
 #endif	/*CONFIG_RF_POWER_TRIM*/
-
 }
 
-static void _ReadPROMContent(
-	IN PADAPTER		padapter
-)
+static void _ReadPROMContent(IN PADAPTER padapter)
 {
 	PHAL_DATA_TYPE pHalData = GET_HAL_DATA(padapter);
 	u8			eeValue;
@@ -1439,19 +1382,14 @@ static void _ReadPROMContent(
 	pHalData->EepromOrEfuse = (eeValue & BOOT_FROM_EEPROM) ? _TRUE : _FALSE;
 	pHalData->bautoload_fail_flag = (eeValue & EEPROM_EN) ? _FALSE : _TRUE;
 
-
 	/*	pHalData->EEType = IS_BOOT_FROM_EEPROM(Adapter) ? EEPROM_93C46 : EEPROM_BOOT_EFUSE; */
 
 	_ReadEfuseInfo8723BS(padapter);
 }
 
-static VOID
-_InitOtherVariable(
-	IN PADAPTER		Adapter
-)
+static VOID _InitOtherVariable(IN PADAPTER Adapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(Adapter);
-
 
 	/* if(Adapter->bInHctTest){ */
 	/*	pMgntInfo->PowerSaveControl.bInactivePs = FALSE; */
@@ -1459,9 +1397,6 @@ _InitOtherVariable(
 	/*	pMgntInfo->PowerSaveControl.bLeisurePs = FALSE; */
 	/*	pMgntInfo->keepAliveLevel = 0; */
 	/* } */
-
-
-
 }
 
 /*
@@ -1514,7 +1449,6 @@ u8 SetHwReg8723BS(PADAPTER padapter, u8 variable, u8 *val)
 	u8 ret = _SUCCESS;
 	u8 val8;
 
-
 	pHalData = GET_HAL_DATA(padapter);
 
 	switch (variable) {
@@ -1566,7 +1500,6 @@ void GetHwReg8723BS(PADAPTER padapter, u8 variable, u8 *val)
 {
 	PHAL_DATA_TYPE pHalData = GET_HAL_DATA(padapter);
 
-
 	switch (variable) {
 	case HW_VAR_CPWM:
 		*val = rtw_read8(padapter, SDIO_LOCAL_BASE | SDIO_REG_HCPWM1_8723B);
@@ -1581,15 +1514,10 @@ void GetHwReg8723BS(PADAPTER padapter, u8 variable, u8 *val)
 		GetHwReg8723B(padapter, variable, val);
 		break;
 	}
-
 }
 
-/*
- *	Description:
- *		Query setting of specified variable.
- *   */
-u8
-GetHalDefVar8723BSDIO(
+/* Description: Query setting of specified variable. */
+u8 GetHalDefVar8723BSDIO(
 	IN	PADAPTER				Adapter,
 	IN	HAL_DEF_VARIABLE		eVariable,
 	IN	PVOID					pValue
@@ -1618,12 +1546,8 @@ GetHalDefVar8723BSDIO(
 	return bResult;
 }
 
-/*
- *	Description:
- *		Change default setting of specified variable.
- *   */
-u8
-SetHalDefVar8723BSDIO(
+/* Description: Change default setting of specified variable. */
+u8 SetHalDefVar8723BSDIO(
 	IN	PADAPTER				Adapter,
 	IN	HAL_DEF_VARIABLE		eVariable,
 	IN	PVOID					pValue
@@ -1644,7 +1568,6 @@ SetHalDefVar8723BSDIO(
 void rtl8723bs_set_hal_ops(PADAPTER padapter)
 {
 	struct hal_ops *pHalFunc = &padapter->hal_func;
-
 
 	rtl8723b_set_hal_ops(pHalFunc);
 
@@ -1693,5 +1616,4 @@ void rtl8723bs_set_hal_ops(PADAPTER padapter)
 	pHalFunc->hal_cancle_checkbthang_workqueue = &rtl8723bs_cancle_checkbthang_workqueue;
 	pHalFunc->hal_checke_bt_hang = &rtl8723bs_hal_check_bt_hang;
 #endif
-
 }

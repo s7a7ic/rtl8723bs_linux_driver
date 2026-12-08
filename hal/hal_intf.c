@@ -169,7 +169,7 @@ u32 rtw_hal_power_on(_adapter *padapter)
 
 #ifdef CONFIG_BT_COEXIST
 	if (ret == _SUCCESS)
-		rtw_btcoex_PowerOnSetting(padapter);
+		hal_btcoex_PowerOnSetting(padapter);
 #endif
 
 	return ret;
@@ -177,16 +177,9 @@ u32 rtw_hal_power_on(_adapter *padapter)
 void rtw_hal_power_off(_adapter *padapter)
 {
 	struct macid_ctl_t *macid_ctl = &padapter->dvobj->macid_ctl;
-
 	_rtw_memset(macid_ctl->h2c_msr, 0, MACID_NUM_SW_LIMIT);
-
-#ifdef CONFIG_BT_COEXIST
-	rtw_btcoex_PowerOffSetting(padapter);
-#endif
-
 	padapter->hal_func.hal_power_off(padapter);
 }
-
 
 void rtw_hal_init_opmode(_adapter *padapter)
 {
@@ -210,7 +203,7 @@ void rtw_hal_init_opmode(_adapter *padapter)
 	rtw_setopmode_cmd(padapter, networkType, _FALSE);
 }
 
-uint	 rtw_hal_init(_adapter *padapter)
+uint rtw_hal_init(_adapter *padapter)
 {
 	uint	status = _SUCCESS;
 	struct dvobj_priv *dvobj = adapter_to_dvobj(padapter);
@@ -244,9 +237,7 @@ uint	 rtw_hal_init(_adapter *padapter)
 		RTW_INFO("rtw_hal_init: hal_init fail\n");
 	}
 
-
 	return status;
-
 }
 
 uint rtw_hal_deinit(_adapter *padapter)
@@ -263,7 +254,6 @@ uint rtw_hal_deinit(_adapter *padapter)
 		pHalData->hw_init_completed = _FALSE;
 	} else
 		RTW_INFO("\n rtw_hal_deinit: hal_init fail\n");
-
 
 	return status;
 }
@@ -312,7 +302,6 @@ void rtw_hal_disable_interrupt(_adapter *padapter)
 #endif /* #if defined (CONFIG_SDIO_HCI) */
 }
 
-
 u8 rtw_hal_check_ips_status(_adapter *padapter)
 {
 	u8 val = _FALSE;
@@ -356,9 +345,7 @@ s32	rtw_hal_xmit(_adapter *padapter, struct xmit_frame *pxmitframe)
 	return padapter->hal_func.hal_xmit(padapter, pxmitframe);
 }
 
-/*
- * [IMPORTANT] This function would be run in interrupt context.
- */
+/* [IMPORTANT] This function would be run in interrupt context. */
 s32	rtw_hal_mgnt_xmit(_adapter *padapter, struct xmit_frame *pmgntframe)
 {
 	s32 ret = _FAIL;
@@ -399,20 +386,22 @@ no_mgmt_coalesce:
 	return ret;
 }
 
-s32	rtw_hal_init_xmit_priv(_adapter *padapter)
+s32 rtw_hal_init_xmit_priv(_adapter *padapter)
 {
 	return padapter->hal_func.init_xmit_priv(padapter);
 }
-void	rtw_hal_free_xmit_priv(_adapter *padapter)
+
+void rtw_hal_free_xmit_priv(_adapter *padapter)
 {
 	padapter->hal_func.free_xmit_priv(padapter);
 }
 
-s32	rtw_hal_init_recv_priv(_adapter *padapter)
+s32 rtw_hal_init_recv_priv(_adapter *padapter)
 {
 	return padapter->hal_func.init_recv_priv(padapter);
 }
-void	rtw_hal_free_recv_priv(_adapter *padapter)
+
+void rtw_hal_free_recv_priv(_adapter *padapter)
 {
 	padapter->hal_func.free_recv_priv(padapter);
 }
@@ -458,7 +447,7 @@ void rtw_hal_update_ra_mask(struct sta_info *psta)
 }
 
 /*	Start specifical interface thread		*/
-void	rtw_hal_start_thread(_adapter *padapter)
+void rtw_hal_start_thread(_adapter *padapter)
 {
 #if defined(CONFIG_SDIO_HCI)
 #ifndef CONFIG_SDIO_TX_TASKLET
@@ -466,6 +455,7 @@ void	rtw_hal_start_thread(_adapter *padapter)
 #endif
 #endif
 }
+
 /*	Start specifical interface thread		*/
 void	rtw_hal_stop_thread(_adapter *padapter)
 {
@@ -478,14 +468,15 @@ void	rtw_hal_stop_thread(_adapter *padapter)
 #endif
 }
 
-u32	rtw_hal_read_bbreg(_adapter *padapter, u32 RegAddr, u32 BitMask)
+u32 rtw_hal_read_bbreg(_adapter *padapter, u32 RegAddr, u32 BitMask)
 {
 	u32 data = 0;
 	if (padapter->hal_func.read_bbreg)
 		data = padapter->hal_func.read_bbreg(padapter, RegAddr, BitMask);
 	return data;
 }
-void	rtw_hal_write_bbreg(_adapter *padapter, u32 RegAddr, u32 BitMask, u32 Data)
+
+void rtw_hal_write_bbreg(_adapter *padapter, u32 RegAddr, u32 BitMask, u32 Data)
 {
 	if (padapter->hal_func.write_bbreg)
 		padapter->hal_func.write_bbreg(padapter, RegAddr, BitMask, Data);
@@ -520,7 +511,7 @@ void rtw_hal_write_rfreg(_adapter *padapter, enum rf_path eRFPath, u32 RegAddr, 
 	}
 }
 
-void	rtw_hal_set_chnl_bw(_adapter *padapter, u8 channel, enum channel_width Bandwidth, u8 Offset40, u8 Offset80)
+void rtw_hal_set_chnl_bw(_adapter *padapter, u8 channel, enum channel_width Bandwidth, u8 Offset40, u8 Offset80)
 {
 	PHAL_DATA_TYPE	pHalData = GET_HAL_DATA(padapter);
 	u8 cch_160 = Bandwidth == CHANNEL_WIDTH_160 ? channel : 0;
@@ -558,19 +549,19 @@ void	rtw_hal_set_chnl_bw(_adapter *padapter, u8 channel, enum channel_width Band
 	padapter->hal_func.set_chnl_bw_handler(padapter, channel, Bandwidth, Offset40, Offset80);
 }
 
-void	rtw_hal_set_tx_power_level(_adapter *padapter, u8 channel)
+void rtw_hal_set_tx_power_level(_adapter *padapter, u8 channel)
 {
 	if (padapter->hal_func.set_tx_power_level_handler)
 		padapter->hal_func.set_tx_power_level_handler(padapter, channel);
 }
 
-void	rtw_hal_get_tx_power_level(_adapter *padapter, s32 *powerlevel)
+void rtw_hal_get_tx_power_level(_adapter *padapter, s32 *powerlevel)
 {
 	if (padapter->hal_func.get_tx_power_level_handler)
 		padapter->hal_func.get_tx_power_level_handler(padapter, powerlevel);
 }
 
-void	rtw_hal_dm_watchdog(_adapter *padapter)
+void rtw_hal_dm_watchdog(_adapter *padapter)
 {
 #ifdef CONFIG_MCC_MODE
 	if (MCC_EN(padapter)) {
@@ -755,7 +746,7 @@ s32 c2h_handler(_adapter *adapter, u8 id, u8 seq, u8 plen, u8 *payload)
 		RTW_DBG_DUMP("C2H_MAILBOX_STATUS: ", payload, plen);
 		break;
 	case C2H_WLAN_INFO:
-		rtw_btcoex_WlFwDbgInfoNotify(adapter, payload, plen);
+		hal_btcoex_WlFwDbgInfoNotify(adapter, payload, plen);
 		break;
 #endif /* CONFIG_BT_COEXIST */
 

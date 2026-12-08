@@ -2249,7 +2249,6 @@ mpt_to_mgnt_rate(
 	}
 }
 
-
 u8 HwRateToMPTRate(u8 rate)
 {
 	u8	ret_rate = MGN_1M;
@@ -2555,13 +2554,8 @@ u8 rtw_mp_mode_check(PADAPTER pAdapter)
 		return _FALSE;
 }
 
-
-ULONG mpt_ProQueryCalTxPower(
-	PADAPTER	pAdapter,
-	u8		RfPath
-)
+ULONG mpt_ProQueryCalTxPower(PADAPTER pAdapter, u8 RfPath)
 {
-
 	HAL_DATA_TYPE	*pHalData	= GET_HAL_DATA(pAdapter);
 	PMPT_CONTEXT		pMptCtx = &(pAdapter->mppriv.mpt_ctx);
 
@@ -2612,7 +2606,6 @@ void ByteToBit(
 	}
 }
 
-
 void CRC16_generator(
 	bool *out,
 	bool *in,
@@ -2648,16 +2641,11 @@ void CRC16_generator(
 		out[i] = 1 - reg[15 - i];
 }
 
-
-
 /*========================================
 	SFD		SIGNAL	SERVICE	LENGTH	CRC
 	16 bit	8 bit	8 bit	16 bit	16 bit
 ========================================*/
-void CCK_generator(
-	PRT_PMAC_TX_INFO	pPMacTxInfo,
-	PRT_PMAC_PKT_INFO	pPMacPktInfo
-)
+void CCK_generator(PRT_PMAC_TX_INFO pPMacTxInfo, PRT_PMAC_PKT_INFO pPMacPktInfo)
 {
 	double	ratio = 0;
 	bool	crc16_in[32] = {0}, crc16_out[16] = {0};
@@ -2708,7 +2696,6 @@ void CCK_generator(
 	else
 		LengthExtBit = 0;
 
-
 	pPMacTxInfo->LENGTH = (UINT)LengthPSDU;
 	/* CRC16_in(1,16:31) = LengthPSDU[0:15]*/
 	for (i = 0; i < 16; i++)
@@ -2727,15 +2714,12 @@ void CCK_generator(
 
 	_rtw_memset(pPMacTxInfo->CRC16, 0, 2);
 	ByteToBit(pPMacTxInfo->CRC16, crc16_out, 2);
-
 }
-
 
 void PMAC_Get_Pkt_Param(
 	PRT_PMAC_TX_INFO	pPMacTxInfo,
 	PRT_PMAC_PKT_INFO	pPMacPktInfo)
 {
-
 	UCHAR		TX_RATE_HEX = 0, MCS = 0;
 	UCHAR		TX_RATE = pPMacTxInfo->TX_RATE;
 
@@ -2801,7 +2785,6 @@ void PMAC_Get_Pkt_Param(
 	} else
 		pPMacTxInfo->m_STBC = 1;
 }
-
 
 UINT LDPC_parameter_generator(
 	UINT N_pld_int,
@@ -3149,7 +3132,6 @@ void L_SIG_generator(
 	ByteToBit(pPMacTxInfo->LSIG, (bool *)sig_bi, 3);
 }
 
-
 void CRC8_generator(
 	bool	*out,
 	bool	*in,
@@ -3238,7 +3220,6 @@ void HT_SIG_generator(
 	_rtw_memset(pPMacTxInfo->HT_SIG, 0, 6);
 	ByteToBit(pPMacTxInfo->HT_SIG, sig_bi, 6);
 }
-
 
 /*======================================================================================
 	VHT-SIG-A1

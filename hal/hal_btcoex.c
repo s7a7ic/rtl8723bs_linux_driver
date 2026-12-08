@@ -230,7 +230,6 @@ void DBG_BT_INFO(u8 *dbgmsg)
 	u32 msglen, buflen;
 	u8 *pbuf;
 
-
 	pinfo = &GLBtcDbgInfo;
 
 	if (NULL == pinfo->info)
@@ -305,7 +304,6 @@ static u8 halbtcoutsrc_LeaveLps(PBTC_COEXIST pBtCoexist)
 {
 	PADAPTER padapter;
 
-
 	padapter = pBtCoexist->Adapter;
 
 	pBtCoexist->bt_info.bt_ctrl_lps = _TRUE;
@@ -332,8 +330,6 @@ void halbtcoutsrc_EnterLps(PBTC_COEXIST pBtCoexist)
 void halbtcoutsrc_NormalLps(PBTC_COEXIST pBtCoexist)
 {
 	PADAPTER padapter;
-
-
 
 	padapter = pBtCoexist->Adapter;
 
@@ -385,7 +381,6 @@ void halbtcoutsrc_LeaveLowPower(PBTC_COEXIST pBtCoexist)
 	s32 utime;
 	u32 timeout; /* unit: ms */
 
-
 	padapter = pBtCoexist->Adapter;
 	pHalData = GET_HAL_DATA(padapter);
 	pwrctrl = adapter_to_pwrctl(padapter);
@@ -416,10 +411,7 @@ void halbtcoutsrc_LeaveLowPower(PBTC_COEXIST pBtCoexist)
 #endif /* CONFIG_LPS_LCLK */
 }
 
-/*
- *  Constraint:
- *	   1. this function will request pwrctrl->lock
- */
+/* Constraint: 1. this function will request pwrctrl->lock */
 void halbtcoutsrc_NormalLowPower(PBTC_COEXIST pBtCoexist)
 {
 #ifdef CONFIG_LPS_LCLK
@@ -545,7 +537,6 @@ static u32 _halbtcoutsrc_GetWifiLinkStatus(PADAPTER padapter)
 	u8 bp2p;
 	u32 portConnectedStatus;
 
-
 	pmlmepriv = &padapter->mlmepriv;
 	bp2p = _FALSE;
 	portConnectedStatus = 0;
@@ -628,7 +619,6 @@ static u8 _btmpoper_cmd(PBTC_COEXIST pBtCoexist, u8 opcode, u8 opcodever, u8 *cm
 	u8 buflen;
 	u8 seq;
 	s32 ret;
-
 
 	if (!cmd && size)
 		size = 0;
@@ -940,14 +930,7 @@ u8 halbtcoutsrc_Get(void *pBtcContext, u8 getType, void *pOutBuf)
 		break;
 
 	case BTC_GET_BL_RF4CE_CONNECTED:
-#ifdef CONFIG_RF4CE_COEXIST
-		if (hal_btcoex_get_rf4ce_link_state() == 0)
-			*pu8 = FALSE;
-		else
-			*pu8 = TRUE;
-#else
 		*pu8 = FALSE;
-#endif
 		break;
 
 	case BTC_GET_S4_WIFI_RSSI:
@@ -1516,9 +1499,9 @@ void halbtcoutsrc_DisplayCoexStatistics(PBTC_COEXIST pBtCoexist)
 	if (pHalData->EEPROMBluetoothCoexist == 1) {
 		CL_SPRINTF(cliBuf, BT_TMP_BUF_SIZE, "\r\n %-35s", "============[Coex Status]============");
 		CL_PRINTF(cliBuf);
-		CL_SPRINTF(cliBuf, BT_TMP_BUF_SIZE, "\r\n %-35s = %d ", "IsBtDisabled", rtw_btcoex_IsBtDisabled(padapter));
+		CL_SPRINTF(cliBuf, BT_TMP_BUF_SIZE, "\r\n %-35s = %d ", "IsBtDisabled", hal_btcoex_IsBtDisabled(padapter));
 		CL_PRINTF(cliBuf);
-		CL_SPRINTF(cliBuf, BT_TMP_BUF_SIZE, "\r\n %-35s = %d ", "IsBtControlLps", rtw_btcoex_IsBtControlLps(padapter));
+		CL_SPRINTF(cliBuf, BT_TMP_BUF_SIZE, "\r\n %-35s = %d ", "IsBtControlLps", hal_btcoex_IsBtControlLps(padapter));
 		CL_PRINTF(cliBuf);
 	}
 }
@@ -2785,11 +2768,7 @@ void EXhalbtcoutsrc_rx_rate_change_notify(PBTC_COEXIST pBtCoexist, u8 is_data_fr
 	pBtCoexist->statistics.cnt_rate_id_notify++;
 }
 
-VOID
-EXhalbtcoutsrc_RfStatusNotify(
-	IN	PBTC_COEXIST		pBtCoexist,
-	IN	u1Byte				type
-)
+void EXhalbtcoutsrc_RfStatusNotify(PBTC_COEXIST pBtCoexist, u8 type)
 {
 	if (!halbtcoutsrc_IsBtCoexistAvailable(pBtCoexist))
 		return;
@@ -2926,8 +2905,7 @@ void EXhalbtcoutsrc_dbg_control(PBTC_COEXIST pBtCoexist, u8 opCode, u8 opLen, u8
 }
 
 #if 0
-VOID
-EXhalbtcoutsrc_AntennaDetection(
+void EXhalbtcoutsrc_AntennaDetection(
 	IN	PBTC_COEXIST			pBtCoexist,
 	IN	u4Byte					centFreq,
 	IN	u4Byte					offset,
@@ -3003,16 +2981,6 @@ void EXhalbtcoutsrc_StackUpdateProfileInfo(void)
 #endif /* CONFIG_BT_COEXIST_SOCKET_TRX */
 }
 
-void EXhalbtcoutsrc_UpdateMinBtRssi(s8 btRssi)
-{
-	PBTC_COEXIST pBtCoexist = &GLBtCoexist;
-
-	if (!halbtcoutsrc_IsBtCoexistAvailable(pBtCoexist))
-		return;
-
-	pBtCoexist->stack_info.min_bt_rssi = btRssi;
-}
-
 void EXhalbtcoutsrc_SetHciVersion(u16 hciVersion)
 {
 	PBTC_COEXIST pBtCoexist = &GLBtCoexist;
@@ -3033,13 +3001,6 @@ void EXhalbtcoutsrc_SetBtPatchVersion(u16 btHciVersion, u16 btPatchVersion)
 	pBtCoexist->bt_info.bt_real_fw_ver = btPatchVersion;
 	pBtCoexist->bt_info.bt_hci_ver = btHciVersion;
 }
-
-#if 0
-void EXhalbtcoutsrc_SetBtExist(u8 bBtExist)
-{
-	GLBtCoexist.boardInfo.bBtExist = bBtExist;
-}
-#endif
 
 void EXhalbtcoutsrc_SetAntNum(u8 type, u8 antNum)
 {
@@ -3064,9 +3025,7 @@ void EXhalbtcoutsrc_SetAntNum(u8 type, u8 antNum)
 	}
 }
 
-/*
- * Currently used by 8723b only, S0 or S1
- *   */
+/* Currently used by 8723b only, S0 or S1 */
 void EXhalbtcoutsrc_SetSingleAntPath(u8 singleAntPath)
 {
 	GLBtCoexist.board_info.single_ant_path = singleAntPath;
@@ -3118,18 +3077,6 @@ void EXhalbtcoutsrc_set_rfe_type(u8 type)
 {
 	GLBtCoexist.board_info.rfe_type= type;
 }
-
-#ifdef CONFIG_RF4CE_COEXIST
-void EXhalbtcoutsrc_set_rf4ce_link_state(u8 state)
-{
-	GLBtCoexist.rf4ce_info.link_state = state;
-}
-
-u8 EXhalbtcoutsrc_get_rf4ce_link_state(void)
-{
-	return GLBtCoexist.rf4ce_info.link_state;
-}
-#endif
 
 void EXhalbtcoutsrc_switchband_notify(struct btc_coexist *pBtCoexist, u8 type)
 {
@@ -3496,11 +3443,6 @@ void hal_btcoex_PowerOnSetting(PADAPTER padapter)
 	EXhalbtcoutsrc_PowerOnSetting(&GLBtCoexist);
 }
 
-void hal_btcoex_PowerOffSetting(PADAPTER padapter)
-{
-
-}
-
 void hal_btcoex_PreLoadFirmware(PADAPTER padapter)
 {
 	EXhalbtcoutsrc_PreLoadFirmware(&GLBtCoexist);
@@ -3561,7 +3503,6 @@ void hal_btcoex_BtInfoNotify(PADAPTER padapter, u8 length, u8 *tmpBuf)
 void hal_btcoex_BtMpRptNotify(PADAPTER padapter, u8 length, u8 *tmpBuf)
 {
 	u8 extid, status, len, seq;
-
 
 	if (GLBtcBtMpRptWait == _FALSE)
 		return;
@@ -3672,17 +3613,6 @@ void hal_btcoex_SetManualControl(PADAPTER padapter, u8 bmanual)
 	GLBtCoexist.manual_control = bmanual;
 }
 
-u8 hal_btcoex_1Ant(PADAPTER padapter)
-{
-	if (hal_btcoex_IsBtExist(padapter) == _FALSE)
-		return _FALSE;
-
-	if (GLBtCoexist.board_info.btdm_ant_num == 1)
-		return _TRUE;
-
-	return _FALSE;
-}
-
 u8 hal_btcoex_IsBtControlLps(PADAPTER padapter)
 {
 	if (GLBtCoexist.bdontenterLPS == _TRUE)
@@ -3727,33 +3657,14 @@ u8 hal_btcoex_LpsVal(PADAPTER padapter)
 	return GLBtCoexist.bt_info.lps_val;
 }
 
-u32 hal_btcoex_GetRaMask(PADAPTER padapter)
-{
-	if (!hal_btcoex_IsBtExist(padapter))
-		return 0;
-
-	if (GLBtCoexist.bt_info.bt_disabled)
-		return 0;
-
-	/* Modify by YiWei , suggest by Cosa and Jenyu
-	 * Remove the limit antenna number , because 2 antenna case (ex: 8192eu)also want to get BT coex report rate mask.
-	 */
-	/*if (GLBtCoexist.board_info.btdm_ant_num != 1)
-		return 0;*/
-
-	return GLBtCoexist.bt_info.ra_mask;
-}
-
 void hal_btcoex_RecordPwrMode(PADAPTER padapter, u8 *pCmdBuf, u8 cmdLen)
 {
-
 	_rtw_memcpy(GLBtCoexist.pwrModeVal, pCmdBuf, cmdLen);
 }
 
 void hal_btcoex_DisplayBtCoexInfo(PADAPTER padapter, u8 *pbuf, u32 bufsize)
 {
 	PBTCDBGINFO pinfo;
-
 
 	pinfo = &GLBtcDbgInfo;
 	DBG_BT_INFO_INIT(pinfo, pbuf, bufsize);
@@ -3764,7 +3675,6 @@ void hal_btcoex_DisplayBtCoexInfo(PADAPTER padapter, u8 *pbuf, u32 bufsize)
 void hal_btcoex_SetDBG(PADAPTER padapter, u32 *pDbgModule)
 {
 	u32 i;
-
 
 	if (NULL == pDbgModule)
 		return;
@@ -3778,7 +3688,6 @@ u32 hal_btcoex_GetDBG(PADAPTER padapter, u8 *pStrBuf, u32 bufSize)
 	s32 count;
 	u8 *pstr;
 	u32 leftSize;
-
 
 	if ((NULL == pStrBuf) || (0 == bufSize))
 		return 0;
@@ -3980,15 +3889,10 @@ void hal_btcoex_SetAntIsolationType(PADAPTER padapter, u8 anttype)
 		pBtCoexist->board_info.ant_type = (u1Byte)BTC_ANT_TYPE_4;
 		break;
 	}
-
 }
 
 #ifdef CONFIG_LOAD_PHY_PARA_FROM_FILE
-int
-hal_btcoex_ParseAntIsolationConfigFile(
-	PADAPTER		Adapter,
-	char			*buffer
-)
+int hal_btcoex_ParseAntIsolationConfigFile(PADAPTER Adapter, char *buffer)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(Adapter);
 	u32	i = 0 , j = 0;
@@ -4011,8 +3915,6 @@ hal_btcoex_ParseAntIsolationConfigFile(
 		{"RFE_TYPE" , &rfe_type},
 		{NULL , 0}
 	};
-
-
 
 	/* RTW_INFO("===>Hal_ParseAntIsolationConfigFile()\n" ); */
 
@@ -4075,12 +3977,8 @@ hal_btcoex_ParseAntIsolationConfigFile(
 	return rtStatus;
 }
 
-
-int
-hal_btcoex_AntIsolationConfig_ParaFile(
-	IN	PADAPTER	Adapter,
-	IN	char		*pFileName
-)
+int hal_btcoex_AntIsolationConfig_ParaFile(IN PADAPTER Adapter,
+	IN char *pFileName)
 {
 	HAL_DATA_TYPE *pHalData = GET_HAL_DATA(Adapter);
 	int	rlen = 0 , rtStatus = _FAIL;
@@ -4093,7 +3991,6 @@ hal_btcoex_AntIsolationConfig_ParaFile(
 		if (rlen > 0)
 			rtStatus = _SUCCESS;
 	}
-
 
 	if (rtStatus == _SUCCESS) {
 		/*RTW_INFO("%s(): read %s ok\n", __func__ , pFileName);*/
@@ -4135,18 +4032,6 @@ void hal_btcoex_set_rfe_type(u8 type)
 {
 	EXhalbtcoutsrc_set_rfe_type(type);
 }
-
-#ifdef CONFIG_RF4CE_COEXIST
-void hal_btcoex_set_rf4ce_link_state(u8 state)
-{
-	EXhalbtcoutsrc_set_rf4ce_link_state(state);
-}
-
-u8 hal_btcoex_get_rf4ce_link_state(void)
-{
-	return EXhalbtcoutsrc_get_rf4ce_link_state();
-}
-#endif /* CONFIG_RF4CE_COEXIST */
 
 void hal_btcoex_switchband_notify(u8 under_scan, u8 band_type)
 {

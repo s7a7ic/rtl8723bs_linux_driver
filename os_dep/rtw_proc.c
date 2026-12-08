@@ -1964,7 +1964,7 @@ int proc_get_btreg_read(struct seq_file *m, void *v)
 	dev = m->private;
 	padapter = (PADAPTER)rtw_netdev_priv(dev);
 
-	ret = rtw_btcoex_btreg_read(padapter, btreg_read_type, btreg_read_addr, &data);
+	ret = hal_btcoex_btreg_read(padapter, btreg_read_type, btreg_read_addr, &data);
 	if (CHECK_STATUS_CODE_FROM_BT_MP_OPER_RET(ret, BT_STATUS_BT_OP_SUCCESS))
 		RTW_PRINT_SEL(m, "BTREG read: (%s)0x%04X = 0x%08x\n", btreg_type[btreg_read_type], btreg_read_addr, data);
 	else
@@ -2042,7 +2042,7 @@ int proc_get_btreg_write(struct seq_file *m, void *v)
 	dev = m->private;
 	padapter = (PADAPTER)rtw_netdev_priv(dev);
 
-	ret = rtw_btcoex_btreg_read(padapter, btreg_write_type, btreg_write_addr, &data);
+	ret = hal_btcoex_btreg_read(padapter, btreg_write_type, btreg_write_addr, &data);
 	if (CHECK_STATUS_CODE_FROM_BT_MP_OPER_RET(ret, BT_STATUS_BT_OP_SUCCESS))
 		RTW_PRINT_SEL(m, "BTREG read: (%s)0x%04X = 0x%08x\n", btreg_type[btreg_write_type], btreg_write_addr, data);
 	else
@@ -2096,7 +2096,7 @@ ssize_t proc_set_btreg_write(struct file *file, const char __user *buffer, size_
 	RTW_INFO(FUNC_ADPT_FMT ": Set (%s)0x%X = 0x%x\n",
 		FUNC_ADPT_ARG(padapter), btreg_type[btreg_write_type], btreg_write_addr, val);
 
-	ret = rtw_btcoex_btreg_write(padapter, btreg_write_type, btreg_write_addr, val);
+	ret = hal_btcoex_btreg_write(padapter, btreg_write_type, btreg_write_addr, val);
 	if (!CHECK_STATUS_CODE_FROM_BT_MP_OPER_RET(ret, BT_STATUS_BT_OP_SUCCESS))
 		err = ret;
 
@@ -2617,9 +2617,6 @@ const struct rtw_proc_hdl adapter_proc_hdls[] = {
 	RTW_PROC_HDL_SSEQ("btinfo_evt", NULL, proc_set_btinfo_evt),
 	RTW_PROC_HDL_SSEQ("btreg_read", proc_get_btreg_read, proc_set_btreg_read),
 	RTW_PROC_HDL_SSEQ("btreg_write", proc_get_btreg_write, proc_set_btreg_write),
-#ifdef CONFIG_RF4CE_COEXIST
-	RTW_PROC_HDL_SSEQ("rf4ce_state", proc_get_rf4ce_state, proc_set_rf4ce_state),
-#endif
 #endif /* CONFIG_BT_COEXIST */
 
 #if defined(DBG_CONFIG_ERROR_DETECT)

@@ -22,15 +22,10 @@
 
 struct mp_xmit_frame {
 	_list	list;
-
 	struct pkt_attrib attrib;
-
 	_pkt *pkt;
-
 	int frame_tag;
-
 	_adapter *padapter;
-
 	uint mem[(MAX_MP_XMITBUF_SZ >> 2)];
 };
 
@@ -59,7 +54,6 @@ struct mp_tx {
 
 #define MP_MAX_LINES		1000
 #define MP_MAX_LINES_BYTES	256
-
 
 typedef struct _RT_PMAC_PKT_INFO {
 	UCHAR			MCS;
@@ -100,7 +94,6 @@ typedef struct _RT_PMAC_TX_INFO {
 	u8			VHT_Delimiter[4];
 	u8			MacAddress[6];
 } RT_PMAC_TX_INFO, *PRT_PMAC_TX_INFO;
-
 
 typedef VOID (*MPT_WORK_ITEM_HANDLER)(IN PVOID Adapter);
 typedef struct _MPT_CONTEXT {
@@ -145,7 +138,6 @@ typedef struct _MPT_CONTEXT {
 
 	ULONG			mpt_rf_path;
 
-
 	WIRELESS_MODE		MptWirelessModeToSw;	/* Wireless mode to switch. */
 	u8			MptChannelToSw;	/* Channel to switch. */
 	u8			MptInitGainToSet;	/* Initial gain to set. */
@@ -185,7 +177,6 @@ typedef struct _MPT_CONTEXT {
 
 	BOOLEAN			is_single_tone;
 
-
 	/* ACK counter asked by K.Y.. */
 	BOOLEAN			bMptEnableAckCounter;
 	ULONG			MptAckCounter;
@@ -221,7 +212,6 @@ typedef struct _MPT_CONTEXT {
 	BOOLEAN			bstbc;
 } MPT_CONTEXT, *PMPT_CONTEXT;
 /* #endif */
-
 
 /* #define RTPRIV_IOCTL_MP					( SIOCIWFIRSTPRIV + 0x17) */
 enum {
@@ -352,7 +342,6 @@ struct mp_priv {
 
 	MPT_CONTEXT	mpt_ctx;
 
-
 	u8		*TXradomBuffer;
 };
 
@@ -382,9 +371,6 @@ typedef struct _MP_FIRMWARE {
 #endif
 	u32		ulFwLength;
 } RT_MP_FIRMWARE, *PRT_MP_FIRMWARE;
-
-
-
 
 /* *********************************************************************** */
 
@@ -454,7 +440,6 @@ typedef enum _MPT_BANDWIDTH {
 } MPT_BANDWIDTHE, *PMPT_BANDWIDTH;
 
 #define MAX_RF_PATH_NUMS	RF_PATH_MAX
-
 
 extern u8 mpdatarate[NumRates];
 
@@ -589,7 +574,6 @@ typedef enum _OFDM_TX_MODE {
 	OFDM_SingleTone	= 4,
 } OFDM_TX_MODE;
 
-
 #define RX_PKT_BROADCAST	1
 #define RX_PKT_DEST_ADDR	2
 #define RX_PKT_PHY_MATCH	3
@@ -608,7 +592,6 @@ typedef enum	_MPT_TXPWR_DEF {
 	MPT_HT,
 	MPT_VHT
 } MPT_TXPWR_DEF;
-
 
 #define IS_MPT_HT_RATE(_rate)			(_rate >= MPT_RATE_MCS0 && _rate <= MPT_RATE_MCS31)
 #define IS_MPT_VHT_RATE(_rate)			(_rate >= MPT_RATE_VHT1SS_MCS0 && _rate <= MPT_RATE_VHT4SS_MCS9)
@@ -665,7 +648,6 @@ void	rtw_mp_trigger_iqk(PADAPTER padapter);
 void	rtw_mp_trigger_lck(PADAPTER padapter);
 u8 rtw_mp_mode_check(PADAPTER padapter);
 
-
 void hal_mpt_SwitchRfSetting(PADAPTER pAdapter);
 s32 hal_mpt_SetPowerTracking(PADAPTER padapter, u8 enable);
 void hal_mpt_GetPowerTracking(PADAPTER padapter, u8 *enable);
@@ -693,42 +675,42 @@ u8 rtw_mpRateParseFunc(PADAPTER pAdapter, u8 *targetStr);
 u32 mp_join(PADAPTER padapter, u8 mode);
 u32 hal_mpt_query_phytxok(PADAPTER	pAdapter);
 
-void
-PMAC_Get_Pkt_Param(
+void PMAC_Get_Pkt_Param(
 	PRT_PMAC_TX_INFO	pPMacTxInfo,
 	PRT_PMAC_PKT_INFO	pPMacPktInfo
 );
-void
-CCK_generator(
+
+void CCK_generator(
 	PRT_PMAC_TX_INFO	pPMacTxInfo,
 	PRT_PMAC_PKT_INFO	pPMacPktInfo
 );
-void
-PMAC_Nsym_generator(
+
+void PMAC_Nsym_generator(
 	PRT_PMAC_TX_INFO	pPMacTxInfo,
 	PRT_PMAC_PKT_INFO	pPMacPktInfo
 );
-void
-L_SIG_generator(
+
+void L_SIG_generator(
 	UINT	N_SYM,		/* Max: 750*/
 	PRT_PMAC_TX_INFO	pPMacTxInfo,
 	PRT_PMAC_PKT_INFO	pPMacPktInfo
 );
 
 void HT_SIG_generator(
-	PRT_PMAC_TX_INFO	pPMacTxInfo,
-	PRT_PMAC_PKT_INFO	pPMacPktInfo);
+	PRT_PMAC_TX_INFO pPMacTxInfo,
+	PRT_PMAC_PKT_INFO pPMacPktInfo
+);
 
 void VHT_SIG_A_generator(
 	PRT_PMAC_TX_INFO	pPMacTxInfo,
-	PRT_PMAC_PKT_INFO	pPMacPktInfo);
+	PRT_PMAC_PKT_INFO	pPMacPktInfo
+);
 
 void VHT_SIG_B_generator(
 	PRT_PMAC_TX_INFO	pPMacTxInfo);
 
 void VHT_Delimiter_generator(
 	PRT_PMAC_TX_INFO	pPMacTxInfo);
-
 
 int rtw_mp_write_reg(struct net_device *dev,
 		struct iw_request_info *info,
@@ -858,4 +840,9 @@ int rtw_mp_iqk(struct net_device *dev,
 int rtw_mp_lck(struct net_device *dev, 
 		struct iw_request_info *info, 
 		struct iw_point *wrqu, char *extra);
+
+#if defined(CONFIG_RTL8723B)
+void fill_tx_desc_8723b(PADAPTER padapter);
+#endif
+
 #endif /* _RTW_MP_H_ */

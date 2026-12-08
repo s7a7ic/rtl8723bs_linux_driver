@@ -18,32 +18,6 @@
 #include <hal_btcoex.h>
 #include <hal_data.h>
 
-
-void rtw_btcoex_Initialize(PADAPTER padapter)
-{
-	hal_btcoex_Initialize(padapter);
-}
-
-void rtw_btcoex_PowerOnSetting(PADAPTER padapter)
-{
-	hal_btcoex_PowerOnSetting(padapter);
-}
-
-void rtw_btcoex_PowerOffSetting(PADAPTER padapter)
-{
-	hal_btcoex_PowerOffSetting(padapter);
-}
-
-void rtw_btcoex_PreLoadFirmware(PADAPTER padapter)
-{
-	hal_btcoex_PreLoadFirmware(padapter);
-}
-
-void rtw_btcoex_HAL_Initialize(PADAPTER padapter, u8 bWifiOnly)
-{
-	hal_btcoex_InitHwConfig(padapter, bWifiOnly);
-}
-
 void rtw_btcoex_IpsNotify(PADAPTER padapter, u8 type)
 {
 	PHAL_DATA_TYPE	pHalData;
@@ -156,58 +130,47 @@ void rtw_btcoex_MediaStatusNotify(PADAPTER padapter, u8 mediaStatus)
 void rtw_btcoex_SpecialPacketNotify(PADAPTER padapter, u8 pktType)
 {
 	PHAL_DATA_TYPE	pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
 	if (_FALSE == pHalData->EEPROMBluetoothCoexist)
 		return;
-
 	hal_btcoex_SpecialPacketNotify(padapter, pktType);
 }
 
 void rtw_btcoex_IQKNotify(PADAPTER padapter, u8 state)
 {
 	PHAL_DATA_TYPE	pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
 	if (_FALSE == pHalData->EEPROMBluetoothCoexist)
 		return;
-
 	hal_btcoex_IQKNotify(padapter, state);
 }
 
 void rtw_btcoex_BtInfoNotify(PADAPTER padapter, u8 length, u8 *tmpBuf)
 {
 	PHAL_DATA_TYPE	pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
 	if (_FALSE == pHalData->EEPROMBluetoothCoexist)
 		return;
-
 	hal_btcoex_BtInfoNotify(padapter, length, tmpBuf);
 }
 
 void rtw_btcoex_BtMpRptNotify(PADAPTER padapter, u8 length, u8 *tmpBuf)
 {
 	PHAL_DATA_TYPE	pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
 	if (_FALSE == pHalData->EEPROMBluetoothCoexist)
 		return;
-
 	if (padapter->registrypriv.mp_mode == 1)
 		return;
-
 	hal_btcoex_BtMpRptNotify(padapter, length, tmpBuf);
 }
 
 void rtw_btcoex_SuspendNotify(PADAPTER padapter, u8 state)
 {
 	PHAL_DATA_TYPE	pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
 	if (_FALSE == pHalData->EEPROMBluetoothCoexist)
 		return;
-
 	hal_btcoex_SuspendNotify(padapter, state);
 }
 
@@ -235,72 +198,33 @@ void rtw_btcoex_HaltNotify(PADAPTER padapter)
 	hal_btcoex_HaltNotify(padapter, do_halt);
 }
 
-void rtw_btcoex_switchband_notify(u8 under_scan, u8 band_type)
-{
-	hal_btcoex_switchband_notify(under_scan, band_type);
-}
-
-void rtw_btcoex_WlFwDbgInfoNotify(PADAPTER padapter, u8* tmpBuf, u8 length)
-{
-	hal_btcoex_WlFwDbgInfoNotify(padapter, tmpBuf, length);
-}
-
-void rtw_btcoex_rx_rate_change_notify(PADAPTER padapter, u8 is_data_frame, u8 rate_id)
-{
-	hal_btcoex_rx_rate_change_notify(padapter, is_data_frame, rate_id);
-}
-
-void rtw_btcoex_SwitchBtTRxMask(PADAPTER padapter)
-{
-	hal_btcoex_SwitchBtTRxMask(padapter);
-}
-
-void rtw_btcoex_Switch(PADAPTER padapter, u8 enable)
-{
-	hal_btcoex_SetBTCoexist(padapter, enable);
-}
-
-u8 rtw_btcoex_IsBtDisabled(PADAPTER padapter)
-{
-	return hal_btcoex_IsBtDisabled(padapter);
-}
-
 void rtw_btcoex_Handler(PADAPTER padapter)
 {
 	PHAL_DATA_TYPE	pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
-
 	if (_FALSE == pHalData->EEPROMBluetoothCoexist)
 		return;
-
 	hal_btcoex_Hanlder(padapter);
 }
 
 s32 rtw_btcoex_IsBTCoexRejectAMPDU(PADAPTER padapter)
 {
 	s32 coexctrl;
-
 	coexctrl = hal_btcoex_IsBTCoexRejectAMPDU(padapter);
-
 	return coexctrl;
 }
 
 s32 rtw_btcoex_IsBTCoexCtrlAMPDUSize(PADAPTER padapter)
 {
 	s32 coexctrl;
-
 	coexctrl = hal_btcoex_IsBTCoexCtrlAMPDUSize(padapter);
-
 	return coexctrl;
 }
 
 u32 rtw_btcoex_GetAMPDUSize(PADAPTER padapter)
 {
 	u32 size;
-
 	size = hal_btcoex_GetAMPDUSize(padapter);
-
 	return size;
 }
 
@@ -311,98 +235,6 @@ void rtw_btcoex_SetManualControl(PADAPTER padapter, u8 manual)
 	else
 		hal_btcoex_SetManualControl(padapter, _FALSE);
 }
-
-u8 rtw_btcoex_1Ant(PADAPTER padapter)
-{
-	return hal_btcoex_1Ant(padapter);
-}
-
-u8 rtw_btcoex_IsBtControlLps(PADAPTER padapter)
-{
-	return hal_btcoex_IsBtControlLps(padapter);
-}
-
-u8 rtw_btcoex_IsLpsOn(PADAPTER padapter)
-{
-	return hal_btcoex_IsLpsOn(padapter);
-}
-
-u8 rtw_btcoex_RpwmVal(PADAPTER padapter)
-{
-	return hal_btcoex_RpwmVal(padapter);
-}
-
-u8 rtw_btcoex_LpsVal(PADAPTER padapter)
-{
-	return hal_btcoex_LpsVal(padapter);
-}
-
-u32 rtw_btcoex_GetRaMask(PADAPTER padapter)
-{
-	return hal_btcoex_GetRaMask(padapter);
-}
-
-void rtw_btcoex_RecordPwrMode(PADAPTER padapter, u8 *pCmdBuf, u8 cmdLen)
-{
-	hal_btcoex_RecordPwrMode(padapter, pCmdBuf, cmdLen);
-}
-
-void rtw_btcoex_DisplayBtCoexInfo(PADAPTER padapter, u8 *pbuf, u32 bufsize)
-{
-	hal_btcoex_DisplayBtCoexInfo(padapter, pbuf, bufsize);
-}
-
-void rtw_btcoex_SetDBG(PADAPTER padapter, u32 *pDbgModule)
-{
-	hal_btcoex_SetDBG(padapter, pDbgModule);
-}
-
-u32 rtw_btcoex_GetDBG(PADAPTER padapter, u8 *pStrBuf, u32 bufSize)
-{
-	return hal_btcoex_GetDBG(padapter, pStrBuf, bufSize);
-}
-
-u8 rtw_btcoex_IncreaseScanDeviceNum(PADAPTER padapter)
-{
-	return hal_btcoex_IncreaseScanDeviceNum(padapter);
-}
-
-u8 rtw_btcoex_IsBtLinkExist(PADAPTER padapter)
-{
-	return hal_btcoex_IsBtLinkExist(padapter);
-}
-
-void rtw_btcoex_SetBtPatchVersion(PADAPTER padapter, u16 btHciVer, u16 btPatchVer)
-{
-	hal_btcoex_SetBtPatchVersion(padapter, btHciVer, btPatchVer);
-}
-
-void rtw_btcoex_SetHciVersion(PADAPTER  padapter, u16 hciVersion)
-{
-	hal_btcoex_SetHciVersion(padapter, hciVersion);
-}
-
-void rtw_btcoex_StackUpdateProfileInfo(void)
-{
-	hal_btcoex_StackUpdateProfileInfo();
-}
-
-void rtw_btcoex_pta_off_on_notify(PADAPTER padapter, u8 bBTON)
-{
-	hal_btcoex_pta_off_on_notify(padapter, bBTON);
-}
-
-#ifdef CONFIG_RF4CE_COEXIST
-void rtw_btcoex_SetRf4ceLinkState(PADAPTER padapter, u8 state)
-{
-	hal_btcoex_set_rf4ce_link_state(state);
-}
-
-u8 rtw_btcoex_GetRf4ceLinkState(PADAPTER padapter)
-{
-	return hal_btcoex_get_rf4ce_link_state();
-}
-#endif
 
 /* ==================================================
  * Below Functions are called by BT-Coex
@@ -417,18 +249,16 @@ void rtw_btcoex_LPS_Enter(PADAPTER padapter)
 	struct pwrctrl_priv *pwrpriv;
 	u8 lpsVal;
 
-
 	pwrpriv = adapter_to_pwrctl(padapter);
 
 	pwrpriv->bpower_saving = _TRUE;
-	lpsVal = rtw_btcoex_LpsVal(padapter);
+	lpsVal = hal_btcoex_LpsVal(padapter);
 	rtw_set_ps_mode(padapter, PS_MODE_MIN, 0, lpsVal, "BTCOEX");
 }
 
 u8 rtw_btcoex_LPS_Leave(PADAPTER padapter)
 {
 	struct pwrctrl_priv *pwrpriv;
-
 
 	pwrpriv = adapter_to_pwrctl(padapter);
 
@@ -441,48 +271,33 @@ u8 rtw_btcoex_LPS_Leave(PADAPTER padapter)
 	return _TRUE;
 }
 
-u16 rtw_btcoex_btreg_read(PADAPTER padapter, u8 type, u16 addr, u32 *data)
-{
-	return hal_btcoex_btreg_read(padapter, type, addr, data);
-}
-
-u16 rtw_btcoex_btreg_write(PADAPTER padapter, u8 type, u16 addr, u16 val)
-{
-	return hal_btcoex_btreg_write(padapter, type, addr, val);
-}
-
 u8 rtw_btcoex_get_bt_coexist(PADAPTER padapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(padapter);
-
 	return pHalData->EEPROMBluetoothCoexist;
 }
 
 u8 rtw_btcoex_get_chip_type(PADAPTER padapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(padapter);
-
 	return pHalData->EEPROMBluetoothType;
 }
 
 u8 rtw_btcoex_get_pg_ant_num(PADAPTER padapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(padapter);
-
 	return pHalData->EEPROMBluetoothAntNum == Ant_x2 ? 2 : 1;
 }
 
 u8 rtw_btcoex_get_pg_single_ant_path(PADAPTER padapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(padapter);
-
 	return pHalData->ant_path;
 }
 
 u8 rtw_btcoex_get_pg_rfe_type(PADAPTER padapter)
 {
 	HAL_DATA_TYPE	*pHalData = GET_HAL_DATA(padapter);
-
 	return pHalData->rfe_type;
 }
 
@@ -502,9 +317,7 @@ u8 rtw_btcoex_is_tfbga_package_type(PADAPTER padapter)
 u8 rtw_btcoex_get_ant_div_cfg(PADAPTER padapter)
 {
 	PHAL_DATA_TYPE pHalData;
-
 	pHalData = GET_HAL_DATA(padapter);
-	
 	return (pHalData->AntDivCfg == 0) ? _FALSE : _TRUE;
 }
 
@@ -683,17 +496,14 @@ static u8 rtw_btcoex_parse_BT_patch_ver_info_cmd(_adapter *padapter, u8 *pcmd, u
 	btHciVer = pcmd[0] | pcmd[1] << 8;
 	btPatchVer = pcmd[2] | pcmd[3] << 8;
 
-
 	RTW_INFO("%s, cmd:%02x %02x %02x %02x\n", __func__, pcmd[0] , pcmd[1] , pcmd[2] , pcmd[3]);
 	RTW_INFO("%s, HCI Ver:%d, Patch Ver:%d\n", __func__, btHciVer, btPatchVer);
 
-	rtw_btcoex_SetBtPatchVersion(padapter, btHciVer, btPatchVer);
-
+	hal_btcoex_SetBtPatchVersion(padapter, btHciVer, btPatchVer);
 
 	/* send complete event to BT */
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -737,11 +547,10 @@ static u8 rtw_btcoex_parse_HCI_Ver_notify_cmd(_adapter *padapter, u8 *pcmd, u16 
 		status = HCI_STATUS_INVALID_HCI_CMD_PARA_VALUE;
 		RTW_INFO("%s, Version = %d, HCI Version < 4\n", __func__, pBtMgnt->ExtConfig.HCIExtensionVer);
 	} else
-		rtw_btcoex_SetHciVersion(padapter, hciver);
+		hal_btcoex_SetHciVersion(padapter, hciver);
 	/* send complete event to BT */
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -763,7 +572,6 @@ static u8 rtw_btcoex_parse_HCI_Ver_notify_cmd(_adapter *padapter, u8 *pcmd, u16 
 		return status;
 		/* bthci_IndicateEvent(Adapter, PPacketIrpEvent, len+2); */
 	}
-
 }
 
 static u8 rtw_btcoex_parse_WIFI_scan_notify_cmd(_adapter *padapter, u8 *pcmd, u16 cmdlen)
@@ -783,7 +591,6 @@ static u8 rtw_btcoex_parse_WIFI_scan_notify_cmd(_adapter *padapter, u8 *pcmd, u1
 	/* send complete event to BT */
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -881,12 +688,11 @@ static u8 rtw_btcoex_parse_HCI_link_status_notify_cmd(_adapter *padapter, u8 *pc
 			pTriple += 5;
 		}
 	}
-	rtw_btcoex_StackUpdateProfileInfo();
+	hal_btcoex_StackUpdateProfileInfo();
 
 	/* send complete event to BT */
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -920,7 +726,6 @@ static u8 rtw_btcoex_parse_HCI_BT_coex_notify_cmd(_adapter *padapter, u8 *pcmd, 
 
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -994,7 +799,6 @@ static u8 rtw_btcoex_parse_HCI_BT_operation_notify_cmd(_adapter *padapter, u8 *p
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
 
-
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
 		pEvent->Data[1] = HCIOPCODELOW(HCI_BT_OPERATION_NOTIFY, OGF_EXTENSION);
@@ -1028,7 +832,6 @@ static u8 rtw_btcoex_parse_BT_AFH_MAP_notify_cmd(_adapter *padapter, u8 *pcmd, u
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
 
-
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
 		pEvent->Data[1] = HCIOPCODELOW(HCI_BT_AFH_MAP_NOTIFY, OGF_EXTENSION);
@@ -1053,7 +856,6 @@ static u8 rtw_btcoex_parse_BT_AFH_MAP_notify_cmd(_adapter *padapter, u8 *pcmd, u
 
 static u8 rtw_btcoex_parse_BT_register_val_notify_cmd(_adapter *padapter, u8 *pcmd, u16 cmdlen)
 {
-
 	u8 localBuf[6] = "";
 	u8 *pRetPar;
 	u8	len = 0, tx_event_length = 0;
@@ -1062,7 +864,6 @@ static u8 rtw_btcoex_parse_BT_register_val_notify_cmd(_adapter *padapter, u8 *pc
 
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -1096,7 +897,6 @@ static u8 rtw_btcoex_parse_HCI_BT_abnormal_notify_cmd(_adapter *padapter, u8 *pc
 
 	{
 		pEvent = (rtw_HCI_event *)(&localBuf[0]);
-
 
 		pEvent->EventCode = HCI_EVENT_COMMAND_COMPLETE;
 		pEvent->Data[0] = 0x1;	/* packet # */
@@ -1360,14 +1160,14 @@ void rtw_btcoex_recvmsgbysocket(void *data)
 			/* attend ack */
 			pcoex_info->BT_attend = _TRUE;
 			RTW_INFO("RX_ATTEND_ACK!,sock_open:%d, BT_attend:%d\n", pcoex_info->sock_open, pcoex_info->BT_attend);
-			rtw_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
+			hal_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
 			break;
 
 		case RX_ATTEND_REQ:
 			pcoex_info->BT_attend = _TRUE;
 			RTW_INFO("RX_BT_ATTEND_REQ!,sock_open:%d, BT_attend:%d\n", pcoex_info->sock_open, pcoex_info->BT_attend);
 			rtw_btcoex_sendmsgbysocket(pbtcoexadapter, attend_ack, sizeof(attend_ack), _FALSE);
-			rtw_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
+			hal_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
 			break;
 
 		case RX_INVITE_REQ:
@@ -1375,21 +1175,21 @@ void rtw_btcoex_recvmsgbysocket(void *data)
 			pcoex_info->BT_attend = _TRUE;
 			RTW_INFO("RX_INVITE_REQ!,sock_open:%d, BT_attend:%d\n", pcoex_info->sock_open, pcoex_info->BT_attend);
 			rtw_btcoex_sendmsgbysocket(pbtcoexadapter, invite_rsp, sizeof(invite_rsp), _FALSE);
-			rtw_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
+			hal_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
 			break;
 
 		case RX_INVITE_RSP:
 			/*invite rsp*/
 			pcoex_info->BT_attend = _TRUE;
 			RTW_INFO("RX_INVITE_RSP!,sock_open:%d, BT_attend:%d\n", pcoex_info->sock_open, pcoex_info->BT_attend);
-			rtw_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
+			hal_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
 			break;
 
 		case RX_LEAVE_ACK:
 			/* mean BT know wifi  will leave */
 			pcoex_info->BT_attend = _FALSE;
 			RTW_INFO("RX_LEAVE_ACK!,sock_open:%d, BT_attend:%d\n", pcoex_info->sock_open, pcoex_info->BT_attend);
-			rtw_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
+			hal_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
 			break;
 
 		case RX_BT_LEAVE:
@@ -1397,7 +1197,7 @@ void rtw_btcoex_recvmsgbysocket(void *data)
 			rtw_btcoex_sendmsgbysocket(pbtcoexadapter, leave_ack, sizeof(leave_ack), _FALSE); /* no ack */
 			pcoex_info->BT_attend = _FALSE;
 			RTW_INFO("RX_BT_LEAVE!sock_open:%d, BT_attend:%d\n", pcoex_info->sock_open, pcoex_info->BT_attend);
-			rtw_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
+			hal_btcoex_pta_off_on_notify(pbtcoexadapter, pcoex_info->BT_attend);
 			break;
 
 		default:
@@ -1554,7 +1354,6 @@ void rtw_btcoex_close_kernel_socket(_adapter *padapter)
 
 void rtw_btcoex_init_socket(_adapter *padapter)
 {
-
 	u8 is_invite = _FALSE;
 	struct bt_coex_info *pcoex_info = &padapter->coex_info;
 	RTW_INFO("%s\n", __func__);
@@ -1566,7 +1365,7 @@ void rtw_btcoex_init_socket(_adapter *padapter)
 		pbtcoexadapter = padapter;
 		/* We expect BT is off if BT don't send ack to wifi */
 		RTW_INFO("We expect BT is off if BT send ack to wifi\n");
-		rtw_btcoex_pta_off_on_notify(pbtcoexadapter, _FALSE);
+		hal_btcoex_pta_off_on_notify(pbtcoexadapter, _FALSE);
 		if (rtw_btcoex_create_kernel_socket(padapter) == _SUCCESS)
 			pcoex_info->is_exist = _TRUE;
 		else {
@@ -1651,7 +1450,6 @@ void rtw_btcoex_SendEventExtBtCoexControl(PADAPTER padapter, u8 bNeedDbgRsp, u8 
 	rtw_btcoex_dump_tx_msg((u8 *)pEvent, tx_event_length, "BT COEX CONTROL", _FALSE);
 #endif
 	rtw_btcoex_sendmsgbysocket(padapter, (u8 *)pEvent, tx_event_length, _FALSE);
-
 }
 
 /* Porting from Windows team */
@@ -1693,7 +1491,6 @@ void rtw_btcoex_SendEventExtBtInfoControl(PADAPTER padapter, u8 dataLen, void *p
 	rtw_btcoex_dump_tx_msg((u8 *)pEvent, tx_event_length, "BT INFO CONTROL");
 #endif
 	rtw_btcoex_sendmsgbysocket(padapter, (u8 *)pEvent, tx_event_length, _FALSE);
-
 }
 
 void rtw_btcoex_SendScanNotify(PADAPTER padapter, u8 scanType)

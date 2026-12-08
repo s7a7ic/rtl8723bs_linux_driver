@@ -2862,7 +2862,7 @@ static void rtw_lps_change_dtim_hdl(_adapter *padapter, u8 dtim)
 		return;
 
 #ifdef CONFIG_BT_COEXIST
-	if (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)
+	if (hal_btcoex_IsBtControlLps(padapter) == _TRUE)
 		return;
 #endif
 

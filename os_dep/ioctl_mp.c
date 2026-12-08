@@ -2414,7 +2414,7 @@ int rtw_mp_SetBT(struct net_device *dev,
 				sprintf(extra, "download FW Fail.\n");
 		} else {
 #ifdef CONFIG_BT_COEXIST
-			rtw_btcoex_SwitchBtTRxMask(padapter);
+			hal_btcoex_SwitchBtTRxMask(padapter);
 #endif
 			rtw_msleep_os(200);
 			sprintf(extra, "download FW OK.\n");
@@ -2427,7 +2427,7 @@ int rtw_mp_SetBT(struct net_device *dev,
 		RTW_INFO("SetBT down for to hal_init !\n");
 #ifdef CONFIG_BT_COEXIST
 		rtw_btcoex_SetManualControl(padapter, _FALSE);
-		rtw_btcoex_Initialize(padapter);
+		hal_btcoex_Initialize(padapter);
 #endif
 		pHalFunc->read_adapter_info(padapter);
 		pHalFunc->hal_deinit(padapter);

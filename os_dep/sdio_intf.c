@@ -667,7 +667,7 @@ _adapter *rtw_sdio_primary_adapter_init(struct dvobj_priv *dvobj)
 
 #ifdef CONFIG_BT_COEXIST
 	if (GET_HAL_DATA(padapter)->EEPROMBluetoothCoexist)
-		rtw_btcoex_Initialize(padapter);
+		hal_btcoex_Initialize(padapter);
 	else
 		rtw_btcoex_wifionly_initialize(padapter);
 #else /* !CONFIG_BT_COEXIST */

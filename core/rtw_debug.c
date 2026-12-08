@@ -3476,7 +3476,7 @@ int proc_get_btcoex_dbg(struct seq_file *m, void *v)
 	char buf[512] = {0};
 	padapter = (PADAPTER)rtw_netdev_priv(dev);
 
-	rtw_btcoex_GetDBG(padapter, buf, 512);
+	hal_btcoex_GetDBG(padapter, buf, 512);
 
 	_RTW_PRINT_SEL(m, "%s", buf);
 
@@ -3536,7 +3536,7 @@ ssize_t proc_set_btcoex_dbg(struct file *file, const char __user *buffer, size_t
 
 	RTW_INFO(FUNC_ADPT_FMT ": input 0x%08X 0x%08X\n",
 		 FUNC_ADPT_ARG(padapter), module[0], module[1]);
-	rtw_btcoex_SetDBG(padapter, module);
+	hal_btcoex_SetDBG(padapter, module);
 
 	return count;
 }
@@ -3554,7 +3554,7 @@ int proc_get_btcoex_info(struct seq_file *m, void *v)
 	if (NULL == pbuf)
 		return -ENOMEM;
 
-	rtw_btcoex_DisplayBtCoexInfo(padapter, pbuf, bufsize);
+	hal_btcoex_DisplayBtCoexInfo(padapter, pbuf, bufsize);
 
 	_RTW_PRINT_SEL(m, "%s\n", pbuf);
 
@@ -3562,55 +3562,6 @@ int proc_get_btcoex_info(struct seq_file *m, void *v)
 
 	return 0;
 }
-
-#ifdef CONFIG_RF4CE_COEXIST
-int proc_get_rf4ce_state(struct seq_file *m, void *v)
-{
-	struct net_device *dev = m->private;
-	_adapter *adapter = (_adapter *)rtw_netdev_priv(dev);
-	u8 state = 0, voice = 0;
-
-	state = rtw_btcoex_GetRf4ceLinkState(adapter);
-
-	RTW_PRINT_SEL(m, "RF4CE %s\n", state?"Connected":"Disconnect");
-
-	return 0;
-}
-
-/* This interface is designed for user space application to inform RF4CE state
- * Initial define for DHC 1295 E387 project
- *
- * echo state voice > rf4ce_state
- * state
- *	0: RF4CE disconnected
- *	1: RF4CE connected
- */
-ssize_t proc_set_rf4ce_state(struct file *file, const char __user *buffer, size_t count, loff_t *pos, void *data)
-{
-	struct net_device *dev = data;
-	_adapter *adapter = (_adapter *)rtw_netdev_priv(dev);
-	char tmp[32];
-	u8 state;
-
-	if (count < 1)
-		return -EFAULT;
-
-	if (count > sizeof(tmp)) {
-		rtw_warn_on(1);
-		return -EFAULT;
-	}
-
-	if (buffer && !copy_from_user(tmp, buffer, count)) {
-
-		int num = sscanf(tmp, "%hhx", &state);
-
-		if (num >= 1)
-			rtw_btcoex_SetRf4ceLinkState(adapter, state);
-	}
-
-	return count;
-}
-#endif /* CONFIG_RF4CE_COEXIST */
 #endif /* CONFIG_BT_COEXIST */
 
 #if defined(DBG_CONFIG_ERROR_DETECT)

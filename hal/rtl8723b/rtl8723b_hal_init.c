@@ -879,7 +879,7 @@ s32 rtl8723b_FirmwareDownload(PADAPTER padapter, BOOLEAN  bUsedWoWLANFw)
 		}
 	}
 
-	rtw_btcoex_PreLoadFirmware(padapter);
+	hal_btcoex_PreLoadFirmware(padapter);
 
 #ifdef CONFIG_FILE_FWIMG
 #ifdef CONFIG_WOWLAN

@@ -366,7 +366,7 @@ void	traffic_check_for_leave_lps(PADAPTER padapter, u8 tx, u32 tx_packets)
 				if ((adapter_to_pwrctl(padapter)->bLeisurePs)
 				    && (adapter_to_pwrctl(padapter)->pwr_mode != PS_MODE_ACTIVE)
 #ifdef CONFIG_BT_COEXIST
-				    && (rtw_btcoex_IsBtControlLps(padapter) == _FALSE)
+				    && (hal_btcoex_IsBtControlLps(padapter) == _FALSE)
 #endif
 				   ) {
 					/* RTW_INFO("leave lps via Tx = %d\n", xmit_cnt);			 */
@@ -383,7 +383,7 @@ void	traffic_check_for_leave_lps(PADAPTER padapter, u8 tx, u32 tx_packets)
 			if ((adapter_to_pwrctl(padapter)->bLeisurePs)
 			    && (adapter_to_pwrctl(padapter)->pwr_mode != PS_MODE_ACTIVE)
 #ifdef CONFIG_BT_COEXIST
-			    && (rtw_btcoex_IsBtControlLps(padapter) == _FALSE)
+			    && (hal_btcoex_IsBtControlLps(padapter) == _FALSE)
 #endif
 			   ) {
 				/* RTW_INFO("leave lps via Rx = %d\n", pmlmepriv->LinkDetectInfo.NumRxUnicastOkInPeriod);	 */
@@ -771,13 +771,13 @@ void rtw_set_ps_mode(PADAPTER padapter, u8 ps_mode, u8 smart_ps, u8 bcn_ant_mode
 	if (ps_mode == PS_MODE_ACTIVE) {
 		if (1
 #ifdef CONFIG_BT_COEXIST
-		    && (((rtw_btcoex_IsBtControlLps(padapter) == _FALSE)
+		    && (((hal_btcoex_IsBtControlLps(padapter) == _FALSE)
 #ifdef CONFIG_P2P_PS
 			 && (pwdinfo->opp_ps == 0)
 #endif /* CONFIG_P2P_PS */
 			)
-			|| ((rtw_btcoex_IsBtControlLps(padapter) == _TRUE)
-			    && (rtw_btcoex_IsLpsOn(padapter) == _FALSE))
+			|| ((hal_btcoex_IsBtControlLps(padapter) == _TRUE)
+			    && (hal_btcoex_IsLpsOn(padapter) == _FALSE))
 		       )
 #else /* !CONFIG_BT_COEXIST */
 #ifdef CONFIG_P2P_PS
@@ -852,8 +852,8 @@ void rtw_set_ps_mode(PADAPTER padapter, u8 ps_mode, u8 smart_ps, u8 bcn_ant_mode
 	} else {
 		if ((PS_RDY_CHECK(padapter) && check_fwstate(&padapter->mlmepriv, WIFI_ASOC_STATE))
 #ifdef CONFIG_BT_COEXIST
-		    || ((rtw_btcoex_IsBtControlLps(padapter) == _TRUE)
-			&& (rtw_btcoex_IsLpsOn(padapter) == _TRUE))
+		    || ((hal_btcoex_IsBtControlLps(padapter) == _TRUE)
+			&& (hal_btcoex_IsLpsOn(padapter) == _TRUE))
 #endif
 #ifdef CONFIG_P2P_WOWLAN
 		    || (_TRUE == pwrpriv->wowlan_p2p_mode)
@@ -916,11 +916,11 @@ void rtw_set_ps_mode(PADAPTER padapter, u8 ps_mode, u8 smart_ps, u8 bcn_ant_mode
 #endif /* CONFIG_LPS_LCLK */
 
 #ifdef CONFIG_BT_COEXIST
-			if ((rtw_btcoex_IsBtDisabled(padapter) == _FALSE)
-			    && (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)) {
+			if ((hal_btcoex_IsBtDisabled(padapter) == _FALSE)
+			    && (hal_btcoex_IsBtControlLps(padapter) == _TRUE)) {
 				u8 val8;
 
-				val8 = rtw_btcoex_LpsVal(padapter);
+				val8 = hal_btcoex_LpsVal(padapter);
 				if (val8 & BIT(4))
 					pslv = PS_STATE_S2;
 
@@ -992,7 +992,7 @@ void LPS_Enter(PADAPTER padapter, const char *msg)
 		return;
 
 #ifdef CONFIG_BT_COEXIST
-	if (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)
+	if (hal_btcoex_IsBtControlLps(padapter) == _TRUE)
 		return;
 #endif
 
@@ -1067,7 +1067,7 @@ void LPS_Leave(PADAPTER padapter, const char *msg)
 	/*	RTW_INFO("+LeisurePSLeave\n"); */
 
 #ifdef CONFIG_BT_COEXIST
-	if (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)
+	if (hal_btcoex_IsBtControlLps(padapter) == _TRUE)
 		return;
 #endif
 
@@ -1554,11 +1554,11 @@ void rtw_unregister_task_alive(PADAPTER padapter, u32 task)
 	pslv = PS_STATE_S0;
 
 #ifdef CONFIG_BT_COEXIST
-	if ((rtw_btcoex_IsBtDisabled(padapter) == _FALSE)
-	    && (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)) {
+	if ((hal_btcoex_IsBtDisabled(padapter) == _FALSE)
+	    && (hal_btcoex_IsBtControlLps(padapter) == _TRUE)) {
 		u8 val8;
 
-		val8 = rtw_btcoex_LpsVal(padapter);
+		val8 = hal_btcoex_LpsVal(padapter);
 		if (val8 & BIT(4))
 			pslv = PS_STATE_S2;
 
@@ -1755,11 +1755,11 @@ void rtw_unregister_tx_alive(PADAPTER padapter)
 	pslv = PS_STATE_S0;
 
 #ifdef CONFIG_BT_COEXIST
-	if ((rtw_btcoex_IsBtDisabled(padapter) == _FALSE)
-	    && (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)) {
+	if ((hal_btcoex_IsBtDisabled(padapter) == _FALSE)
+	    && (hal_btcoex_IsBtControlLps(padapter) == _TRUE)) {
 		u8 val8;
 
-		val8 = rtw_btcoex_LpsVal(padapter);
+		val8 = hal_btcoex_LpsVal(padapter);
 		if (val8 & BIT(4))
 			pslv = PS_STATE_S2;
 
@@ -1813,11 +1813,11 @@ void rtw_unregister_cmd_alive(PADAPTER padapter)
 	pslv = PS_STATE_S0;
 
 #ifdef CONFIG_BT_COEXIST
-	if ((rtw_btcoex_IsBtDisabled(padapter) == _FALSE)
-	    && (rtw_btcoex_IsBtControlLps(padapter) == _TRUE)) {
+	if ((hal_btcoex_IsBtDisabled(padapter) == _FALSE)
+	    && (hal_btcoex_IsBtControlLps(padapter) == _TRUE)) {
 		u8 val8;
 
-		val8 = rtw_btcoex_LpsVal(padapter);
+		val8 = hal_btcoex_LpsVal(padapter);
 		if (val8 & BIT(4))
 			pslv = PS_STATE_S2;
 

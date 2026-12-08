@@ -908,7 +908,7 @@ void rtw_phydm_watchdog(_adapter *adapter)
 	odm_cmn_info_update(&pHalData->odmpriv, ODM_CMNINFO_STATION_STATE, bsta_state);
 
 #ifdef CONFIG_BT_COEXIST
-	bBtDisabled = rtw_btcoex_IsBtDisabled(adapter);
+	bBtDisabled = hal_btcoex_IsBtDisabled(adapter);
 #endif /* CONFIG_BT_COEXIST */
 	odm_cmn_info_update(&pHalData->odmpriv, ODM_CMNINFO_BT_ENABLED,
 							(bBtDisabled == _TRUE) ? _FALSE : _TRUE);
