@@ -15,12 +15,10 @@
 #ifndef __RTW_PWRCTRL_H_
 #define __RTW_PWRCTRL_H_
 
-
 #define FW_PWR0	0
 #define FW_PWR1	1
 #define FW_PWR2	2
 #define FW_PWR3	3
-
 
 #define HW_PWR0	7
 #define HW_PWR1	6
@@ -29,7 +27,6 @@
 #define HW_PWR4	8
 
 #define FW_PWRMSK	0x7
-
 
 #define XMIT_ALIVE	BIT(0)
 #define RECV_ALIVE	BIT(1)
@@ -130,11 +127,9 @@ enum lps_level {
 #define PS_STATE_S3		(PS_ALL_ON)
 #define PS_STATE_S4		((PS_ST_ACTIVE) | (PS_ALL_ON))
 
-
 #define PS_IS_RF_ON(x)	((x) & (PS_ALL_ON))
 #define PS_IS_ACTIVE(x)	((x) & (PS_ST_ACTIVE))
 #define CLR_PS_STATE(x)	((x) = ((x) & (0xF0)))
-
 
 struct reportpwrstate_parm {
 	unsigned char mode;
@@ -142,9 +137,7 @@ struct reportpwrstate_parm {
 	unsigned short rsvd;
 };
 
-
 typedef _sema _pwrlock;
-
 
 __inline static void _init_pwrlock(_pwrlock *plock)
 {
@@ -156,12 +149,10 @@ __inline static void _free_pwrlock(_pwrlock *plock)
 	_rtw_free_sema(plock);
 }
 
-
 __inline static void _enter_pwrlock(_pwrlock *plock)
 {
 	_rtw_down_sema(plock);
 }
-
 
 __inline static void _exit_pwrlock(_pwrlock *plock)
 {
@@ -202,7 +193,6 @@ typedef enum _rt_rf_power_state {
 #define	RT_PCI_ASPM_OSC_IGNORE		0	 /* PCI ASPM ignore OSC control in default */
 #define	RT_PCI_ASPM_OSC_ENABLE		BIT0 /* PCI ASPM controlled by OS according to ACPI Spec 5.0 */
 #define	RT_PCI_ASPM_OSC_DISABLE		BIT1 /* PCI ASPM controlled by driver or BIOS, i.e., force enable ASPM */
-
 
 enum _PS_BBRegBackup_ {
 	PSBBREG_RF0 = 0,
@@ -443,7 +433,6 @@ struct pwrctrl_priv {
 	u32 tx_time;
 	u32 rx_time;
 #endif /* CONFIG_RTW_CFGVEDNOR_LLSTATS */
-
 };
 
 #define rtw_get_ips_mode_req(pwrctl) \
@@ -496,7 +485,6 @@ void rtw_ps_processor(_adapter *padapter);
 rt_rf_power_state RfOnOffDetect(IN	PADAPTER pAdapter);
 #endif
 
-
 int rtw_fw_ps_state(PADAPTER padapter);
 
 #ifdef CONFIG_LPS
@@ -528,6 +516,11 @@ int rtw_pm_set_lps_level(_adapter *padapter, u8 level);
 void rtw_ps_deny(PADAPTER padapter, PS_DENY_REASON reason);
 void rtw_ps_deny_cancel(PADAPTER padapter, PS_DENY_REASON reason);
 u32 rtw_ps_deny_get(PADAPTER padapter);
+
+u8 rtw_cpwm_polling(_adapter *adapter, u8 cpwm_orig);
+bool rtw_pwr_unassociated_idle(_adapter *adapter);
+void pwr_state_check_handler(void *ctx);
+u8 PS_RDY_CHECK(_adapter *padapter);
 
 #if defined(CONFIG_WOWLAN)
 void rtw_get_current_ip_address(PADAPTER padapter, u8 *pcurrentip);
