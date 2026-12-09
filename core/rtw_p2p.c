@@ -112,7 +112,6 @@ static u32 go_add_group_info_attr(struct wifidirect_info *pwdinfo, u8 *pbuf)
 				pcur += psta->dev_name_len;
 			}
 
-
 			tmplen = (u8)(pcur - pstart);
 
 			*pstart = (tmplen - 1);
@@ -123,8 +122,6 @@ static u32 go_add_group_info_attr(struct wifidirect_info *pwdinfo, u8 *pbuf)
 			pstart = pcur;
 
 		}
-
-
 	}
 	_exit_critical_bh(&pstapriv->asoc_list_lock, &irqL);
 
@@ -135,7 +132,6 @@ static u32 go_add_group_info_attr(struct wifidirect_info *pwdinfo, u8 *pbuf)
 
 _exit:
 	return len;
-
 }
 
 static void issue_group_disc_req(struct wifidirect_info *pwdinfo, u8 *da)
@@ -249,7 +245,6 @@ static void issue_p2p_devdisc_resp(struct wifidirect_info *pwdinfo, u8 *da, u8 s
 	pframe = rtw_set_fixed_ie(pframe, 1, &(oui_subtype), &(pattrib->pktlen));
 	pframe = rtw_set_fixed_ie(pframe, 1, &(dialogToken), &(pattrib->pktlen));
 
-
 	/* Build P2P IE */
 	/*	P2P OUI */
 	p2pielen = 0;
@@ -266,7 +261,6 @@ static void issue_p2p_devdisc_resp(struct wifidirect_info *pwdinfo, u8 *da, u8 s
 	pattrib->last_txcmdsz = pattrib->pktlen;
 
 	dump_mgntframe(padapter, pmgntframe);
-
 }
 
 static void issue_p2p_provision_resp(struct wifidirect_info *pwdinfo, u8 *raddr, u8 *frame_body, u16 config_method)
@@ -291,7 +285,6 @@ static void issue_p2p_provision_resp(struct wifidirect_info *pwdinfo, u8 *raddr,
 	struct xmit_priv			*pxmitpriv = &(padapter->xmitpriv);
 	struct mlme_ext_priv	*pmlmeext = &(padapter->mlmeextpriv);
 	struct mlme_ext_info	*pmlmeinfo = &(pmlmeext->mlmext_info);
-
 
 	pmgntframe = alloc_mgtxmitframe(pxmitpriv);
 	if (pmgntframe == NULL)
@@ -375,7 +368,6 @@ static void issue_p2p_provision_resp(struct wifidirect_info *pwdinfo, u8 *raddr,
 	dump_mgntframe(padapter, pmgntframe);
 
 	return;
-
 }
 
 static void issue_p2p_presence_resp(struct wifidirect_info *pwdinfo, u8 *da, u8 status, u8 dialogToken)
@@ -430,7 +422,6 @@ static void issue_p2p_presence_resp(struct wifidirect_info *pwdinfo, u8 *da, u8 
 	pframe = rtw_set_fixed_ie(pframe, 1, &(oui_subtype), &(pattrib->pktlen));
 	pframe = rtw_set_fixed_ie(pframe, 1, &(dialogToken), &(pattrib->pktlen));
 
-
 	/* Add P2P IE header */
 	/*	P2P OUI */
 	p2pielen = 0;
@@ -450,15 +441,11 @@ static void issue_p2p_presence_resp(struct wifidirect_info *pwdinfo, u8 *da, u8 
 
 	p2pielen += rtw_set_p2p_attr_content(&p2pie[p2pielen], P2P_ATTR_NOA, 2, noa_attr_content);
 
-
-
 	pframe = rtw_set_ie(pframe, _VENDOR_SPECIFIC_IE_, p2pielen, p2pie, &(pattrib->pktlen));
-
 
 	pattrib->last_txcmdsz = pattrib->pktlen;
 
 	dump_mgntframe(padapter, pmgntframe);
-
 }
 
 u32 build_beacon_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
@@ -467,14 +454,12 @@ u32 build_beacon_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	u16 capability = 0;
 	u32 len = 0, p2pielen = 0;
 
-
 	/*	P2P OUI */
 	p2pielen = 0;
 	p2pie[p2pielen++] = 0x50;
 	p2pie[p2pielen++] = 0x6F;
 	p2pie[p2pielen++] = 0x9A;
 	p2pie[p2pielen++] = 0x09;	/*	WFA P2P v1.0 */
-
 
 	/*	According to the P2P Specification, the beacon frame should contain 3 P2P attributes */
 	/*	1. P2P Capability */
@@ -498,10 +483,8 @@ u32 build_beacon_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 
 	p2pielen += rtw_set_p2p_attr_content(&p2pie[p2pielen], P2P_ATTR_CAPABILITY, 2, (u8 *)&capability);
 
-
 	/* P2P Device ID ATTR */
 	p2pielen += rtw_set_p2p_attr_content(&p2pie[p2pielen], P2P_ATTR_DEVICE_ID, ETH_ALEN, pwdinfo->device_addr);
-
 
 	/* Notice of Absence ATTR */
 	/*	Type:  */
@@ -510,12 +493,9 @@ u32 build_beacon_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 
 	/* go_add_noa_attr(pwdinfo); */
 
-
 	pbuf = rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, p2pielen, (unsigned char *) p2pie, &len);
 
-
 	return len;
-
 }
 
 #ifdef CONFIG_WFD
@@ -543,7 +523,6 @@ u32 build_beacon_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	1. WFD Device Information */
 	/*	2. Associated BSSID */
 	/*	3. Coupled Sink Information */
-
 
 	/*	WFD Device Information ATTR */
 	/*	Type: */
@@ -657,7 +636,6 @@ u32 build_probe_req_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	1. WFD Device Information */
 	/*	2. Associated BSSID */
 	/*	3. Coupled Sink Information */
-
 
 	/*	WFD Device Information ATTR */
 	/*	Type: */
@@ -968,7 +946,6 @@ u32 build_assoc_req_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	2. Associated BSSID */
 	/*	3. Coupled Sink Information */
 
-
 	/*	WFD Device Information ATTR */
 	/*	Type: */
 	wfdie[wfdielen++] = WFD_ATTR_DEVICE_INFO;
@@ -1066,7 +1043,6 @@ u32 build_assoc_resp_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	1. WFD Device Information */
 	/*	2. Associated BSSID */
 	/*	3. Coupled Sink Information */
-
 
 	/*	WFD Device Information ATTR */
 	/*	Type: */
@@ -1166,7 +1142,6 @@ u32 build_nego_req_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	2. Associated BSSID ( Optional ) */
 	/*	3. Local IP Adress ( Optional ) */
 
-
 	/*	WFD Device Information ATTR */
 	/*	Type: */
 	wfdie[wfdielen++] = WFD_ATTR_DEVICE_INFO;
@@ -1265,7 +1240,6 @@ u32 build_nego_resp_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	2. Associated BSSID ( Optional ) */
 	/*	3. Local IP Adress ( Optional ) */
 
-
 	/*	WFD Device Information ATTR */
 	/*	Type: */
 	wfdie[wfdielen++] = WFD_ATTR_DEVICE_INFO;
@@ -1332,7 +1306,6 @@ u32 build_nego_resp_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	wfdie[wfdielen++] = 0;
 	wfdie[wfdielen++] = 0;
 	wfdie[wfdielen++] = 0;
-
 
 	rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, wfdielen, (unsigned char *) wfdie, &len);
 
@@ -1365,7 +1338,6 @@ u32 build_nego_confirm_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	2. Associated BSSID ( Optional ) */
 	/*	3. Local IP Adress ( Optional ) */
 
-
 	/*	WFD Device Information ATTR */
 	/*	Type: */
 	wfdie[wfdielen++] = WFD_ATTR_DEVICE_INFO;
@@ -1432,7 +1404,6 @@ u32 build_nego_confirm_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	wfdie[wfdielen++] = 0;
 	wfdie[wfdielen++] = 0;
 	wfdie[wfdielen++] = 0;
-
 
 	pbuf = rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, wfdielen, (unsigned char *) wfdie, &len);
 
@@ -1544,7 +1515,6 @@ u32 build_invitation_req_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 		wfdielen += 2;
 
 		/*	Todo: to add the list of WFD device info descriptor in WFD group. */
-
 	}
 
 	rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, wfdielen, (unsigned char *) wfdie, &len);
@@ -1577,7 +1547,6 @@ u32 build_invitation_resp_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	1. WFD Device Information */
 	/*	2. Associated BSSID ( Optional ) */
 	/*	3. Local IP Adress ( Optional ) */
-
 
 	/*	WFD Device Information ATTR */
 	/*	Type: */
@@ -1657,7 +1626,6 @@ u32 build_invitation_resp_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 		wfdielen += 2;
 
 		/*	Todo: to add the list of WFD device info descriptor in WFD group. */
-
 	}
 
 	rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, wfdielen, (unsigned char *) wfdie, &len);
@@ -1690,7 +1658,6 @@ u32 build_provdisc_req_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	/*	1. WFD Device Information */
 	/*	2. Associated BSSID ( Optional ) */
 	/*	3. Local IP Adress ( Optional ) */
-
 
 	/*	WFD Device Information ATTR */
 	/*	Type: */
@@ -1758,7 +1725,6 @@ u32 build_provdisc_req_wfd_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	wfdie[wfdielen++] = 0;
 	wfdie[wfdielen++] = 0;
 	wfdie[wfdielen++] = 0;
-
 
 	rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, wfdielen, (unsigned char *) wfdie, &len);
 
@@ -1935,7 +1901,6 @@ u32 build_probe_resp_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	RTW_PUT_LE16(p2pie + p2pielen, 0xFFFF);
 	p2pielen += 2;
 
-
 	/* Notice of Absence ATTR */
 	/*	Type:  */
 	/*	Length: */
@@ -2008,12 +1973,9 @@ u32 build_probe_resp_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 	if (rtw_p2p_chk_role(pwdinfo, P2P_ROLE_GO))
 		p2pielen += go_add_group_info_attr(pwdinfo, p2pie + p2pielen);
 
-
 	pbuf = rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, p2pielen, (unsigned char *) p2pie, &len);
 
-
 	return len;
-
 }
 
 u32 build_prov_disc_request_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8 *pssid, u8 ussidlen, u8 *pdev_raddr)
@@ -2052,7 +2014,6 @@ u32 build_prov_disc_request_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8
 		p2pie[p2pielen++] = P2P_GRPCAP_PERSISTENT_GROUP | DMP_P2P_GRPCAP_SUPPORT;
 	else
 		p2pie[p2pielen++] = DMP_P2P_GRPCAP_SUPPORT;
-
 
 	/*	Device Info ATTR */
 	/*	Type: */
@@ -2140,11 +2101,8 @@ u32 build_prov_disc_request_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8
 
 	pbuf = rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, p2pielen, (unsigned char *) p2pie, &len);
 
-
 	return len;
-
 }
-
 
 u32 build_assoc_resp_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8 status_code)
 {
@@ -2162,27 +2120,22 @@ u32 build_assoc_resp_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8 status
 	/*	1. Status */
 	/*	2. Extended Listen Timing (optional) */
 
-
 	/*	Status ATTR */
 	p2pielen += rtw_set_p2p_attr_content(&p2pie[p2pielen], P2P_ATTR_STATUS, 1, &status_code);
-
 
 	/* Extended Listen Timing ATTR */
 	/*	Type: */
 	/*	Length: */
 	/*	Value: */
 
-
 	pbuf = rtw_set_ie(pbuf, _VENDOR_SPECIFIC_IE_, p2pielen, (unsigned char *) p2pie, &len);
 
 	return len;
-
 }
 
 u32 build_deauth_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf)
 {
 	u32 len = 0;
-
 	return len;
 }
 
@@ -2247,10 +2200,7 @@ u32 process_probe_req_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pframe, uint l
 		}
 
 	}
-
-
 	return ret;
-
 }
 
 u32 process_assoc_req_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pframe, uint len, struct sta_info *psta)
@@ -2295,7 +2245,6 @@ u32 process_assoc_req_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pframe, uint l
 
 		/* Check Extended Listen Timing ATTR */
 
-
 		/* Check P2P Device Info ATTR */
 		if (rtw_get_p2p_attr_content(p2p_ie, p2p_ielen, P2P_ATTR_DEVICE_INFO, NULL, (uint *)&attr_contentlen)) {
 			RTW_INFO("[%s] Got P2P DEVICE INFO Attr!!\n", __FUNCTION__);
@@ -2303,7 +2252,6 @@ u32 process_assoc_req_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pframe, uint l
 			if (pattr_content) {
 				u8 num_of_secdev_type;
 				u16 dev_name_len;
-
 
 				rtw_get_p2p_attr_content(p2p_ie, p2p_ielen, P2P_ATTR_DEVICE_INFO , pattr_content, (uint *)&attr_contentlen);
 
@@ -2337,7 +2285,6 @@ u32 process_assoc_req_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pframe, uint l
 					pattr_content += (num_of_secdev_type * 8);
 				}
 
-
 				/* dev_name_len = attr_contentlen - ETH_ALEN - 2 - 8 - 1 - (num_of_secdev_type*8); */
 				psta->dev_name_len = 0;
 				if (WPS_ATTR_DEVICE_NAME == be16_to_cpu(*(u16 *)pattr_content)) {
@@ -2358,9 +2305,7 @@ u32 process_assoc_req_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pframe, uint l
 		p2p_ie = rtw_get_p2p_ie(p2p_ie + p2p_ielen, ies_len - (p2p_ie - ies + p2p_ielen), NULL, &p2p_ielen);
 
 	}
-
 	return status_code;
-
 }
 
 u32 process_p2p_devdisc_req(struct wifidirect_info *pwdinfo, u8 *pframe, uint len)
@@ -2424,18 +2369,13 @@ u32 process_p2p_devdisc_req(struct wifidirect_info *pwdinfo, u8 *pframe, uint le
 
 			} else
 				status = P2P_STATUS_FAIL_INVALID_PARAM;
-
 		}
-
 	}
-
 
 	/* issue Device Discoverability Response */
 	issue_p2p_devdisc_resp(pwdinfo, get_addr2_ptr(pframe), status, dialogToken);
 
-
 	return (status == P2P_STATUS_SUCCESS) ? _TRUE : _FALSE;
-
 }
 
 u32 process_p2p_devdisc_resp(struct wifidirect_info *pwdinfo, u8 *pframe, uint len)
@@ -2443,13 +2383,12 @@ u32 process_p2p_devdisc_resp(struct wifidirect_info *pwdinfo, u8 *pframe, uint l
 	return _TRUE;
 }
 
-u8 process_p2p_provdisc_req(struct wifidirect_info *pwdinfo,  u8 *pframe, uint len)
+u8 process_p2p_provdisc_req(struct wifidirect_info *pwdinfo, u8 *pframe, uint len)
 {
 	u8 *frame_body;
 	u8 *wpsie;
 	uint	wps_ielen = 0, attr_contentlen = 0;
 	u16	uconfig_method = 0;
-
 
 	frame_body = (pframe + sizeof(struct rtw_ieee80211_hdr_3addr));
 
@@ -2480,12 +2419,10 @@ u8 process_p2p_provdisc_req(struct wifidirect_info *pwdinfo,  u8 *pframe, uint l
 	}
 	RTW_INFO("[%s] config method = %s\n", __FUNCTION__, pwdinfo->rx_prov_disc_info.strconfig_method_desc_of_prov_disc_req);
 	return _TRUE;
-
 }
 
-u8 process_p2p_provdisc_resp(struct wifidirect_info *pwdinfo,  u8 *pframe)
+u8 process_p2p_provdisc_resp(struct wifidirect_info *pwdinfo, u8 *pframe)
 {
-
 	return _TRUE;
 }
 
@@ -2685,7 +2622,6 @@ u8 process_p2p_group_negotation_req(struct wifidirect_info *pwdinfo, u8 *pframe,
 							RTW_INFO("[%s] Change op ch to %02x\n", __FUNCTION__, pwdinfo->operating_channel);
 						}
 					}
-
 				}
 			}
 		}
@@ -2880,10 +2816,8 @@ u8 process_p2p_group_negotation_resp(struct wifidirect_info *pwdinfo, u8 *pframe
 								RTW_INFO("[%s] Change op ch to %02x\n", __FUNCTION__, pwdinfo->operating_channel);
 							}
 						}
-
 					}
 				}
-
 			} else
 				RTW_INFO("[%s] channel list attribute not found!\n", __FUNCTION__);
 
@@ -2894,11 +2828,9 @@ u8 process_p2p_group_negotation_resp(struct wifidirect_info *pwdinfo, u8 *pframe
 				_rtw_memcpy(pwdinfo->groupid_info.go_device_addr, &groupid[0], ETH_ALEN);
 				_rtw_memcpy(pwdinfo->groupid_info.ssid, &groupid[6], attr_contentlen - ETH_ALEN);
 			}
-
 			/* Get the next P2P IE */
 			p2p_ie = rtw_get_p2p_ie(p2p_ie + p2p_ielen, ies_len - (p2p_ie - ies + p2p_ielen), NULL, &p2p_ielen);
 		}
-
 	}
 
 #ifdef CONFIG_WFD
@@ -2906,7 +2838,6 @@ u8 process_p2p_group_negotation_resp(struct wifidirect_info *pwdinfo, u8 *pframe
 #endif
 
 	return result ;
-
 }
 
 u8 process_p2p_group_negotation_confirm(struct wifidirect_info *pwdinfo, u8 *pframe, uint len)
@@ -2983,9 +2914,7 @@ u8 process_p2p_group_negotation_confirm(struct wifidirect_info *pwdinfo, u8 *pfr
 
 		/* Get the next P2P IE */
 		p2p_ie = rtw_get_p2p_ie(p2p_ie + p2p_ielen, ies_len - (p2p_ie - ies + p2p_ielen), NULL, &p2p_ielen);
-
 	}
-
 	return result ;
 }
 
@@ -3006,14 +2935,13 @@ u8 process_p2p_presence_req(struct wifidirect_info *pwdinfo, u8 *pframe, uint le
 	return _TRUE;
 }
 
-void find_phase_handler(_adapter	*padapter)
+void find_phase_handler(_adapter *padapter)
 {
 	struct wifidirect_info  *pwdinfo = &padapter->wdinfo;
 	struct mlme_priv		*pmlmepriv = &padapter->mlmepriv;
 	NDIS_802_11_SSID	ssid;
 	_irqL				irqL;
 	u8					_status = 0;
-
 
 	_rtw_memset((unsigned char *)&ssid, 0, sizeof(NDIS_802_11_SSID));
 	_rtw_memcpy(ssid.Ssid, pwdinfo->p2p_wildcard_ssid, P2P_WILDCARD_SSID_LEN);
@@ -3024,17 +2952,12 @@ void find_phase_handler(_adapter	*padapter)
 	_enter_critical_bh(&pmlmepriv->lock, &irqL);
 	_status = rtw_sitesurvey_cmd(padapter, &ssid, 1, NULL, 0);
 	_exit_critical_bh(&pmlmepriv->lock, &irqL);
-
-
 }
-
-void p2p_concurrent_handler(_adapter *padapter);
 
 void restore_p2p_state_handler(_adapter	*padapter)
 {
 	struct wifidirect_info  *pwdinfo = &padapter->wdinfo;
 	struct mlme_priv		*pmlmepriv = &padapter->mlmepriv;
-
 
 	if (rtw_p2p_chk_state(pwdinfo, P2P_STATE_GONEGO_ING) || rtw_p2p_chk_state(pwdinfo, P2P_STATE_GONEGO_FAIL))
 		rtw_p2p_set_role(pwdinfo, P2P_ROLE_DEVICE);
@@ -3069,7 +2992,7 @@ void restore_p2p_state_handler(_adapter	*padapter)
 	}
 }
 
-void pre_tx_invitereq_handler(_adapter	*padapter)
+void pre_tx_invitereq_handler(_adapter *padapter)
 {
 	struct wifidirect_info  *pwdinfo = &padapter->wdinfo;
 	u8	val8 = 1;
@@ -3078,10 +3001,9 @@ void pre_tx_invitereq_handler(_adapter	*padapter)
 	rtw_hal_set_hwreg(padapter, HW_VAR_MLME_SITESURVEY, (u8 *)(&val8));
 	issue_probereq_p2p(padapter, NULL);
 	_set_timer(&pwdinfo->pre_tx_scan_timer, P2P_TX_PRESCAN_TIMEOUT);
-
 }
 
-void pre_tx_provdisc_handler(_adapter	*padapter)
+void pre_tx_provdisc_handler(_adapter *padapter)
 {
 	struct wifidirect_info  *pwdinfo = &padapter->wdinfo;
 	u8	val8 = 1;
@@ -3090,10 +3012,9 @@ void pre_tx_provdisc_handler(_adapter	*padapter)
 	rtw_hal_set_hwreg(padapter, HW_VAR_MLME_SITESURVEY, (u8 *)(&val8));
 	issue_probereq_p2p(padapter, NULL);
 	_set_timer(&pwdinfo->pre_tx_scan_timer, P2P_TX_PRESCAN_TIMEOUT);
-
 }
 
-void pre_tx_negoreq_handler(_adapter	*padapter)
+void pre_tx_negoreq_handler(_adapter *padapter)
 {
 	struct wifidirect_info  *pwdinfo = &padapter->wdinfo;
 	u8	val8 = 1;
@@ -3104,11 +3025,10 @@ void pre_tx_negoreq_handler(_adapter	*padapter)
 	/* WIN Phone only accept unicast probe request when nego back */
 	issue_probereq_p2p(padapter , pwdinfo->nego_req_info.peerDevAddr);
 	_set_timer(&pwdinfo->pre_tx_scan_timer, P2P_TX_PRESCAN_TIMEOUT);
-
 }
 
 #ifdef CONFIG_CONCURRENT_MODE
-void p2p_concurrent_handler(_adapter	*padapter)
+void p2p_concurrent_handler(_adapter *padapter)
 {
 	struct wifidirect_info	*pwdinfo = &padapter->wdinfo;
 	struct mlme_ext_priv	*pmlmeext = &(padapter->mlmeextpriv);
@@ -3224,7 +3144,6 @@ void p2p_concurrent_handler(_adapter	*padapter)
 		else
 			RTW_INFO("%s, buddy not linked, go nego ok, not back to listen channel\n", __func__);
 	}
-
 }
 #endif
 
@@ -3259,7 +3178,6 @@ static u8 _stay_in_cur_chan(_adapter *padapter)
 			#endif
 		}
 	}
-
 	return rst;
 }
 
@@ -3419,7 +3337,6 @@ static int cancel_ro_ch_handler(_adapter *padapter, u8 *buf)
 		rtw_mi_buddy_issue_nulldata(padapter, NULL, 0, 3, 500);
 	}
 
-
 	rtw_p2p_set_state(pwdinfo, rtw_p2p_pre_state(pwdinfo));
 #ifdef CONFIG_DEBUG_CFG80211
 	RTW_INFO("%s, role=%d, p2p_state=%d\n", __func__, rtw_p2p_role(pwdinfo), rtw_p2p_state(pwdinfo));
@@ -3452,7 +3369,6 @@ exit:
 static void ro_ch_timer_process(void *FunctionContext)
 {
 	_adapter *adapter = (_adapter *)FunctionContext;
-
 	p2p_cancel_roch_cmd(adapter, 0, NULL, 0);
 }
 
@@ -3678,9 +3594,7 @@ static void rtw_cfg80211_adjust_p2pie_channel(_adapter *padapter, const u8 *fram
 
 		/* Get the next P2P IE */
 		p2p_ie = rtw_get_p2p_ie(p2p_ie + p2p_ielen, ies_len - (p2p_ie - ies + p2p_ielen), NULL, &p2p_ielen);
-
 	}
-
 #endif
 }
 
@@ -3807,10 +3721,7 @@ bool rtw_xframe_del_wfd_ie(struct xmit_frame *xframe)
 	return ies_len_ori != ies_len;
 }
 
-/*
-* rtw_xframe_chk_wfd_ie -
-*
-*/
+/* rtw_xframe_chk_wfd_ie */
 void rtw_xframe_chk_wfd_ie(struct xmit_frame *xframe)
 {
 	_adapter *adapter = xframe->padapter;
@@ -3890,9 +3801,7 @@ u8 *dump_p2p_attr_ch_list(u8 *p2p_ie, uint p2p_ielen, u8 *buf, u32 buf_len)
 	return buf;
 }
 
-/*
- * return _TRUE if requester is GO, _FALSE if responder is GO
- */
+/* return _TRUE if requester is GO, _FALSE if responder is GO */
 bool rtw_p2p_nego_intent_compare(u8 req, u8 resp)
 {
 	if (req >> 1 == resp >> 1)
@@ -4256,7 +4165,6 @@ int rtw_p2p_check_frames(_adapter *padapter, const u8 *buf, u32 len, u8 tx)
 				RTW_INFO("RTW_%s:OUI_Subtype=%d, dialogToken=%d\n", (tx == _TRUE) ? "Tx" : "Rx", OUI_Subtype, dialogToken);
 				break;
 			}
-
 		}
 
 	} else if (category == RTW_WLAN_CATEGORY_P2P) {
@@ -4386,7 +4294,6 @@ int process_p2p_cross_connect_ie(PADAPTER padapter, u8 *IEs, u32 IELength)
 
 	struct wifidirect_info	*pwdinfo = &(padapter->wdinfo);
 
-
 	if (IELength <= _BEACON_IE_OFFSET_)
 		return ret;
 
@@ -4422,7 +4329,6 @@ void process_p2p_ps_ie(PADAPTER padapter, u8 *IEs, u32 IELength)
 	struct wifidirect_info	*pwdinfo = &(padapter->wdinfo);
 	u8	find_p2p = _FALSE, find_p2p_ps = _FALSE;
 	u8	noa_offset, noa_num, noa_index;
-
 
 	if (rtw_p2p_chk_state(pwdinfo, P2P_STATE_NONE))
 		return;
@@ -4620,10 +4526,7 @@ u8 p2p_ps_wk_cmd(_adapter *padapter, u8 p2p_ps_state, u8 enqueue)
 		p2p_ps_wk_hdl(padapter, p2p_ps_state);
 
 exit:
-
-
 	return res;
-
 }
 #endif /* CONFIG_P2P_PS */
 
@@ -4688,7 +4591,6 @@ static void pre_tx_scan_timer_process(void *FunctionContext)
 		return;
 
 	_enter_critical_bh(&pmlmepriv->lock, &irqL);
-
 
 	if (rtw_p2p_chk_state(pwdinfo, P2P_STATE_TX_PROVISION_DIS_REQ)) {
 		if (_TRUE == pwdinfo->tx_prov_disc_info.benable) {	/*	the provision discovery request frame is trigger to send or not */
@@ -5388,7 +5290,6 @@ int rtw_p2p_enable(_adapter *padapter, enum P2P_ROLE role)
 #endif /* CONFIG_IOCTL_CFG80211 */
 
 	}
-
 exit:
 	return ret;
 }

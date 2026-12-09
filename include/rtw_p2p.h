@@ -15,12 +15,12 @@
 #ifndef __RTW_P2P_H_
 #define __RTW_P2P_H_
 
-
 u32 build_beacon_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf);
 u32 build_probe_resp_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf);
 u32 build_prov_disc_request_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8 *pssid, u8 ussidlen, u8 *pdev_raddr);
 u32 build_assoc_resp_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf, u8 status_code);
 u32 build_deauth_p2p_ie(struct wifidirect_info *pwdinfo, u8 *pbuf);
+
 #ifdef CONFIG_WFD
 int rtw_init_wifi_display_info(_adapter *padapter);
 void rtw_wfd_enable(_adapter *adapter, bool on);
@@ -80,6 +80,21 @@ void rtw_init_wifidirect_addrs(_adapter *padapter, u8 *dev_addr, u8 *iface_addr)
 void init_wifidirect_info(_adapter *padapter, enum P2P_ROLE role);
 int rtw_p2p_enable(_adapter *padapter, enum P2P_ROLE role);
 
+int rtw_p2p_is_channel_list_ok(u8 desired_ch, u8 *ch_list, u8 ch_cnt);
+u8 rtw_p2p_get_peer_ch_list(struct wifidirect_info *pwdinfo, u8 *ch_content, u8 ch_cnt, u8 *peer_ch_list);
+u8 rtw_p2p_ch_inclusion(_adapter *adapter, u8 *peer_ch_list, u8 peer_ch_num, u8 *ch_list_inclusioned);
+int is_any_client_associated(_adapter *padapter);
+void find_phase_handler(_adapter *padapter);
+void p2p_concurrent_handler(_adapter *padapter);
+void restore_p2p_state_handler(_adapter *padapter);
+void pre_tx_invitereq_handler(_adapter *padapter);
+void pre_tx_provdisc_handler(_adapter *padapter);
+void pre_tx_negoreq_handler(_adapter *padapter);
+u32 rtw_xframe_build_wfd_ie(struct xmit_frame *xframe);
+bool rtw_xframe_del_wfd_ie(struct xmit_frame *xframe);
+u8 *dump_p2p_attr_ch_list(u8 *p2p_ie, uint p2p_ielen, u8 *buf, u32 buf_len);
+bool rtw_p2p_nego_intent_compare(u8 req, u8 resp);
+
 static inline void _rtw_p2p_set_state(struct wifidirect_info *wdinfo, enum P2P_STATE state)
 {
 	if (wdinfo->p2p_state != state) {
@@ -87,11 +102,13 @@ static inline void _rtw_p2p_set_state(struct wifidirect_info *wdinfo, enum P2P_S
 		wdinfo->p2p_state = state;
 	}
 }
+
 static inline void _rtw_p2p_set_pre_state(struct wifidirect_info *wdinfo, enum P2P_STATE state)
 {
 	if (wdinfo->pre_p2p_state != state)
 		wdinfo->pre_p2p_state = state;
 }
+
 #if 0
 static inline void _rtw_p2p_restore_state(struct wifidirect_info *wdinfo)
 {
@@ -101,27 +118,33 @@ static inline void _rtw_p2p_restore_state(struct wifidirect_info *wdinfo)
 	}
 }
 #endif
+
 static inline void _rtw_p2p_set_role(struct wifidirect_info *wdinfo, enum P2P_ROLE role)
 {
 	if (wdinfo->role != role)
 		wdinfo->role = role;
 }
+
 static inline int _rtw_p2p_state(struct wifidirect_info *wdinfo)
 {
 	return wdinfo->p2p_state;
 }
+
 static inline int _rtw_p2p_pre_state(struct wifidirect_info *wdinfo)
 {
 	return wdinfo->pre_p2p_state;
 }
+
 static inline int _rtw_p2p_role(struct wifidirect_info *wdinfo)
 {
 	return wdinfo->role;
 }
+
 static inline bool _rtw_p2p_chk_state(struct wifidirect_info *wdinfo, enum P2P_STATE state)
 {
 	return wdinfo->p2p_state == state;
 }
+
 static inline bool _rtw_p2p_chk_role(struct wifidirect_info *wdinfo, enum P2P_ROLE role)
 {
 	return wdinfo->role == role;
